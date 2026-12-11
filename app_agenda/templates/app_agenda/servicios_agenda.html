@@ -1,0 +1,51 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Agenda de servicios | Patitas del Valle{% endblock %}
+
+{% block contenido %}
+<section class="services catalog-products">
+    <div class="section-heading">
+        <span class="section-eyebrow">Cuidado para tu mascota</span>
+        <h1>Agenda nuestros servicios</h1>
+        <p>Selecciona el servicio que necesita tu mascota y reserva una cita.</p>
+    </div>
+
+    {% if servicios %}
+        <div class="product-grid">
+            {% for servicio in servicios %}
+                <article class="product-card">
+                    {% if servicio.imagen %}
+                        <img src="{{ servicio.imagen.url }}" alt="{{ servicio.nombre }}">
+                    {% else %}
+                        <div class="product-placeholder">Servicio disponible</div>
+                    {% endif %}
+
+                    <div class="product-content">
+                        <span class="section-eyebrow">{{ servicio.get_tipo_display }}</span>
+                        <h3>{{ servicio.nombre }}</h3>
+                        <p>{{ servicio.descripcion }}</p>
+                        <p>Duración: {{ servicio.duracion_minutos }} minutos</p>
+                        <p>Precio: ${{ servicio.precio|floatformat:"0g" }}</p>
+
+                        <a class="button primary" href="{% url 'agendar_cita' servicio.id %}">
+                            Agendar cita
+                        </a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="section-heading">
+            <h2>No hay servicios disponibles</h2>
+            <p>Pronto tendremos servicios para tu mascota.</p>
+        </div>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+        <div class="section-heading">
+            <a class="button secondary" href="{% url 'mis_citas' %}">Consultar mis citas</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
