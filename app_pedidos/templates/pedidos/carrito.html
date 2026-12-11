@@ -44,7 +44,8 @@
 
         <div class="section-heading">
             <h2>Total: ${{ total|floatformat:"0g" }}</h2>
-            <a class="button primary" href="{% url 'catalogo' %}">Seguir comprando</a>
+            <a class="button primary" href="{% url 'confirmar_pedido' %}">Finalizar compra</a>
+            <a class="button secondary" href="{% url 'catalogo' %}">Seguir comprando</a>
         </div>
     {% else %}
         <div class="section-heading">
