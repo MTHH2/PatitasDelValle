@@ -1,0 +1,46 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Pedido #{{ pedido.id }} | Patitas del Valle{% endblock %}
+
+{% block contenido %}
+<section class="services catalog-products">
+    <div class="section-heading">
+        <span class="section-eyebrow">Detalle de compra</span>
+        <h1>Pedido #{{ pedido.id }}</h1>
+        <p>Fecha: {{ pedido.creado_en|date:"d/m/Y H:i" }}</p>
+    </div>
+
+    <div class="product-detail">
+        <div class="product-detail-content">
+            <h2>Información del pedido</h2>
+            <p>Estado: {{ pedido.get_estado_display }}</p>
+            <p>Método de pago: {{ pedido.get_metodo_pago_display }}</p>
+            <p>Dirección de entrega: {{ pedido.direccion_entrega }}</p>
+
+            {% if pedido.notas %}
+                <p>Indicaciones: {{ pedido.notas }}</p>
+            {% endif %}
+        </div>
+
+        <div class="product-detail-content">
+            <h2>Productos comprados</h2>
+
+            {% for detalle in pedido.detalles.all %}
+                <p>{{ detalle.cantidad }} x {{ detalle.nombre_producto }}</p>
+                <p>Precio unitario: ${{ detalle.precio_unitario|floatformat:"0g" }}</p>
+                <p>Subtotal: ${{ detalle.subtotal|floatformat:"0g" }}</p>
+            {% empty %}
+                <p>No hay productos registrados en este pedido.</p>
+            {% endfor %}
+
+            <h3>Total: ${{ pedido.total|floatformat:"0g" }}</h3>
+        </div>
+    </div>
+
+    <div class="section-heading">
+        <a class="button secondary" href="{% url 'mis_pedidos' %}">Volver a mis pedidos</a>
+        <a class="button primary" href="{% url 'catalogo' %}">Seguir comprando</a>
+    </div>
+</section>
+{% endblock %}
