@@ -1,124 +1,182 @@
-# Importar os para leer las variables de entorno de Windows.
-import os  # Permitir acceder a la clave secreta del sistema.
-# Importar Path para manejar las rutas de las carpetas del proyecto.
-from pathlib import Path  # Permite trabajar con las ubicaciones de los archivos.
 
-# Calcular la ruta principal donde se encuentra el proyecto.
-BASE_DIR = Path(__file__).resolve().parent.parent  # Obtener la carpeta principal de PatitasDelValle.
+# Importar las herramientas necesarias.
+import os
+import sys
+from pathlib import Path
 
-# Conservar la clave secreta original generada por Django.
-SECRET_KEY = os.getenv('SECRET_KEY')
+import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 
-# Activar el modo de desarrollo para mostrar errores durante la programación.
-DEBUG = True  # Permitir que Django muestre información de errores mientras desarrollamos.
+# Calcular la ruta principal del proyecto.
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Configurar los dominios y direcciones IP que pueden acceder al proyecto.
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost'] 
+# Configurar la clave secreta.
+SECRET_KEY = os.getenv(
+    'SECRET_KEY',
+    'django-insecure-clave-solo-para-desarrollo-local'
+)
 
-# Registrar las aplicaciones que utilizará el proyecto.
+# Configurar el modo de ejecución.
+DEBUG = os.getenv('DEBUG', 'True').lower() in ('true', '1', 'yes')
+
+# Identificar si Django está ejecutando pruebas.
+EN_PRUEBAS = 'test' in sys.argv
+
+# Validar la clave secreta en producción.
+if not DEBUG and not EN_PRUEBAS:
+    if (
+        not os.getenv('SECRET_KEY')
+        or SECRET_KEY.startswith('django-insecure-')
+        or len(SECRET_KEY) < 50
+    ):
+        raise ImproperlyConfigured(
+            'Configura una SECRET_KEY segura para producción.'
+        )
+
+# Configurar los dominios permitidos.
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+
+dominios = os.getenv('ALLOWED_HOSTS', '')
+if dominios:
+    ALLOWED_HOSTS += [
+        dominio.strip()
+        for dominio in dominios.split(',')
+        if dominio.strip()
+    ]
+
+render_hostname = os.getenv('RENDER_EXTERNAL_HOSTNAME')
+if render_hostname:
+    ALLOWED_HOSTS.append(render_hostname)
+
+# Configurar los orígenes permitidos para formularios.
+CSRF_TRUSTED_ORIGINS = []
+
+if render_hostname:
+    CSRF_TRUSTED_ORIGINS.append(f'https://{render_hostname}')
+
+origenes = os.getenv('CSRF_TRUSTED_ORIGINS', '')
+if origenes:
+    CSRF_TRUSTED_ORIGINS += [
+        origen.strip()
+        for origen in origenes.split(',')
+        if origen.strip()
+    ]
+
+# Configurar la conexión segura detrás del proxy de Render.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Activar medidas de seguridad fuera de las pruebas.
+SESSION_COOKIE_SECURE = not DEBUG and not EN_PRUEBAS
+CSRF_COOKIE_SECURE = not DEBUG and not EN_PRUEBAS
+SECURE_SSL_REDIRECT = not DEBUG and not EN_PRUEBAS
+
+# Configurar HSTS únicamente en producción.
+SECURE_HSTS_SECONDS = 31536000 if not DEBUG and not EN_PRUEBAS else 0
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_PRELOAD = False
+
+# Registrar las aplicaciones del proyecto.
 INSTALLED_APPS = [
-    'django.contrib.admin',  # Habilitar el panel de administración de Django.
-    'django.contrib.auth',  # Habilitar el sistema de usuarios y autenticación.
-    'django.contrib.contenttypes',  # Permitir que Django administre los tipos de modelos.
-    'django.contrib.sessions',  # Habilitar el manejo de sesiones de los usuarios.
-    'django.contrib.messages',  # Permitir mostrar mensajes dentro de las páginas.
-    'django.contrib.staticfiles',  # Habilitar el manejo de archivos estáticos.
-    'app_usuarios.apps.AppUsuariosConfig',  # Registrar la aplicación de usuarios y mascotas.
-    'app_catalogo.apps.AppCatalogoConfig',  # Registrar la aplicación de productos y servicios.
-    'app_pedidos.apps.AppPedidosConfig',  # Registrar la aplicación de pedidos y carrito.
-    'app_agenda.apps.AppAgendaConfig',  # Registrar la aplicación de citas.
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'app_usuarios.apps.AppUsuariosConfig',
+    'app_catalogo.apps.AppCatalogoConfig',
+    'app_pedidos.apps.AppPedidosConfig',
+    'app_agenda.apps.AppAgendaConfig',
 ]
 
-# Configurar los procesos que se ejecutan antes y después de atender una solicitud.
+# Configurar los procesos que se ejecutan antes y después de cada solicitud.
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',  # Aplicar medidas básicas de seguridad.
-    'django.contrib.sessions.middleware.SessionMiddleware',  # Administrar las sesiones de los usuarios.
-    'django.middleware.common.CommonMiddleware',  # Aplicar configuraciones generales de las solicitudes.
-    'django.middleware.csrf.CsrfViewMiddleware',  # Proteger los formularios contra ataques CSRF.
-    'django.contrib.auth.middleware.AuthenticationMiddleware',  # Identificar al usuario que inició sesión.
-    'django.contrib.messages.middleware.MessageMiddleware',  # Administrar los mensajes temporales.
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',  # Proteger las páginas contra clickjacking.
+    'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# Indicar dónde se encuentra el archivo principal de las rutas.
-ROOT_URLCONF = 'pr_patitas.urls'  # Utilizar las rutas definidas en pr_patitas/urls.py.
+# Configurar las rutas principales.
+ROOT_URLCONF = 'pr_patitas.urls'
 
-# Configurar plantillas HTML.
+# Configurar las plantillas HTML.
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',  # Utilizar el motor de plantillas de Django.
-        'DIRS': [BASE_DIR / 'templates'],  # Buscar las plantillas HTML en la carpeta general templates.
-        'APP_DIRS': True,  # Permitir que Django busque plantillas dentro de las aplicaciones.
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [BASE_DIR / 'templates'],
+        'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
-                'django.template.context_processors.request',  # Enviar información de la solicitud a las plantillas.
-                'django.contrib.auth.context_processors.auth',  # Permitir consultar los datos del usuario.
-                'django.contrib.messages.context_processors.messages',  # Permitir mostrar mensajes en las plantillas.
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
             ],
         },
     },
 ]
 
-# Indicar el archivo que utilizará Django para ejecutar el proyecto mediante WSGI.
-WSGI_APPLICATION = 'pr_patitas.wsgi.application'  # Conectar el proyecto con su configuración WSGI.
+# Configurar la aplicación WSGI.
+WSGI_APPLICATION = 'pr_patitas.wsgi.application'
 
-# Configurar la base de datos que se utilizará 
+# Configurar SQLite local o PostgreSQL en producción.
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',  # Utilizar SQLite durante el desarrollo local.
-        'NAME': BASE_DIR / 'db.sqlite3',  
-    }
+    'default': dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=300,
+        conn_health_checks=True,
+    )
 }
 
-# Configurar las validaciones que se aplicarán a las contraseñas.
+# Configurar las validaciones de contraseñas.
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',  # Evitar contraseñas parecidas a los datos del usuario.
+        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',  # Exigir una longitud mínima para las contraseñas.
+        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',  # Evitar contraseñas demasiado comunes.
+        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',  # Evitar contraseñas compuestas únicamente por números.
+        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
 
-# Configurar el idioma principal del proyecto.
-LANGUAGE_CODE = 'es-co'  # Mostrar los textos de Django en español de Colombia.
+# Configurar el idioma y la zona horaria.
+LANGUAGE_CODE = 'es-co'
+TIME_ZONE = 'America/Bogota'
+USE_I18N = True
+USE_TZ = True
 
-# Configurar la zona horaria utilizada para las fechas y horas.
-TIME_ZONE = 'America/Bogota'  
-
-# Activar el sistema de traducciones de Django.
-USE_I18N = True  # Permitir que el proyecto utilice traducciones.
-
-# Activar el manejo de fechas con zonas horarias.
-USE_TZ = True  # Permitir que Django administre correctamente las fechas y horas.
-
-# Definir la dirección desde donde se cargarán los archivos estáticos.
-STATIC_URL = '/static/'  # Utilizar esta dirección para cargar CSS, JavaScript e imágenes estáticas.
-
-# Indicar la carpeta donde estarán los archivos estáticos del proyecto.
+# Configurar los archivos estáticos.
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [
-    BASE_DIR / 'static',  # Buscar los archivos estáticos en la carpeta general static.
+    BASE_DIR / 'static',
 ]
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Definir la carpeta donde Django reunirá los archivos estáticos para el despliegue.
-STATIC_ROOT = BASE_DIR / 'staticfiles'  # Guardar aquí los archivos preparados para producción.
+# Configurar el almacenamiento de archivos estáticos en producción.
+if not DEBUG:
+    STORAGES = {
+        'default': {
+            'BACKEND': 'django.core.files.storage.FileSystemStorage',
+        },
+        'staticfiles': {
+            'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+        },
+    }
 
-# Definir la dirección utilizada para acceder a las imágenes y archivos subidos.
-MEDIA_URL = '/media/'  # Utilizar esta dirección para mostrar archivos multimedia.
+# Configurar los archivos multimedia.
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
-# Definir la carpeta donde se guardarán las imágenes y archivos que suban los usuarios.
-MEDIA_ROOT = BASE_DIR / 'media'  # Guardar los archivos subidos dentro de la carpeta media.
-
-# Configurar el tipo de identificador que tendrán los modelos.
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'  # Utilizar identificadores numéricos grandes automáticamente.
-# Definir la dirección de inicio de sesión.
+# Configurar los modelos y el inicio de sesión.
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = 'login'
-
-# Definir la página a la que se redirige después de iniciar sesión.
 LOGIN_REDIRECT_URL = 'inicio'
