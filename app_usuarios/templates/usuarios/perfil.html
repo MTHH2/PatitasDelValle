@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %} {# Heredar la estructura general del sitio. #}
+
+{% block titulo %}Mi perfil | Patitas del Valle{% endblock %} {# Definir el título de la página. #}
+
+{% block contenido %} {# Iniciar el contenido del perfil. #}
+
+<section class="auth-container"> {# Organizar la información del perfil. #}
+    <div class="auth-card"> {# Crear la tarjeta del perfil. #}
+        <h1>Mi perfil</h1> {# Mostrar el título de la página. #}
+        <p>Consulta tus datos personales y tus mascotas.</p> {# Explicar el contenido. #}
+
+        <div class="form-group"> {# Agrupar la información personal. #}
+            <p><strong>Usuario:</strong> {{ perfil.usuario.username }}</p> {# Mostrar el nombre de usuario. #}
+            <p><strong>Nombre:</strong> {{ perfil.usuario.first_name }}</p> {# Mostrar el nombre del cliente. #}
+            <p><strong>Apellidos:</strong> {{ perfil.usuario.last_name }}</p> {# Mostrar los apellidos del cliente. #}
+            <p><strong>Correo:</strong> {{ perfil.usuario.email }}</p> {# Mostrar el correo electrónico. #}
+            <p><strong>Teléfono:</strong> {{ perfil.telefono }}</p> {# Mostrar el teléfono. #}
+            <p><strong>Dirección:</strong> {{ perfil.direccion }}</p> {# Mostrar la dirección. #}
+            <p><strong>Barrio:</strong> {{ perfil.barrio }}</p> {# Mostrar el barrio. #}
+        </div>
+
+        <h2>Mis mascotas</h2> {# Mostrar el título de la sección de mascotas. #}
+
+        {% for mascota in mascotas %} {# Recorrer las mascotas del usuario. #}
+            <div class="form-group"> {# Agrupar los datos de cada mascota. #}
+                <p><strong>Nombre:</strong> {{ mascota.nombre }}</p> {# Mostrar el nombre de la mascota. #}
+                <p><strong>Especie:</strong> {{ mascota.get_especie_display }}</p> {# Mostrar la especie. #}
+                <p><strong>Raza:</strong> {{ mascota.raza|default:"No especificada" }}</p> {# Mostrar la raza. #}
+                <p><strong>Edad:</strong> {{ mascota.edad_anios }} años</p> {# Mostrar la edad. #}
+            </div>
+        {% empty %} {# Comprobar si el usuario no tiene mascotas. #}
+            <p>Aún no has registrado mascotas.</p> {# Informar que no existen mascotas registradas. #}
+        {% endfor %} {# Finalizar el recorrido de mascotas. #}
+
+        <a class="button primary" href="{% url 'nueva_mascota' %}">Registrar mascota</a> {# Enlazar con el formulario de mascotas. #}
+    </div>
+</section>
+
+{% endblock %} {# Finalizar el contenido del perfil. #}
