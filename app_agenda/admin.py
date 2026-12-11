@@ -3,6 +3,7 @@ from django.contrib import admin
 from .models import Cita
 
 
+# Administrar las citas de los clientes.
 @admin.register(Cita)
 class CitaAdmin(admin.ModelAdmin):
     list_display = (
