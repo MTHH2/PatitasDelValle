@@ -1,0 +1,16 @@
+
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>Cargar datos de ejemplo</h1>
+
+<p>Se crearán categorías, productos y servicios de prueba que todavía no existan.</p>
+<p>Los registros existentes no se eliminarán ni se duplicarán.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="default">Cargar datos</button>
+    <a href="{% url 'admin:index' %}">Cancelar</a>
+</form>
+{% endblock %}
+
