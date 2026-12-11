@@ -1,542 +1,685 @@
 
+/* CONFIGURACIÓN GENERAL */
+
 /* Aplicar el modelo de caja a todos los elementos. */
 * {
     box-sizing: border-box; /* Incluir bordes y relleno en las dimensiones. */
-} /* Finalizar la configuración general. */
+}
 
-/* Definir los colores principales del diseño. */
+/* Definir los colores principales del proyecto. */
 :root {
-    --page: #dbaa8b; /* Definir el fondo café crema. */
-    --panel: #f8efd9; /* Definir el fondo de las tarjetas. */
-    --border: #d6bd91; /* Definir los bordes en tono arena. */
-    --cream: #493321; /* Definir el color principal del texto. */
-    --muted: #806344; /* Definir el color secundario del texto. */
-    --gold: #d9aa5b; /* Definir el color dorado. */
-    --orange: #bd7835; /* Definir el color de los botones. */
-} /* Finalizar la paleta de colores. */
+    --page: #21150f; /* Fondo marrón oscuro. */
+    --panel: #2d1e15; /* Fondo de tarjetas y paneles. */
+    --border: #503824; /* Bordes café. */
+    --cream: #fff0d2; /* Texto principal crema. */
+    --muted: #f2c58d; /* Texto secundario beige. */
+    --gold: #f8c76f; /* Color dorado. */
+    --orange: #ee9638; /* Color naranja. */
+}
 
-/* Activar el desplazamiento suave entre secciones. */
+/* Activar el desplazamiento suave. */
 html {
-    scroll-behavior: smooth; /* Desplazar suavemente al cambiar de sección. */
-} /* Finalizar la configuración del desplazamiento. */
+    scroll-behavior: smooth; /* Suavizar el desplazamiento entre secciones. */
+}
 
-/* Configurar el aspecto general de la página. */
+/* Configurar el cuerpo de la página. */
 body {
     margin: 0; /* Eliminar el margen predeterminado. */
-    color: var(--cream); /* Aplicar el color principal del texto. */
-    background: var(--page); /* Aplicar el fondo café crema. */
-    font-family: Arial, Helvetica, sans-serif; /* Definir la tipografía general. */
-    font-size: 15px; /* Definir el tamaño base del texto. */
-} /* Finalizar la configuración general. */
+    color: var(--cream); /* Aplicar texto crema. */
+    background: var(--page); /* Aplicar fondo marrón. */
+    font-family: Arial, Helvetica, sans-serif; /* Definir la tipografía. */
+    font-size: 15px; /* Definir el tamaño base. */
+}
 
-/* Estilizar la barra superior. */
+/* AVISO SUPERIOR */
+
+/* Estilizar la franja de bienvenida. */
 .announcement {
-    min-height: 34px; /* Definir la altura mínima. */
-    padding: 7px 12px; /* Añadir espacio interior. */
+    height: 34px; /* Definir la altura. */
     display: flex; /* Activar la distribución flexible. */
-    align-items: center; /* Centrar verticalmente el contenido. */
-    justify-content: center; /* Centrar horizontalmente el contenido. */
-    background: #60452d; /* Aplicar un fondo café. */
-    border-bottom: 1px solid #795a39; /* Separar la barra del encabezado. */
-    color: #fff3dc; /* Aplicar un texto crema claro. */
-    font-size: 12px; /* Definir el tamaño del texto. */
+    align-items: center; /* Centrar verticalmente. */
+    justify-content: center; /* Centrar horizontalmente. */
+    background: #100b08; /* Aplicar marrón oscuro. */
+    border-bottom: 1px solid #392719; /* Añadir borde inferior. */
+    color: var(--cream); /* Aplicar texto crema. */
+    font-size: 12px; /* Definir el tamaño. */
     font-weight: bold; /* Resaltar el aviso. */
-    text-align: center; /* Centrar el texto en pantallas pequeñas. */
-} /* Finalizar la barra superior. */
+}
 
-/* Estilizar la navegación principal. */
+/* BARRA DE NAVEGACIÓN */
+
+/* Centrar la barra de navegación. */
 .navbar {
-    min-height: 76px; /* Definir la altura mínima del encabezado. */
-    padding: 10px max(24px, calc((100% - 1120px) / 2)); /* Centrar el contenido del encabezado. */
-    display: flex; /* Distribuir la marca y el menú. */
-    align-items: center; /* Centrar los elementos verticalmente. */
-    justify-content: space-between; /* Separar la marca del menú. */
-    gap: 18px; /* Separar los elementos. */
-    background: #f8efd9; /* Aplicar el fondo crema. */
+    width: 100%; /* Ocupar todo el ancho disponible. */
+    min-height: 76px; /* Mantener la altura de la barra. */
+    padding: 10px 16px; /* Añadir espacio interior. */
+    display: flex; /* Activar la distribución flexible. */
+    justify-content: center; /* Centrar el contenido horizontalmente. */
+    align-items: center; /* Centrar verticalmente. */
+    background: var(--panel); /* Aplicar el fondo marrón. */
     border-bottom: 1px solid var(--border); /* Añadir el borde inferior. */
-} /* Finalizar la navegación. */
+}
 
-/* Estilizar el enlace de la marca. */
+/* Mantener el logo y los botones juntos. */
+.header-content {
+    display: flex; /* Colocar la marca y el menú en una fila. */
+    align-items: center; /* Alinear ambos elementos verticalmente. */
+    justify-content: center; /* Centrar el conjunto completo. */
+    flex-wrap: wrap; /* Adaptar el contenido si falta espacio. */
+    gap: 14px; /* Mantener poca separación entre marca y menú. */
+    width: max-content; /* Ajustar el ancho al contenido. */
+    max-width: 100%; /* Evitar que sobresalga de la pantalla. */
+    margin: 0 auto; /* Centrar el contenedor. */
+}
+
+/* Organizar el logo y el nombre del negocio. */
 .brand {
-    display: flex; /* Alinear el logo y el texto. */
-    align-items: center; /* Centrar los elementos verticalmente. */
-    gap: 10px; /* Separar el logo del nombre. */
+    display: flex; /* Alinear el logo y los textos. */
+    align-items: center; /* Centrar verticalmente. */
+    justify-content: center; /* Centrar la marca. */
+    gap: 8px; /* Acercar el logo al nombre. */
+    min-width: 0; /* Evitar espacios innecesarios. */
     color: inherit; /* Mantener el color heredado. */
     text-decoration: none; /* Eliminar el subrayado. */
-    min-width: 0; /* Permitir que la marca se adapte. */
-} /* Finalizar el enlace de marca. */
+}
 
-/* Estilizar el logotipo del encabezado. */
+/* Ajustar el logotipo. */
 .brand img {
-    width: 46px; /* Definir el ancho del logo. */
-    height: 46px; /* Definir la altura del logo. */
+    width: 45px; /* Definir el ancho. */
+    height: 45px; /* Definir la altura. */
     border-radius: 10px; /* Redondear las esquinas. */
-    object-fit: contain; /* Mostrar el logo completo. */
-    background: #fff8e9; /* Integrar el logo con el fondo claro. */
-} /* Finalizar el logotipo. */
+    object-fit: cover; /* Ajustar la imagen. */
+}
 
-/* Organizar el nombre y el subtítulo de la marca. */
+/* Organizar el nombre y el subtítulo. */
 .brand-copy {
     display: flex; /* Activar la distribución flexible. */
     flex-direction: column; /* Colocar los textos verticalmente. */
-    gap: 4px; /* Separar el nombre del subtítulo. */
-} /* Finalizar el texto de marca. */
+    gap: 4px; /* Separar los textos. */
+}
 
 /* Estilizar el nombre del negocio. */
 .brand-copy strong {
     font-family: Georgia, "Times New Roman", serif; /* Aplicar tipografía serif. */
-    font-size: 20px; /* Definir el tamaño del nombre. */
+    font-size: 21px; /* Definir el tamaño. */
     line-height: 1; /* Ajustar la altura de línea. */
-} /* Finalizar el nombre. */
+    color: var(--cream); /* Aplicar texto crema. */
+}
 
 /* Estilizar el subtítulo de la marca. */
 .brand-copy small {
-    color: var(--muted); /* Aplicar un tono café secundario. */
-    font-size: 11px; /* Definir el tamaño del subtítulo. */
+    color: #f5d2a4; /* Aplicar beige claro. */
+    font-size: 11px; /* Definir el tamaño. */
     font-weight: bold; /* Resaltar el subtítulo. */
-} /* Finalizar el subtítulo. */
+}
 
-/* Organizar los enlaces de navegación. */
+/* Organizar los enlaces del menú. */
 nav {
-    display: flex; /* Colocar los enlaces en una fila. */
-    align-items: center; /* Centrar los enlaces verticalmente. */
-    gap: 3px; /* Separar los enlaces. */
-} /* Finalizar la navegación. */
+    display: flex; /* Colocar los enlaces en fila. */
+    align-items: center; /* Centrar verticalmente. */
+    justify-content: center; /* Centrar los botones. */
+    flex-wrap: wrap; /* Permitir que se adapten. */
+    gap: 5px; /* Reducir la separación. */
+    margin: 0; /* Eliminar márgenes adicionales. */
+}
 
-/* Estilizar cada enlace del menú. */
+/* Estilizar los enlaces de navegación. */
 nav a {
-    padding: 10px 13px; /* Añadir espacio interior. */
-    border-radius: 28px; /* Redondear los enlaces. */
-    color: var(--cream); /* Aplicar el color café del texto. */
+    padding: 9px 13px; /* Añadir espacio interior. */
+    border: 1px solid var(--border); /* Dibujar el borde. */
+    border-radius: 24px; /* Redondear los botones. */
+    background: var(--page); /* Aplicar fondo marrón oscuro. */
+    color: var(--cream); /* Aplicar texto crema. */
     text-decoration: none; /* Eliminar el subrayado. */
-    font-size: 13px; /* Definir el tamaño del texto. */
+    font-size: 13px; /* Definir el tamaño. */
     font-weight: bold; /* Resaltar los enlaces. */
     white-space: nowrap; /* Evitar saltos de línea. */
-} /* Finalizar los enlaces. */
+    transition: background 0.2s, color 0.2s, border-color 0.2s; /* Suavizar los cambios. */
+}
 
-/* Resaltar el enlace de la página actual. */
+/* Resaltar los enlaces al pasar el cursor. */
+nav a:hover {
+    background: var(--gold); /* Aplicar fondo dorado. */
+    border-color: var(--gold); /* Cambiar el borde. */
+    color: #2c1b0f; /* Aplicar texto marrón. */
+}
+
+/* Destacar el enlace activo. */
 nav a.active {
-    color: #fff8e9; /* Aplicar texto crema claro. */
-    background: #795632; /* Aplicar un fondo café. */
-} /* Finalizar el enlace activo. */
+    background: var(--gold); /* Aplicar fondo dorado. */
+    border-color: var(--gold); /* Aplicar borde dorado. */
+    color: #2c1b0f; /* Aplicar texto marrón. */
+}
 
-/* Crear la distribución de la presentación principal. */
+/* Mostrar el nombre del usuario conectado. */
+.nav-user {
+    color: var(--cream); /* Aplicar texto crema. */
+    font-size: 13px; /* Definir el tamaño. */
+    font-weight: bold; /* Resaltar el nombre. */
+}
+
+/* Organizar el formulario de cierre de sesión. */
+.logout-form {
+    display: inline-flex; /* Mantener el formulario en línea. */
+    margin: 0; /* Eliminar los márgenes. */
+}
+
+/* Estilizar el botón de cierre de sesión. */
+.nav-logout {
+    padding: 9px 13px; /* Añadir espacio interior. */
+    border: 1px solid var(--border); /* Dibujar el borde. */
+    border-radius: 24px; /* Redondear el botón. */
+    background: var(--page); /* Aplicar fondo marrón. */
+    color: var(--cream); /* Aplicar texto crema. */
+    font: inherit; /* Heredar la tipografía. */
+    font-size: 13px; /* Definir el tamaño. */
+    font-weight: bold; /* Resaltar el texto. */
+    cursor: pointer; /* Mostrar el cursor de selección. */
+}
+
+/* Cambiar el botón al pasar el cursor. */
+.nav-logout:hover {
+    background: var(--gold); /* Aplicar fondo dorado. */
+    border-color: var(--gold); /* Cambiar el borde. */
+    color: #2c1b0f; /* Aplicar texto marrón. */
+}
+
+/* SECCIÓN PRINCIPAL */
+
+/* Crear la distribución de la portada. */
 .hero {
-    width: min(1120px, calc(100% - 40px)); /* Limitar y centrar el contenido. */
-    margin: 0 auto; /* Centrar horizontalmente la sección. */
     display: grid; /* Activar la cuadrícula. */
-    grid-template-columns: 1.1fr 0.8fr; /* Distribuir texto e imagen. */
-    align-items: center; /* Centrar las columnas verticalmente. */
-    gap: 36px; /* Separar moderadamente las columnas. */
-    padding: 30px 0 22px; /* Reducir el espacio alrededor. */
-} /* Finalizar la presentación principal. */
+    grid-template-columns: 1.2fr 0.9fr; /* Distribuir texto e imagen. */
+    align-items: center; /* Centrar las columnas. */
+    gap: 32px; /* Separar las columnas. */
+    padding: 40px 16px 18px; /* Añadir espacio alrededor. */
+}
 
-/* Ajustar el contenido textual de la presentación. */
+/* Ajustar el contenido de texto. */
 .hero-copy {
-    padding-top: 0; /* Eliminar el espacio superior adicional. */
-} /* Finalizar el contenido de texto. */
+    padding-top: 2px; /* Añadir espacio superior. */
+}
 
 /* Estilizar la etiqueta de presentación. */
 .eyebrow {
     display: inline-block; /* Mantener la etiqueta en línea. */
-    padding: 7px 12px; /* Añadir espacio interior. */
-    margin-bottom: 12px; /* Separar la etiqueta del título. */
+    padding: 8px 14px; /* Añadir espacio interior. */
+    margin-bottom: 14px; /* Separar del título. */
     border: 1px solid var(--border); /* Dibujar el borde. */
     border-radius: 22px; /* Redondear la etiqueta. */
-    color: #89663b; /* Aplicar un tono café dorado. */
-    font-size: 12px; /* Definir el tamaño del texto. */
-    font-weight: bold; /* Resaltar la etiqueta. */
-} /* Finalizar la etiqueta. */
+    color: #f7d5a7; /* Aplicar texto beige. */
+    font-size: 12px; /* Definir el tamaño. */
+    font-weight: bold; /* Resaltar el texto. */
+}
 
 /* Estilizar los títulos principales. */
-h1,
-h2 {
+h1, h2 {
     font-family: Georgia, "Times New Roman", serif; /* Aplicar tipografía serif. */
-    color: #503923; /* Aplicar un tono café oscuro. */
-} /* Finalizar los títulos principales. */
+    color: var(--cream); /* Aplicar texto crema. */
+}
 
 /* Estilizar el título principal. */
 h1 {
     margin: 0 0 12px; /* Ajustar los márgenes. */
-    font-size: clamp(34px, 4vw, 46px); /* Adaptar el tamaño a la pantalla. */
-    line-height: 1.05; /* Compactar las líneas. */
+    font-size: clamp(34px, 5vw, 48px); /* Adaptar el tamaño. */
+    line-height: 0.99; /* Compactar las líneas. */
     letter-spacing: -0.8px; /* Ajustar el espacio entre letras. */
-} /* Finalizar el título principal. */
+}
 
-/* Estilizar el texto de presentación. */
+/* Estilizar la descripción de la portada. */
 .hero-copy p {
-    margin: 0; /* Eliminar los márgenes predeterminados. */
-    color: var(--muted); /* Aplicar el color secundario. */
-    font-size: 16px; /* Definir el tamaño del texto. */
-    line-height: 1.5; /* Mejorar la separación de líneas. */
-} /* Finalizar el texto de presentación. */
+    margin: 0; /* Eliminar los márgenes. */
+    color: #f3c48d; /* Aplicar texto beige. */
+    font-size: 17px; /* Definir el tamaño. */
+    line-height: 1.55; /* Mejorar la lectura. */
+}
 
 /* Organizar los botones principales. */
 .hero-actions {
-    display: flex; /* Colocar los botones en una fila. */
-    flex-wrap: wrap; /* Permitir saltos en pantallas pequeñas. */
-    gap: 10px; /* Separar los botones. */
-    margin-top: 20px; /* Separar los botones del texto. */
-} /* Finalizar los botones principales. */
+    display: flex; /* Colocar los botones en fila. */
+    flex-wrap: wrap; /* Permitir saltos de línea. */
+    gap: 12px; /* Separar los botones. */
+    margin-top: 25px; /* Separar del texto. */
+}
+
+/* BOTONES */
 
 /* Estilizar los botones generales. */
 .button {
-    display: inline-flex; /* Alinear el contenido del botón. */
-    align-items: center; /* Centrar verticalmente el texto. */
-    justify-content: center; /* Centrar horizontalmente el texto. */
-    min-height: 44px; /* Definir la altura mínima. */
-    padding: 0 21px; /* Añadir espacio horizontal. */
+    display: inline-flex; /* Alinear el contenido. */
+    align-items: center; /* Centrar verticalmente. */
+    justify-content: center; /* Centrar horizontalmente. */
+    min-height: 48px; /* Definir la altura. */
+    padding: 0 25px; /* Añadir espacio horizontal. */
     border-radius: 28px; /* Redondear los botones. */
-    border: 1px solid #98764d; /* Dibujar el borde. */
-    color: #fff8e9; /* Aplicar el color del texto. */
+    border: 1px solid #5a3e27; /* Dibujar el borde. */
+    color: #fff1d7; /* Aplicar texto crema. */
     text-decoration: none; /* Eliminar el subrayado. */
-    font-size: 13px; /* Definir el tamaño del texto. */
+    font-size: 14px; /* Definir el tamaño. */
     font-weight: bold; /* Resaltar el texto. */
     white-space: nowrap; /* Evitar saltos de línea. */
-} /* Finalizar los botones. */
+}
 
 /* Estilizar el botón principal. */
 .button.primary {
-    min-width: 150px; /* Definir el ancho mínimo. */
-    background: var(--orange); /* Aplicar el fondo café anaranjado. */
-    border-color: var(--orange); /* Ajustar el borde. */
-    color: #fff8e9; /* Aplicar texto claro. */
-    box-shadow: inset 0 -3px 0 rgba(92, 51, 19, 0.15); /* Añadir profundidad al botón. */
-} /* Finalizar el botón principal. */
+    min-width: 158px; /* Definir el ancho mínimo. */
+    background: var(--orange); /* Aplicar fondo naranja. */
+    border-color: #e58c30; /* Ajustar el borde. */
+    color: #24160e; /* Aplicar texto marrón oscuro. */
+    box-shadow: inset 0 -3px 0 rgba(140, 72, 17, 0.25); /* Añadir profundidad. */
+}
 
 /* Estilizar el botón secundario. */
 .button.secondary {
-    min-width: 190px; /* Definir el ancho mínimo. */
-    background: #765638; /* Aplicar el fondo café. */
-    border-color: #765638; /* Ajustar el borde. */
-    color: #fff8e9; /* Aplicar texto claro. */
-} /* Finalizar el botón secundario. */
+    min-width: 201px; /* Definir el ancho mínimo. */
+    background: #2b1c14; /* Aplicar fondo marrón. */
+}
 
 /* Estilizar el contenedor de la imagen principal. */
 .hero-picture {
-    width: 100%; /* Ocupar el ancho disponible. */
-    max-width: 390px; /* Evitar que el logo sea demasiado grande. */
-    justify-self: center; /* Centrar el contenedor en su columna. */
-    padding: 10px; /* Separar la imagen del borde. */
-    border: 1px solid var(--border); /* Dibujar el borde exterior. */
-    border-radius: 22px; /* Redondear el contenedor. */
-    background: #f8efd9; /* Aplicar el fondo crema. */
-    box-shadow: 0 6px 16px rgba(87, 60, 31, 0.12); /* Añadir una sombra suave. */
-} /* Finalizar el contenedor de imagen. */
+    padding: 11px; /* Separar la imagen del borde. */
+    border: 2px solid var(--border); /* Dibujar el borde. */
+    border-radius: 28px; /* Redondear las esquinas. */
+    background: #2a1b13; /* Aplicar fondo marrón. */
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2); /* Añadir sombra. */
+}
 
 /* Ajustar la imagen principal. */
 .hero-picture img {
-    display: block; /* Eliminar el espacio inferior de imagen en línea. */
-    width: 100%; /* Ocupar todo el ancho disponible. */
-    aspect-ratio: 1 / 1; /* Mantener una proporción cuadrada. */
-    object-fit: contain; /* Mostrar el logo completo sin recortarlo. */
-    border-radius: 14px; /* Redondear la imagen. */
-} /* Finalizar la imagen principal. */
+    display: block; /* Eliminar espacios sobrantes. */
+    width: 100%; /* Ocupar todo el ancho. */
+    aspect-ratio: 356 / 325; /* Mantener la proporción. */
+    object-fit: cover; /* Ajustar la imagen. */
+    border-radius: 18px; /* Redondear las esquinas. */
+}
 
-/* Organizar los accesos rápidos. */
+/* ACCESOS RÁPIDOS */
+
+/* Organizar las tarjetas de acceso. */
 .quick-links {
-    width: min(1120px, calc(100% - 40px)); /* Limitar y centrar las tarjetas. */
-    margin: 0 auto; /* Centrar horizontalmente la sección. */
     display: grid; /* Activar la cuadrícula. */
-    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Crear tres columnas iguales. */
-    gap: 14px; /* Separar las tarjetas. */
-    padding: 0; /* Eliminar el espacio lateral adicional. */
-} /* Finalizar los accesos rápidos. */
+    grid-template-columns: repeat(3, 1fr); /* Crear tres columnas. */
+    gap: 16px; /* Separar las tarjetas. */
+    padding: 0 16px; /* Añadir espacio lateral. */
+}
 
 /* Estilizar las tarjetas de acceso. */
 .quick-card {
-    min-height: 104px; /* Definir la altura mínima. */
+    min-height: 115px; /* Definir la altura mínima. */
     display: flex; /* Alinear imagen y texto. */
     align-items: center; /* Centrar verticalmente. */
-    gap: 13px; /* Separar imagen y texto. */
-    padding: 12px; /* Añadir espacio interior. */
+    gap: 16px; /* Separar imagen y texto. */
+    padding: 15px; /* Añadir espacio interior. */
     border: 1px solid var(--border); /* Dibujar el borde. */
-    border-radius: 17px; /* Redondear las esquinas. */
-    background: var(--panel); /* Aplicar el fondo crema de tarjeta. */
+    border-radius: 21px; /* Redondear las esquinas. */
+    background: var(--panel); /* Aplicar fondo marrón. */
     color: inherit; /* Mantener el color heredado. */
     text-decoration: none; /* Eliminar el subrayado. */
-    box-shadow: 0 5px 12px rgba(87, 60, 31, 0.08); /* Añadir sombra suave. */
-} /* Finalizar las tarjetas de acceso. */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14); /* Añadir sombra. */
+}
 
-/* Ajustar las imágenes de los accesos. */
+/* Ajustar las imágenes de acceso. */
 .quick-card img {
-    width: 72px; /* Definir el ancho de la imagen. */
-    height: 72px; /* Definir la altura de la imagen. */
-    flex: 0 0 72px; /* Mantener el tamaño fijo. */
-    border-radius: 12px; /* Redondear la imagen. */
+    width: 82px; /* Definir el ancho. */
+    height: 82px; /* Definir la altura. */
+    flex: 0 0 82px; /* Mantener el tamaño fijo. */
+    border-radius: 14px; /* Redondear las esquinas. */
     object-fit: cover; /* Ajustar la imagen. */
-} /* Finalizar las imágenes de acceso. */
+}
 
-/* Organizar el texto de los accesos. */
+/* Organizar los textos de acceso. */
 .quick-card span {
     display: flex; /* Activar la distribución flexible. */
     flex-direction: column; /* Colocar los textos verticalmente. */
-    gap: 5px; /* Separar los textos. */
-} /* Finalizar el texto de acceso. */
+    gap: 7px; /* Separar los textos. */
+}
 
 /* Estilizar los nombres de los accesos. */
 .quick-card strong {
-    font-size: 15px; /* Definir el tamaño del nombre. */
-} /* Finalizar los nombres. */
+    color: var(--cream); /* Aplicar texto crema. */
+    font-size: 16px; /* Definir el tamaño. */
+}
 
-/* Estilizar las descripciones de los accesos. */
+/* Estilizar las descripciones de acceso. */
 .quick-card small {
-    color: var(--muted); /* Aplicar el color secundario. */
-    font-size: 13px; /* Definir el tamaño del texto. */
-    line-height: 1.35; /* Ajustar la separación de líneas. */
-} /* Finalizar las descripciones. */
+    color: #f1c28b; /* Aplicar texto beige. */
+    font-size: 14px; /* Definir el tamaño. */
+    line-height: 1.35; /* Mejorar la lectura. */
+}
+
+/* SERVICIOS */
 
 /* Estilizar la sección de servicios. */
 .services {
-    width: min(1120px, calc(100% - 40px)); /* Limitar y centrar la sección. */
-    margin: 0 auto; /* Centrar horizontalmente la sección. */
-    padding: 32px 0 24px; /* Reducir el espacio alrededor. */
-} /* Finalizar la sección de servicios. */
+    padding: 46px 16px 55px; /* Añadir espacio alrededor. */
+}
 
 /* Estilizar el título de servicios. */
 .services h2 {
-    margin: 0 0 19px; /* Separar el título de las tarjetas. */
-    font-size: 29px; /* Definir el tamaño del título. */
+    margin: 0 0 26px; /* Separar el título de las tarjetas. */
+    font-size: 30px; /* Definir el tamaño. */
     letter-spacing: -0.5px; /* Ajustar el espacio entre letras. */
-} /* Finalizar el título de servicios. */
+}
 
 /* Organizar las tarjetas de servicios. */
 .service-grid {
     display: grid; /* Activar la cuadrícula. */
     grid-template-columns: repeat(3, minmax(0, 1fr)); /* Crear tres columnas. */
-    gap: 16px; /* Separar las tarjetas. */
-} /* Finalizar la cuadrícula. */
+    gap: 20px; /* Separar las tarjetas. */
+}
 
-/* Estilizar cada tarjeta de servicio. */
+/* Estilizar las tarjetas de servicios. */
 .service-card {
     overflow: hidden; /* Evitar que el contenido sobresalga. */
-    min-height: 420px; /* Definir la altura mínima. */
+    min-height: 441px; /* Definir la altura mínima. */
     border: 1px solid var(--border); /* Dibujar el borde. */
-    border-radius: 18px; /* Redondear las esquinas. */
-    background: var(--panel); /* Aplicar el fondo crema de tarjeta. */
-    box-shadow: 0 6px 14px rgba(87, 60, 31, 0.09); /* Añadir sombra suave. */
-} /* Finalizar la tarjeta. */
+    border-radius: 23px; /* Redondear las esquinas. */
+    background: var(--panel); /* Aplicar fondo marrón. */
+    box-shadow: 0 8px 17px rgba(0, 0, 0, 0.18); /* Añadir sombra. */
+}
 
 /* Ajustar las imágenes de servicios. */
 .service-image {
-    display: block; /* Eliminar el espacio inferior de imagen en línea. */
+    display: block; /* Eliminar espacios sobrantes. */
     width: 100%; /* Ocupar todo el ancho. */
-    height: 165px; /* Definir la altura de la imagen. */
-    object-fit: cover; /* Recortar sin deformar. */
-} /* Finalizar las imágenes de servicios. */
+    height: 174px; /* Definir la altura. */
+    object-fit: cover; /* Ajustar la imagen. */
+}
 
-/* Organizar el contenido de las tarjetas. */
+/* Organizar el contenido de servicios. */
 .service-content {
-    min-height: 254px; /* Definir la altura del contenido. */
-    padding: 14px 15px 16px; /* Añadir espacio interior. */
+    min-height: 264px; /* Definir la altura mínima. */
+    padding: 15px 17px 19px; /* Añadir espacio interior. */
     display: flex; /* Activar la distribución flexible. */
-    flex-direction: column; /* Colocar los elementos verticalmente. */
+    flex-direction: column; /* Colocar elementos verticalmente. */
     align-items: flex-start; /* Alinear el contenido a la izquierda. */
-} /* Finalizar el contenido de tarjetas. */
+}
 
 /* Estilizar las etiquetas de categoría. */
 .tag {
-    padding: 5px 10px; /* Añadir espacio interior. */
-    border: 1px solid #d4b47d; /* Dibujar el borde. */
+    padding: 5px 11px; /* Añadir espacio interior. */
+    border: 1px solid #5b3e27; /* Dibujar el borde. */
     border-radius: 18px; /* Redondear la etiqueta. */
-    color: #89663b; /* Aplicar el color del texto. */
-    font-size: 10px; /* Definir el tamaño. */
+    color: #f4bf7c; /* Aplicar texto dorado. */
+    font-size: 11px; /* Definir el tamaño. */
     line-height: 1; /* Ajustar la altura de línea. */
     font-weight: bold; /* Resaltar la categoría. */
-    letter-spacing: 0.3px; /* Separar ligeramente las letras. */
-} /* Finalizar las etiquetas. */
+    letter-spacing: 0.3px; /* Separar las letras. */
+}
 
-/* Estilizar los nombres de los servicios. */
+/* Estilizar los nombres de servicios. */
 .service-content h3 {
-    margin: 9px 0 7px; /* Ajustar los márgenes. */
-    font-size: 16px; /* Definir el tamaño del título. */
-    line-height: 1.4; /* Ajustar la separación de líneas. */
-} /* Finalizar los nombres de servicios. */
+    margin: 10px 0 8px; /* Ajustar los márgenes. */
+    color: var(--cream); /* Aplicar texto crema. */
+    font-size: 17px; /* Definir el tamaño. */
+    line-height: 1.5; /* Mejorar la lectura. */
+}
 
 /* Estilizar las descripciones de servicios. */
 .service-content p {
-    margin: 0; /* Eliminar los márgenes predeterminados. */
-    color: var(--muted); /* Aplicar el color secundario. */
-    font-size: 13px; /* Definir el tamaño del texto. */
-    line-height: 1.5; /* Mejorar la lectura. */
-} /* Finalizar las descripciones. */
+    margin: 0; /* Eliminar los márgenes. */
+    color: #f0c18a; /* Aplicar texto beige. */
+    font-size: 14px; /* Definir el tamaño. */
+    line-height: 1.55; /* Mejorar la lectura. */
+}
 
-/* Posicionar el precio en la parte inferior. */
+/* PRECIOS */
+
+/* Organizar la información del precio. */
 .price {
     margin-top: auto; /* Desplazar el precio hacia abajo. */
-    padding-top: 15px; /* Separar el precio del texto anterior. */
-    margin-bottom: 11px; /* Separar el precio del botón. */
-    color: var(--cream); /* Aplicar el color café. */
-} /* Finalizar el precio. */
+    padding-top: 20px; /* Separar del texto anterior. */
+    margin-bottom: 13px; /* Separar del botón. */
+    color: var(--cream); /* Aplicar texto crema. */
+}
 
-/* Estilizar el valor del precio. */
+/* Resaltar el valor del precio. */
 .price strong {
-    font-size: 17px; /* Resaltar el precio. */
-} /* Finalizar el valor. */
+    color: var(--cream); /* Aplicar texto crema. */
+    font-size: 18px; /* Definir el tamaño. */
+}
 
 /* Estilizar la duración del servicio. */
 .price span {
-    font-size: 12px; /* Definir el tamaño de la duración. */
-    color: var(--muted); /* Aplicar el color secundario. */
-} /* Finalizar la duración. */
+    color: var(--muted); /* Aplicar texto beige. */
+    font-size: 13px; /* Definir el tamaño. */
+}
 
 /* Estilizar los botones pequeños. */
 .button.small {
-    min-height: 35px; /* Definir la altura del botón. */
-    padding: 0 15px; /* Añadir espacio horizontal. */
-    border-color: #c79a56; /* Aplicar el borde dorado. */
-    background: var(--gold); /* Aplicar el fondo dorado. */
-    color: #493321; /* Aplicar texto café. */
-    font-size: 12px; /* Definir el tamaño del texto. */
-} /* Finalizar los botones pequeños. */
+    min-height: 37px; /* Definir la altura. */
+    padding: 0 16px; /* Añadir espacio horizontal. */
+    border-color: #e8b45d; /* Aplicar borde dorado. */
+    background: var(--gold); /* Aplicar fondo dorado. */
+    color: #2b1a0f; /* Aplicar texto marrón. */
+    font-size: 13px; /* Definir el tamaño. */
+}
 
-/* Estilizar el banner inferior. */
-.banner-inferior {
-    width: min(1120px, calc(100% - 40px)); /* Limitar y centrar el banner. */
-    margin: 8px auto 32px; /* Centrar y reducir los espacios verticales. */
-} /* Finalizar el contenedor del banner. */
-
-/* Ajustar la imagen del banner. */
-.banner-inferior img {
-    display: block; /* Evitar espacios sobrantes debajo de la imagen. */
-    width: 100%; /* Adaptar la imagen al ancho del contenedor. */
-    height: auto; /* Conservar las proporciones originales. */
-    border: 1px solid var(--border); /* Mantener el borde del diseño. */
-    border-radius: 16px; /* Redondear las esquinas. */
-} /* Finalizar la imagen del banner. */
-
-/* Estilizar los mensajes de Django. */
-.mensaje-django {
-    width: min(1120px, calc(100% - 40px)); /* Limitar y centrar el mensaje. */
-    margin: 12px auto; /* Centrar el mensaje. */
-    padding: 12px 16px; /* Añadir espacio interior. */
-    border: 1px solid var(--border); /* Dibujar el borde. */
-    border-radius: 12px; /* Redondear el mensaje. */
-    background: var(--panel); /* Aplicar el fondo de tarjeta. */
-    color: var(--cream); /* Aplicar el color del texto. */
-} /* Finalizar los mensajes. */
+/* PIE DE PÁGINA */
 
 /* Estilizar el pie de página. */
 footer {
     min-height: 58px; /* Definir la altura mínima. */
-    padding: 15px max(24px, calc((100% - 1120px) / 2)); /* Centrar el contenido del pie. */
+    padding: 16px; /* Añadir espacio interior. */
     display: flex; /* Distribuir los elementos. */
     align-items: center; /* Centrar verticalmente. */
-    justify-content: space-between; /* Separar nombre y horario. */
-    gap: 15px; /* Separar los elementos. */
+    justify-content: space-between; /* Separar los elementos. */
+    gap: 15px; /* Separar los textos. */
     border-top: 1px solid var(--border); /* Dibujar el borde superior. */
-    background: #f8efd9; /* Aplicar el fondo crema. */
-    color: var(--muted); /* Aplicar el color secundario. */
-    font-size: 13px; /* Definir el tamaño del texto. */
-} /* Finalizar el pie de página. */
+    background: var(--panel); /* Aplicar fondo marrón. */
+    color: #f3c58e; /* Aplicar texto beige. */
+    font-size: 14px; /* Definir el tamaño. */
+}
 
-/* Resaltar el nombre del negocio en el pie de página. */
+/* Resaltar el nombre del negocio en el pie. */
 footer strong {
-    color: var(--cream); /* Aplicar el color café oscuro. */
-} /* Finalizar el nombre del negocio. */
+    color: var(--cream); /* Aplicar texto crema. */
+}
 
-/* Adaptar la página a tabletas y celulares. */
+/* MENSAJES DE DJANGO */
+
+/* Estilizar los mensajes del sistema. */
+.mensaje-django {
+    margin: 12px 16px; /* Separar el mensaje de los bordes. */
+    padding: 12px 16px; /* Añadir espacio interior. */
+    border: 1px solid var(--border); /* Dibujar el borde. */
+    border-radius: 12px; /* Redondear las esquinas. */
+    background: var(--panel); /* Aplicar fondo marrón. */
+    color: var(--cream); /* Aplicar texto crema. */
+}
+
+/* FORMULARIOS DE AUTENTICACIÓN */
+
+/* Centrar los formularios de acceso. */
+.auth-container {
+    display: flex; /* Activar la distribución flexible. */
+    justify-content: center; /* Centrar horizontalmente. */
+    padding: 45px 20px; /* Separar el formulario de los bordes. */
+}
+
+/* Crear la tarjeta de autenticación. */
+.auth-card {
+    width: 100%; /* Ocupar el ancho disponible. */
+    max-width: 480px; /* Limitar el ancho máximo. */
+    padding: 32px; /* Añadir espacio interior. */
+    border: 1px solid var(--border); /* Dibujar el borde. */
+    border-radius: 18px; /* Redondear las esquinas. */
+    background: var(--panel); /* Aplicar fondo marrón. */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); /* Añadir sombra. */
+}
+
+/* Estilizar el título del formulario. */
+.auth-card h1 {
+    margin-bottom: 10px; /* Separar del contenido. */
+    color: var(--cream); /* Aplicar texto crema. */
+}
+
+/* Estilizar la descripción del formulario. */
+.auth-card p {
+    margin-bottom: 22px; /* Separar de los campos. */
+    color: var(--muted); /* Aplicar texto beige. */
+}
+
+/* Organizar cada campo del formulario. */
+.form-group {
+    margin-bottom: 18px; /* Separar los campos. */
+}
+
+/* Estilizar las etiquetas de los campos. */
+.form-group label {
+    display: block; /* Mostrar la etiqueta en una línea. */
+    margin-bottom: 7px; /* Separar del campo. */
+    color: var(--cream); /* Aplicar texto crema. */
+    font-weight: 600; /* Resaltar la etiqueta. */
+}
+
+/* Estilizar las entradas de texto. */
+.form-group input {
+    width: 100%; /* Ocupar todo el ancho disponible. */
+    padding: 11px 13px; /* Añadir espacio interior. */
+    border: 1px solid var(--border); /* Dibujar el borde. */
+    border-radius: 9px; /* Redondear las esquinas. */
+    background: var(--page); /* Aplicar fondo marrón oscuro. */
+    color: var(--cream); /* Aplicar texto crema. */
+    font: inherit; /* Heredar la tipografía. */
+}
+
+/* Resaltar el campo seleccionado. */
+.form-group input:focus {
+    border-color: var(--gold); /* Cambiar el borde a dorado. */
+    outline: none; /* Eliminar el contorno predeterminado. */
+}
+
+/* Mostrar los errores de validación. */
+.form-error {
+    display: block; /* Mostrar el error debajo del campo. */
+    margin-top: 5px; /* Separar del campo. */
+    color: #ffb0a0; /* Aplicar texto rojo claro. */
+    font-size: 0.88rem; /* Ajustar el tamaño. */
+}
+
+/* Estilizar los enlaces dentro de los formularios. */
+.auth-card a {
+    color: var(--gold); /* Aplicar color dorado. */
+    font-weight: bold; /* Resaltar el enlace. */
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+/* Adaptar la página a pantallas pequeñas. */
 @media (max-width: 760px) {
 
-    /* Colocar la marca y la navegación verticalmente. */
+    /* Ajustar la barra de navegación. */
     .navbar {
-        padding: 12px 20px; /* Ajustar el espacio interior. */
-        align-items: flex-start; /* Alinear los elementos a la izquierda. */
-        flex-direction: column; /* Colocar los elementos en columnas. */
-    } /* Finalizar el encabezado adaptable. */
+        padding: 12px; /* Reducir el espacio interior. */
+    }
 
-    /* Permitir el desplazamiento horizontal del menú. */
+    /* Apilar la marca y el menú en celulares. */
+    .header-content {
+        width: 100%; /* Ocupar el ancho disponible. */
+        flex-direction: column; /* Colocar la marca sobre el menú. */
+        gap: 9px; /* Mantener poca separación. */
+    }
+
+    /* Mantener los botones centrados. */
     nav {
         width: 100%; /* Ocupar el ancho disponible. */
-        overflow-x: auto; /* Permitir desplazamiento horizontal. */
-        padding-bottom: 3px; /* Reservar espacio inferior. */
-    } /* Finalizar el menú adaptable. */
+        justify-content: center; /* Centrar los enlaces. */
+        gap: 5px; /* Mantenerlos juntos. */
+    }
 
-    /* Reducir el espacio interior de los enlaces. */
+    /* Ajustar el tamaño de los enlaces. */
     nav a {
-        padding: 9px 12px; /* Ajustar el tamaño de los enlaces. */
-    } /* Finalizar los enlaces adaptables. */
+        padding: 8px 11px; /* Reducir el espacio interior. */
+        font-size: 12px; /* Reducir el tamaño del texto. */
+    }
 
-    /* Colocar la presentación en una sola columna. */
+    /* Colocar la portada en una columna. */
     .hero {
-        grid-template-columns: 1fr; /* Mostrar una columna. */
-        gap: 22px; /* Reducir la separación. */
-        padding-top: 24px; /* Ajustar el espacio superior. */
-    } /* Finalizar la presentación adaptable. */
+        grid-template-columns: 1fr; /* Mostrar una sola columna. */
+        padding-top: 30px; /* Ajustar el espacio superior. */
+    }
 
-    /* Limitar y centrar la imagen principal. */
+    /* Limitar el ancho de la imagen principal. */
     .hero-picture {
-        max-width: 330px; /* Reducir el tamaño del logo. */
         width: 100%; /* Ocupar el espacio disponible. */
+        max-width: 520px; /* Limitar el ancho máximo. */
         justify-self: center; /* Centrar la imagen. */
-    } /* Finalizar la imagen adaptable. */
+    }
 
-    /* Apilar los accesos rápidos. */
+    /* Apilar las tarjetas de acceso. */
     .quick-links {
         grid-template-columns: 1fr; /* Mostrar una columna. */
-    } /* Finalizar los accesos adaptables. */
+    }
 
-    /* Ajustar la altura de las tarjetas de acceso. */
+    /* Ajustar la altura de los accesos. */
     .quick-card {
-        min-height: 90px; /* Reducir la altura de las tarjetas. */
-    } /* Finalizar las tarjetas adaptables. */
+        min-height: 100px; /* Definir la altura mínima. */
+    }
 
     /* Apilar las tarjetas de servicios. */
     .service-grid {
         grid-template-columns: 1fr; /* Mostrar una columna. */
-    } /* Finalizar la cuadrícula adaptable. */
+    }
 
     /* Permitir que las tarjetas ajusten su altura. */
     .service-card {
         min-height: 0; /* Eliminar la altura mínima fija. */
-    } /* Finalizar las tarjetas adaptables. */
+    }
 
-    /* Ajustar la altura de las imágenes de servicios. */
+    /* Ajustar las imágenes de servicios. */
     .service-image {
-        height: 210px; /* Definir la altura para móviles. */
-    } /* Finalizar las imágenes adaptables. */
+        height: 220px; /* Definir la altura para celulares. */
+    }
 
-    /* Ajustar el contenido de las tarjetas. */
+    /* Ajustar el contenido de servicios. */
     .service-content {
-        min-height: 235px; /* Reducir la altura del contenido. */
-    } /* Finalizar el contenido adaptable. */
+        min-height: 250px; /* Definir la altura mínima. */
+    }
 
-    /* Colocar los elementos del pie verticalmente. */
+    /* Colocar el pie de página en columnas. */
     footer {
-        padding: 16px 20px; /* Ajustar el espacio interior. */
-        align-items: flex-start; /* Alinear los elementos a la izquierda. */
+        align-items: flex-start; /* Alinear a la izquierda. */
         flex-direction: column; /* Apilar los elementos. */
-    } /* Finalizar el pie adaptable. */
+    }
 
-} /* Finalizar los ajustes para tabletas y celulares. */
+    /* Reducir el espacio interior de los formularios. */
+    .auth-card {
+        padding: 25px; /* Ajustar el espacio interior. */
+    }
+}
 
 /* Adaptar los elementos a celulares pequeños. */
 @media (max-width: 420px) {
 
+    /* Permitir que la marca se adapte. */
+    .brand {
+        min-width: 0; /* Eliminar el ancho mínimo. */
+    }
+
     /* Ajustar el título principal. */
     h1 {
-        font-size: 35px; /* Definir el tamaño para pantallas pequeñas. */
-    } /* Finalizar el título adaptable. */
+        font-size: 37px; /* Definir el tamaño para celulares. */
+    }
 
-    /* Eliminar saltos innecesarios en la descripción. */
+    /* Adaptar los saltos de línea de la portada. */
     .hero-copy p br {
-        display: none; /* Permitir que el texto se adapte al ancho. */
-    } /* Finalizar la descripción adaptable. */
+        display: none; /* Permitir que el texto se adapte. */
+    }
 
     /* Apilar los botones principales. */
     .hero-actions {
         flex-direction: column; /* Colocar los botones verticalmente. */
-        align-items: stretch; /* Extender los botones al ancho disponible. */
-    } /* Finalizar los botones adaptables. */
+        align-items: stretch; /* Extender los botones. */
+    }
 
-    /* Extender los botones al ancho de su contenedor. */
-    .hero-actions .button {
-        width: 100%; /* Ocupar todo el ancho disponible. */
-    } /* Finalizar los botones. */
+    /* Extender los botones al ancho disponible. */
+    .button {
+        width: 100%; /* Ocupar todo el ancho. */
+    }
 
     /* Ajustar el título de servicios. */
     .services h2 {
-        font-size: 26px; /* Reducir el tamaño del título. */
-    } /* Finalizar el título de servicios. */
-
-} /* Finalizar los ajustes para celulares pequeños. */
+        font-size: 28px; /* Reducir el tamaño. */
+    }
+}
