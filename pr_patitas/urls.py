@@ -15,17 +15,37 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
+
 # Importar el administrador de Django.
-from django.contrib import admin  # Permitir acceder al panel administrativo.
+from django.contrib import admin
 
 # Importar las funciones necesarias para configurar las rutas.
-from django.urls import path, include  # Permitir definir rutas e incluir las de otras aplicaciones.
+from django.urls import path, include
+
+# Importar la configuración del proyecto.
+from django.conf import settings
+
+# Importar la función para servir archivos multimedia.
+from django.conf.urls.static import static
 
 # Registrar las rutas principales del proyecto.
 urlpatterns = [
-    path('admin/', admin.site.urls),  # Acceder al panel de administración de Django.
-    path('', include('app_usuarios.urls')),  # Conectar las rutas de usuarios con la página principal.
-    path('catalogo/', include('app_catalogo.urls')),  # Conectar las rutas del catálogo.
-    path('tienda/', include('app_pedidos.urls')),  # Conectar las rutas de pedidos y carrito.
-    path('agenda/', include('app_agenda.urls')),  # Conectar las rutas de citas.
+    # Acceder al panel administrativo de Django.
+    path('admin/', admin.site.urls),
+
+    # Conectar las rutas de usuarios con la página principal.
+    path('', include('app_usuarios.urls')),
+
+    # Conectar las rutas del catálogo.
+    path('catalogo/', include('app_catalogo.urls')),
+
+    # Conectar las rutas de pedidos y carrito.
+    path('tienda/', include('app_pedidos.urls')),
+
+    # Conectar las rutas de citas.
+    path('agenda/', include('app_agenda.urls')),
 ]
+
+# Habilitar los archivos multimedia durante el desarrollo.
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
