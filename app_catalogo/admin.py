@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 from .models import Categoria, Producto, Servicio
+from .forms import ProductoForm, ServicioForm
 
 
 @admin.register(Categoria)
@@ -11,6 +12,7 @@ class CategoriaAdmin(admin.ModelAdmin):
 
 @admin.register(Producto)
 class ProductoAdmin(admin.ModelAdmin):
+    form = ProductoForm
     list_display = (
         "id",
         "nombre",
@@ -30,6 +32,7 @@ class ProductoAdmin(admin.ModelAdmin):
             return format_html(
                 '<span style="color: #dc3545; font-weight: bold;">Stock bajo</span>'
             )
+
         return format_html(
             '<span style="color: #198754;">Disponible</span>'
         )
@@ -37,6 +40,7 @@ class ProductoAdmin(admin.ModelAdmin):
 
 @admin.register(Servicio)
 class ServicioAdmin(admin.ModelAdmin):
+    form = ServicioForm
     list_display = (
         "id",
         "nombre",
