@@ -31,6 +31,11 @@
                 <a href="#productos">Productos</a> {# Ir a la sección de productos. #}
                 <a href="#servicios">Servicios</a> {# Ir a la sección de servicios. #}
                 <a href="#agenda">Agenda</a> {# Ir a la sección de agenda. #}
+
+                {% if user.is_authenticated %} {# Comprobar si el usuario inició sesión. #}
+                    <a href="{% url 'perfil' %}">Mi perfil</a> {# Permitir entrar al perfil del usuario. #}
+                {% endif %} {# Cerrar la condición del perfil. #}
+
                 <a href="#pedidos">Mis pedidos</a> {# Ir a la sección de pedidos. #}
 
                 {% if user.is_authenticated %} {# Comprobar si hay un usuario conectado. #}
