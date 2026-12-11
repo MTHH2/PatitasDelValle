@@ -1,0 +1,368 @@
+
+/* Cargar las tipografías del diseño original. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* Definir los colores principales del proyecto. */
+:root {
+    --bg: #FDF7EC; /* Guardar el color crema del fondo. */
+    --surface: #FFFBF4; /* Guardar el color de las superficies. */
+    --soft: #FAF0E1; /* Guardar el color crema secundario. */
+    --ink: #5C361E; /* Guardar el color café principal. */
+    --ink2: #7A4B2A; /* Guardar el color café secundario. */
+    --line: #E6D2B5; /* Guardar el color de los bordes. */
+    --accent: #E8963E; /* Guardar el color naranja principal. */
+    --accent-strong: #D4812B; /* Guardar el naranja oscuro. */
+    --on-accent: #4A2810; /* Guardar el color del texto sobre naranja. */
+    --yellow: #F7C978; /* Guardar el color amarillo decorativo. */
+    --green: #5E8C3A; /* Guardar el verde complementario. */
+    --bar: #5C361E; /* Guardar el color de la navegación. */
+    --bar-ink: #FDF7EC; /* Guardar el color del texto de navegación. */
+    --hero-a: #FFFBF4; /* Guardar el primer color del encabezado principal. */
+    --hero-b: #F3E6CC; /* Guardar el segundo color del encabezado principal. */
+    --shadow: 0 6px 18px rgba(92, 54, 30, 0.10); /* Guardar la sombra de las tarjetas. */
+    --font-display: 'Fraunces', Georgia, serif; /* Guardar la fuente de los títulos. */
+    --font-ui: 'Nunito', system-ui, sans-serif; /* Guardar la fuente de la interfaz. */
+    --font-body: 'Quicksand', system-ui, sans-serif; /* Guardar la fuente del contenido. */
+}
+
+/* Configurar el modo oscuro del sistema. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark; /* Adaptar los controles al modo oscuro. */
+        --bg: #1F1610; /* Cambiar el fondo a café oscuro. */
+        --surface: #2A1E15; /* Cambiar las superficies. */
+        --soft: #33251A; /* Cambiar el fondo secundario. */
+        --ink: #F5E7D0; /* Aclarar el texto principal. */
+        --ink2: #D9BE9C; /* Aclarar el texto secundario. */
+        --line: #4A3626; /* Oscurecer los bordes. */
+        --on-accent: #2A1608; /* Ajustar el texto sobre naranja. */
+        --bar: #120C08; /* Oscurecer la navegación. */
+        --bar-ink: #F5E7D0; /* Aclarar el texto de navegación. */
+        --hero-a: #2A1E15; /* Oscurecer el primer fondo del encabezado. */
+        --hero-b: #3A2A1B; /* Oscurecer el segundo fondo del encabezado. */
+        --shadow: 0 6px 18px rgba(0, 0, 0, 0.35); /* Aumentar la sombra. */
+    }
+}
+
+/* Permitir activar el modo oscuro manualmente. */
+[data-theme="dark"] {
+    color-scheme: dark; /* Adaptar los controles al modo oscuro. */
+    --bg: #1F1610; /* Cambiar el fondo. */
+    --surface: #2A1E15; /* Cambiar las superficies. */
+    --soft: #33251A; /* Cambiar el fondo secundario. */
+    --ink: #F5E7D0; /* Cambiar el texto principal. */
+    --ink2: #D9BE9C; /* Cambiar el texto secundario. */
+    --line: #4A3626; /* Cambiar los bordes. */
+    --on-accent: #2A1608; /* Cambiar el texto sobre naranja. */
+    --bar: #120C08; /* Cambiar la navegación. */
+    --bar-ink: #F5E7D0; /* Cambiar el texto de navegación. */
+    --hero-a: #2A1E15; /* Cambiar el primer fondo del encabezado. */
+    --hero-b: #3A2A1B; /* Cambiar el segundo fondo del encabezado. */
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.35); /* Cambiar las sombras. */
+}
+
+/* Configurar el tamaño de los elementos. */
+* {
+    box-sizing: border-box; /* Incluir bordes y espacios en las dimensiones. */
+}
+
+/* Aplicar los estilos generales de la página. */
+body {
+    background-color: var(--bg); /* Aplicar el fondo crema. */
+    color: var(--ink); /* Aplicar el texto café. */
+    font-family: var(--font-body); /* Utilizar Quicksand en el contenido. */
+    min-height: 100vh; /* Ocupar toda la altura de la pantalla. */
+    display: flex; /* Organizar el contenido de forma flexible. */
+    flex-direction: column; /* Colocar las secciones verticalmente. */
+    margin: 0; /* Eliminar el margen predeterminado. */
+}
+
+/* Configurar los títulos principales. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--ink); /* Aplicar el color café. */
+    font-family: var(--font-display); /* Utilizar Fraunces en los títulos. */
+    font-weight: 600; /* Dar presencia a los encabezados. */
+}
+
+/* Configurar los párrafos y textos generales. */
+p {
+    color: var(--ink2); /* Utilizar el café secundario. */
+    line-height: 1.7; /* Facilitar la lectura. */
+}
+
+/* Mantener los enlaces con los colores del proyecto. */
+a {
+    color: var(--accent-strong); /* Aplicar el naranja oscuro. */
+    text-decoration: none; /* Eliminar el subrayado predeterminado. */
+}
+
+/* Resaltar los enlaces al pasar el cursor. */
+a:hover {
+    color: var(--ink); /* Cambiar el enlace a café. */
+}
+
+/* Personalizar la barra de navegación. */
+.barra-patitas {
+    background-color: var(--bar); /* Aplicar el café de la referencia. */
+    padding: 12px 0; /* Agregar espacio vertical. */
+    box-shadow: var(--shadow); /* Separar visualmente la navegación. */
+}
+
+/* Personalizar el nombre de la marca. */
+.navbar-brand {
+    color: var(--bar-ink); /* Mostrar el nombre en crema. */
+    font-family: var(--font-display); /* Utilizar Fraunces en la marca. */
+    font-size: 1.35rem; /* Ajustar el tamaño del nombre. */
+    font-weight: 600; /* Resaltar el nombre del proyecto. */
+}
+
+/* Mantener el color de la marca al pasar el cursor. */
+.navbar-brand:hover {
+    color: var(--yellow); /* Resaltar la marca en amarillo. */
+}
+
+/* Personalizar los enlaces de navegación. */
+.barra-patitas .nav-link {
+    color: var(--bar-ink); /* Mostrar los enlaces en crema. */
+    font-family: var(--font-ui); /* Utilizar Nunito en la navegación. */
+    font-weight: 700; /* Resaltar los enlaces. */
+    transition: color 0.2s ease; /* Suavizar el cambio de color. */
+}
+
+/* Resaltar los enlaces al pasar el cursor. */
+.barra-patitas .nav-link:hover {
+    color: var(--yellow); /* Cambiar el texto a amarillo. */
+}
+
+/* Personalizar el botón del menú móvil. */
+.barra-patitas .navbar-toggler {
+    border-color: var(--line); /* Aplicar un borde suave. */
+}
+
+/* Mantener visible el botón del menú móvil. */
+.barra-patitas .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(247, 201, 120, 0.25); /* Mostrar el enfoque. */
+}
+
+/* Ajustar el logo de navegación. */
+.logo-nav {
+    width: 44px; /* Establecer el ancho del logo. */
+    height: 44px; /* Establecer la altura del logo. */
+    object-fit: cover; /* Evitar deformaciones. */
+    border-radius: 50%; /* Redondear la imagen. */
+    margin-right: 10px; /* Separar el logo del nombre. */
+    background-color: var(--surface); /* Aplicar un fondo claro. */
+}
+
+/* Mantener flexible el contenido principal. */
+main {
+    flex: 1; /* Ocupar el espacio disponible. */
+    width: 100%; /* Utilizar el ancho disponible. */
+}
+
+/* Personalizar los botones principales. */
+.btn-patitas {
+    background-color: var(--accent); /* Aplicar el naranja principal. */
+    color: var(--on-accent); /* Mostrar el texto café oscuro. */
+    border: 1px solid var(--accent); /* Definir el borde naranja. */
+    border-radius: 999px; /* Redondear completamente el botón. */
+    padding: 10px 22px; /* Agregar espacio interior. */
+    font-family: var(--font-ui); /* Utilizar Nunito en el botón. */
+    font-weight: 800; /* Resaltar el texto. */
+    transition: background-color 0.2s ease, transform 0.2s ease; /* Suavizar los cambios. */
+}
+
+/* Aplicar el efecto de los botones principales. */
+.btn-patitas:hover {
+    background-color: var(--accent-strong); /* Oscurecer el naranja. */
+    color: var(--on-accent); /* Mantener el texto oscuro. */
+    border-color: var(--accent-strong); /* Cambiar el borde. */
+    transform: translateY(-2px); /* Elevar ligeramente el botón. */
+}
+
+/* Personalizar los botones secundarios de Bootstrap. */
+.btn-outline-light {
+    border-radius: 999px; /* Redondear los bordes. */
+    font-family: var(--font-ui); /* Utilizar Nunito. */
+    font-weight: 700; /* Resaltar el texto. */
+}
+
+/* Personalizar las tarjetas de contenido. */
+.tarjeta-patitas {
+    background-color: var(--surface); /* Aplicar el fondo de las tarjetas. */
+    border: 1px solid var(--line); /* Agregar un borde suave. */
+    border-radius: 20px; /* Redondear las esquinas. */
+    box-shadow: var(--shadow); /* Agregar una sombra ligera. */
+    overflow: hidden; /* Evitar que el contenido sobresalga. */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Suavizar los efectos. */
+}
+
+/* Elevar las tarjetas al pasar el cursor. */
+.tarjeta-patitas:hover {
+    transform: translateY(-4px); /* Elevar ligeramente la tarjeta. */
+    box-shadow: 0 10px 24px rgba(92, 54, 30, 0.14); /* Aumentar la sombra. */
+}
+
+/* Ajustar las imágenes de las tarjetas. */
+.imagen-tarjeta {
+    width: 100%; /* Ocupar todo el ancho disponible. */
+    height: 220px; /* Establecer una altura uniforme. */
+    object-fit: cover; /* Recortar sin deformar la imagen. */
+    display: block; /* Eliminar espacios inferiores de la imagen. */
+}
+
+/* Personalizar los títulos de las secciones. */
+.titulo-seccion {
+    color: var(--ink); /* Aplicar el café principal. */
+    font-family: var(--font-display); /* Utilizar Fraunces. */
+    font-weight: 600; /* Resaltar el título. */
+    margin-bottom: 20px; /* Separar el título del contenido. */
+}
+
+/* Personalizar los campos de los formularios. */
+.form-control,
+.form-select {
+    background-color: var(--surface); /* Aplicar el fondo de los campos. */
+    color: var(--ink); /* Aplicar el texto café. */
+    border-radius: 12px; /* Redondear las esquinas. */
+    border-color: var(--line); /* Aplicar un borde discreto. */
+    padding: 10px 13px; /* Agregar espacio interior. */
+    font-family: var(--font-body); /* Utilizar Quicksand. */
+}
+
+/* Resaltar los campos cuando reciben el foco. */
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--surface); /* Mantener el fondo de los campos. */
+    color: var(--ink); /* Mantener el texto café. */
+    border-color: var(--accent); /* Cambiar el borde a naranja. */
+    box-shadow: 0 0 0 0.2rem rgba(232, 150, 62, 0.18); /* Mostrar un resplandor suave. */
+}
+
+/* Personalizar las etiquetas de los formularios. */
+.form-label {
+    color: var(--ink); /* Aplicar el café principal. */
+    font-family: var(--font-ui); /* Utilizar Nunito. */
+    font-weight: 700; /* Resaltar las etiquetas. */
+}
+
+/* Personalizar las alertas de Django y Bootstrap. */
+.alert {
+    border-radius: 14px; /* Redondear las esquinas. */
+    font-family: var(--font-ui); /* Utilizar Nunito. */
+}
+
+/* Personalizar las insignias de información. */
+.badge {
+    font-family: var(--font-ui); /* Utilizar Nunito. */
+    border-radius: 999px; /* Redondear las insignias. */
+}
+
+/* Personalizar el pie de página. */
+.pie-patitas {
+    background-color: var(--bar); /* Aplicar el café de la navegación. */
+    color: var(--bar-ink); /* Mostrar el texto en crema. */
+    font-family: var(--font-ui); /* Utilizar Nunito. */
+    font-size: 0.9rem; /* Ajustar el tamaño del texto. */
+    padding: 22px 12px; /* Agregar espacio interior. */
+}
+
+/* Ajustar los elementos en tabletas y celulares. */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.15rem; /* Reducir el tamaño de la marca. */
+    }
+
+    .barra-patitas {
+        padding: 9px 0; /* Reducir el espacio de navegación. */
+    }
+
+    .barra-patitas .navbar-collapse {
+        padding-top: 12px; /* Separar el menú desplegado. */
+    }
+
+    .barra-patitas .navbar-nav {
+        align-items: stretch !important; /* Ocupar el ancho del menú. */
+    }
+
+    .barra-patitas .nav-link {
+        padding: 10px 8px; /* Facilitar la selección de enlaces. */
+    }
+
+    .logo-nav {
+        width: 38px; /* Reducir el ancho del logo. */
+        height: 38px; /* Reducir la altura del logo. */
+    }
+
+    .imagen-tarjeta {
+        height: 200px; /* Reducir la altura de las imágenes. */
+    }
+
+    main.container {
+        padding-left: 16px; /* Mantener espacio en el lado izquierdo. */
+        padding-right: 16px; /* Mantener espacio en el lado derecho. */
+    }
+}
+
+/* Ajustar los elementos en celulares pequeños. */
+@media (max-width: 576px) {
+    body {
+        font-size: 0.95rem; /* Ajustar el tamaño general del texto. */
+    }
+
+    h1 {
+        font-size: 1.8rem; /* Reducir los títulos principales. */
+    }
+
+    h2 {
+        font-size: 1.5rem; /* Reducir los títulos secundarios. */
+    }
+
+    .navbar-brand {
+        font-size: 1rem; /* Evitar que la marca ocupe demasiado espacio. */
+    }
+
+    .logo-nav {
+        width: 34px; /* Reducir el ancho del logo. */
+        height: 34px; /* Reducir la altura del logo. */
+        margin-right: 7px; /* Reducir la separación. */
+    }
+
+    .imagen-tarjeta {
+        height: 180px; /* Ajustar las imágenes a celulares. */
+    }
+
+    .tarjeta-patitas {
+        border-radius: 16px; /* Reducir el redondeado de las tarjetas. */
+    }
+
+    .btn-patitas {
+        width: 100%; /* Ocupar el ancho disponible. */
+        padding: 11px 16px; /* Facilitar el uso táctil. */
+    }
+
+    .pie-patitas {
+        font-size: 0.8rem; /* Reducir el texto del pie de página. */
+    }
+}
+
+/* Evitar desbordamientos en pantallas estrechas. */
+@media (max-width: 360px) {
+    .navbar-brand {
+        font-size: 0.9rem; /* Reducir la marca en pantallas muy pequeñas. */
+    }
+
+    .logo-nav {
+        width: 30px; /* Reducir el logo. */
+        height: 30px; /* Reducir el logo. */
+    }
+
+    .imagen-tarjeta {
+        height: 155px; /* Reducir las imágenes. */
+    }
+}
