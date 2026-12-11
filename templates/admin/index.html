@@ -1,0 +1,16 @@
+
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'cargar_ejemplos' %}" class="button">
+        Cargar datos de ejemplo
+    </a>
+</div>
+
+{% if app_list %}
+    {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+{% else %}
+    <p>No tienes permisos para administrar aplicaciones.</p>
+{% endif %}
+{% endblock %}
