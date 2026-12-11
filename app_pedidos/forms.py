@@ -18,3 +18,14 @@ class ConfirmarPedidoForm(forms.ModelForm):
                 "placeholder": "Indicaciones adicionales (opcional)"
             }),
         }
+
+    # Validar la dirección de entrega.
+    def clean_direccion_entrega(self):
+        direccion = self.cleaned_data["direccion_entrega"].strip()
+
+        if len(direccion) < 8:
+            raise forms.ValidationError(
+                "La dirección debe tener al menos 8 caracteres."
+            )
+
+        return direccion
