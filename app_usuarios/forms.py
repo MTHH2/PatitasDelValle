@@ -7,11 +7,12 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import get_user_model
 # Importar las transacciones para guardar los datos de forma segura.
 from django.db import transaction
-# Importar el modelo de perfil.
-from .models import Perfil
+# Importar los modelos de perfil y mascota.
+from .models import Perfil, Mascota
 
 # Obtener el modelo de usuario del proyecto.
 Usuario = get_user_model()
+
 
 # Definir el formulario de registro.
 class RegistroForm(UserCreationForm):
@@ -61,3 +62,20 @@ class RegistroForm(UserCreationForm):
         )
         # Devolver el usuario creado.
         return usuario
+
+
+# Definir el formulario para registrar mascotas.
+class MascotaForm(forms.ModelForm):
+    # Configurar los campos del formulario.
+    class Meta:
+        # Indicar el modelo que utilizará el formulario.
+        model = Mascota
+        # Definir los datos que podrá registrar el cliente.
+        fields = ("nombre", "especie", "raza", "edad_anios")
+        # Mostrar etiquetas claras en el formulario.
+        labels = {
+            "nombre": "Nombre de la mascota",
+            "especie": "Especie",
+            "raza": "Raza",
+            "edad_anios": "Edad en años",
+        }
