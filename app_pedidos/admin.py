@@ -1,16 +1,19 @@
-
 from django.contrib import admin
 from .models import Pedido, DetallePedido
 
 
-# Mostrar los productos de cada pedido.
 class DetallePedidoInline(admin.TabularInline):
     model = DetallePedido
     extra = 0
-    readonly_fields = ("nombre_producto", "precio_unitario", "cantidad")
+    can_delete = False
+    readonly_fields = (
+        "producto",
+        "nombre_producto",
+        "precio_unitario",
+        "cantidad",
+    )
 
 
-# Administrar los pedidos de los clientes.
 @admin.register(Pedido)
 class PedidoAdmin(admin.ModelAdmin):
     list_display = (
@@ -24,6 +27,7 @@ class PedidoAdmin(admin.ModelAdmin):
     list_filter = ("estado", "metodo_pago", "creado_en")
     search_fields = (
         "cliente__username",
+        "cliente__email",
         "direccion_entrega",
     )
     list_editable = ("estado",)
