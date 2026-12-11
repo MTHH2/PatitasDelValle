@@ -1,71 +1,72 @@
 
-{% load static %} <!-- Cargar los archivos estáticos del proyecto. -->
-<!DOCTYPE html> <!-- Indicar que el documento utiliza HTML5. -->
-<html lang="es"> <!-- Definir el idioma de la página. -->
-<head> <!-- Iniciar la configuración del documento. -->
-    <meta charset="UTF-8"> <!-- Permitir caracteres especiales. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptar la página a diferentes pantallas. -->
-    <meta name="theme-color" content="#21150f"> <!-- Definir el color del navegador. -->
-    <title>{% block titulo %}Patitas del Valle{% endblock %}</title> <!-- Definir el título de cada página. -->
-    <link rel="stylesheet" href="{% static 'css/patitas.css' %}"> <!-- Cargar los estilos del proyecto. -->
-</head> <!-- Cerrar la configuración del documento. -->
-<body> <!-- Iniciar el contenido visible. -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#21150f">
+    <title>{% block titulo %}Patitas del Valle{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/patitas.css' %}">
+</head>
+<body>
 
-    <div class="announcement"> <!-- Mostrar el aviso superior. -->
-        Cali, Valle del Cauca · Domicilios el mismo día en zonas seleccionadas <!-- Mostrar la información del negocio. -->
-    </div> <!-- Cerrar el aviso superior. -->
+    <div class="announcement">
+        Cali, Valle del Cauca · Domicilios el mismo día en zonas seleccionadas
+    </div>
 
-    <header class="navbar"> <!-- Crear la barra de navegación. -->
-        <div class="header-content"> <!-- Agrupar la marca y los enlaces para centrarlos juntos. -->
+    <header class="navbar">
+        <div class="header-content">
 
-            <a class="brand" href="{% url 'inicio' %}"> <!-- Crear el enlace de la marca. -->
-                <img src="{% static 'img/LogoPatitasDelValle.jpeg' %}" alt="Logo de Patitas del Valle"> <!-- Mostrar el logotipo. -->
-                <span class="brand-copy"> <!-- Agrupar el nombre y subtítulo. -->
-                    <strong>Patitas del Valle</strong> <!-- Mostrar el nombre del negocio. -->
-                    <small>Tienda · Cuidado · Agenda</small> <!-- Mostrar las actividades del negocio. -->
-                </span> <!-- Cerrar el grupo de textos. -->
-            </a> <!-- Cerrar el enlace de la marca. -->
+            <a class="brand" href="{% url 'inicio' %}">
+                <img src="{% static 'img/LogoPatitasDelValle.jpeg' %}" alt="Logo de Patitas del Valle">
+                <span class="brand-copy">
+                    <strong>Patitas del Valle</strong>
+                    <small>Tienda · Cuidado · Agenda</small>
+                </span>
+            </a>
 
-            <nav> <!-- Iniciar el menú de navegación. -->
-                <a class="active" href="{% url 'inicio' %}">Inicio</a> <!-- Ir a la página principal. -->
-                <a href="{% url 'catalogo' %}">Productos</a> <!-- Ir al catálogo de productos. -->
-                <a href="{% url 'servicios' %}">Servicios</a> <!-- Ir al catálogo de servicios. -->
-                <a href="{% url 'inicio' %}#agenda">Agenda</a> <!-- Ir a la sección de agenda de la página principal. -->
+            <nav>
+                <a class="active" href="{% url 'inicio' %}">Inicio</a>
+                <a href="{% url 'catalogo' %}">Productos</a>
+                <a href="{% url 'carrito' %}">Carrito</a>
+                <a href="{% url 'servicios' %}">Servicios</a>
+                <a href="{% url 'inicio' %}#agenda">Agenda</a>
 
-                {% if user.is_authenticated %} <!-- Comprobar si el usuario inició sesión. -->
-                    <a href="{% url 'perfil' %}">Mi perfil</a> <!-- Permitir entrar al perfil del usuario. -->
-                {% endif %} <!-- Cerrar la condición del perfil. -->
+                {% if user.is_authenticated %}
+                    <a href="{% url 'perfil' %}">Mi perfil</a>
+                {% endif %}
 
-                <a href="{% url 'inicio' %}#pedidos">Mis pedidos</a> <!-- Ir a la sección de pedidos de la página principal. -->
+                <a href="{% url 'inicio' %}#pedidos">Mis pedidos</a>
 
-                {% if user.is_authenticated %} <!-- Comprobar si hay un usuario conectado. -->
-                    <span class="nav-user">Hola, {{ user.username }}</span> <!-- Mostrar el nombre del usuario. -->
-                    <form class="logout-form" method="post" action="{% url 'logout' %}"> <!-- Crear el formulario para cerrar sesión. -->
-                        {% csrf_token %} <!-- Proteger el formulario contra solicitudes falsas. -->
-                        <button class="nav-logout" type="submit">Cerrar sesión</button> <!-- Enviar la solicitud para cerrar sesión. -->
-                    </form> <!-- Cerrar el formulario. -->
-                {% else %} <!-- Mostrar los enlaces para usuarios no conectados. -->
-                    <a href="{% url 'login' %}">Ingresar</a> <!-- Ir al inicio de sesión. -->
-                    <a href="{% url 'registro' %}">Crear cuenta</a> <!-- Ir al registro. -->
-                {% endif %} <!-- Cerrar la condición de autenticación. -->
-            </nav> <!-- Cerrar el menú de navegación. -->
+                {% if user.is_authenticated %}
+                    <span class="nav-user">Hola, {{ user.username }}</span>
+                    <form class="logout-form" method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="nav-logout" type="submit">Cerrar sesión</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Ingresar</a>
+                    <a href="{% url 'registro' %}">Crear cuenta</a>
+                {% endif %}
+            </nav>
 
-        </div> <!-- Cerrar el contenedor que agrupa la marca y el menú. -->
-    </header> <!-- Cerrar la barra de navegación. -->
+        </div>
+    </header>
 
-    <main> <!-- Iniciar el contenido principal. -->
-        {% if messages %} <!-- Comprobar si existen mensajes del sistema. -->
-            {% for message in messages %} <!-- Recorrer los mensajes disponibles. -->
-                <div class="mensaje-django">{{ message }}</div> <!-- Mostrar cada mensaje. -->
-            {% endfor %} <!-- Terminar el recorrido de mensajes. -->
-        {% endif %} <!-- Cerrar la condición de mensajes. -->
-        {% block contenido %}{% endblock %} <!-- Mostrar el contenido de cada página. -->
-    </main> <!-- Cerrar el contenido principal. -->
+    <main>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensaje-django">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block contenido %}{% endblock %}
+    </main>
 
-    <footer> <!-- Iniciar el pie de página. -->
-        <strong>Patitas del Valle</strong> <!-- Mostrar el nombre del negocio. -->
-        <span>Atendemos de lunes a sábado, de 8:00 a.m. a 5:00 p.m.</span> <!-- Mostrar el horario de atención. -->
-    </footer> <!-- Cerrar el pie de página. -->
+    <footer>
+        <strong>Patitas del Valle</strong>
+        <span>Atendemos de lunes a sábado, de 8:00 a.m. a 5:00 p.m.</span>
+    </footer>
 
-</body> <!-- Cerrar el contenido visible. -->
-</html> <!-- Cerrar el documento HTML. -->
+</body>
+</html>
