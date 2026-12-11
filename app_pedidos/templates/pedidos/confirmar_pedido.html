@@ -1,0 +1,53 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Finalizar compra | Patitas del Valle{% endblock %}
+
+{% block contenido %}
+<section class="services catalog-products">
+    <div class="section-heading">
+        <span class="section-eyebrow">Último paso</span>
+        <h1>Finalizar compra</h1>
+        <p>Confirma tus datos de entrega y el método de pago.</p>
+    </div>
+
+    <div class="product-detail">
+        <div class="product-detail-content">
+            <h2>Resumen de compra</h2>
+
+            {% for item in productos_carrito %}
+                <p>{{ item.cantidad }} x {{ item.producto.nombre }} — ${{ item.subtotal|floatformat:"0g" }}</p>
+            {% endfor %}
+
+            <h3>Total: ${{ total|floatformat:"0g" }}</h3>
+        </div>
+
+        <div class="product-detail-content">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="{{ form.direccion_entrega.id_for_label }}">Dirección de entrega</label>
+                    {{ form.direccion_entrega }}
+                    {{ form.direccion_entrega.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.metodo_pago.id_for_label }}">Método de pago</label>
+                    {{ form.metodo_pago }}
+                    {{ form.metodo_pago.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.notas.id_for_label }}">Indicaciones adicionales</label>
+                    {{ form.notas }}
+                    {{ form.notas.errors }}
+                </div>
+
+                <button class="button primary" type="submit">Confirmar pedido</button>
+                <a class="button secondary" href="{% url 'carrito' %}">Volver al carrito</a>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
