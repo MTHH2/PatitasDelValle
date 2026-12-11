@@ -1,3 +1,23 @@
-from django.contrib import admin
 
-# Register your models here.
+from django.contrib import admin
+from .models import Cita
+
+
+@admin.register(Cita)
+class CitaAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "cliente",
+        "mascota",
+        "servicio",
+        "fecha_hora",
+        "estado",
+    )
+    list_filter = ("estado", "fecha_hora")
+    search_fields = (
+        "cliente__username",
+        "mascota__nombre",
+        "servicio__nombre",
+    )
+    list_editable = ("estado",)
+    ordering = ("-fecha_hora",)
