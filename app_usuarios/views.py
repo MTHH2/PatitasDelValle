@@ -1,33 +1,44 @@
 
 # Importar las funciones para mostrar y redirigir páginas.
 from django.shortcuts import render, redirect
+
 # Importar las funciones de autenticación.
 from django.contrib.auth import login, logout, authenticate
+
 # Importar el decorador para proteger las vistas.
 from django.contrib.auth.decorators import login_required
+
 # Importar los grupos de usuarios de Django.
 from django.contrib.auth.models import Group
+
 # Importar los mensajes de Django.
 from django.contrib import messages
+
 # Importar el formulario de registro y el de mascotas.
 from .forms import RegistroForm, MascotaForm
+
 # Importar los modelos de perfil y mascota.
 from .models import Perfil, Mascota
-# Importar el modelo de servicios.
-from app_catalogo.models import Servicio
+
+# Importar los modelos de servicios y productos.
+from app_catalogo.models import Servicio, Producto
 
 
 # Definir la vista que muestra la página principal.
 def inicio(request):
-    # Consultar los servicios que están activos en la base de datos.
+    # Consultar los servicios que están activos.
     servicios = Servicio.objects.filter(activo=True)
+
+    # Consultar los productos disponibles y con existencias.
+    productos = Producto.objects.filter(disponible=True, stock__gt=0).select_related('categoria')[:6]
 
     # Preparar los datos que se envían a la plantilla.
     contexto = {
         'servicios': servicios,
+        'productos': productos,
     }
 
-    # Mostrar la página principal con los servicios disponibles.
+    # Mostrar la página principal.
     return render(request, 'usuarios/inicio.html', contexto)
 
 
@@ -48,7 +59,7 @@ def registro(request):
             usuario.groups.add(grupo_cliente)
             # Iniciar la sesión del usuario recién registrado.
             login(request, usuario)
-            # Preparar el mensaje con el nombre y los apellidos.
+            # Preparar el mensaje de bienvenida.
             mensaje = f'¡Bienvenido(a), {usuario.first_name} {usuario.last_name}! Su cuenta fue creada correctamente.'
             # Mostrar el mensaje de bienvenida.
             messages.success(request, mensaje)
