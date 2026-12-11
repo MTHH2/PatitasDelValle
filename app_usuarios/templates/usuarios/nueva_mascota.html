@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %} {# Heredar la estructura general del sitio. #}
+
+{% block titulo %}Registrar mascota | Patitas del Valle{% endblock %} {# Definir el título de la página. #}
+
+{% block contenido %} {# Iniciar el contenido del formulario. #}
+
+<section class="auth-container"> {# Organizar el formulario de mascotas. #}
+    <div class="auth-card"> {# Crear la tarjeta del formulario. #}
+        <h1>Registrar mascota</h1> {# Mostrar el título del formulario. #}
+        <p>Agrega los datos de tu mascota.</p> {# Explicar el propósito del formulario. #}
+
+        <form method="post"> {# Enviar los datos de la mascota. #}
+            {% csrf_token %} {# Proteger el formulario contra solicitudes externas. #}
+
+            {% for campo in formulario %} {# Recorrer los campos del formulario. #}
+                <div class="form-group"> {# Agrupar cada campo y su etiqueta. #}
+                    <label for="{{ campo.id_for_label }}">{{ campo.label }}</label> {# Mostrar la etiqueta del campo. #}
+                    {{ campo }} {# Mostrar el campo de entrada. #}
+
+                    {% for error in campo.errors %} {# Recorrer los errores del campo. #}
+                        <small class="form-error">{{ error }}</small> {# Mostrar el error correspondiente. #}
+                    {% endfor %} {# Finalizar el recorrido de errores. #}
+                </div>
+            {% endfor %} {# Finalizar el recorrido de campos. #}
+
+            {% for error in formulario.non_field_errors %} {# Recorrer los errores generales. #}
+                <p class="form-error">{{ error }}</p> {# Mostrar el error general. #}
+            {% endfor %} {# Finalizar el recorrido de errores generales. #}
+
+            <button class="button primary" type="submit">Guardar mascota</button> {# Enviar el formulario. #}
+        </form>
+
+        <p><a href="{% url 'perfil' %}">Volver a mi perfil</a></p> {# Enlazar con el perfil. #}
+    </div>
+</section>
+
+{% endblock %} {# Finalizar el contenido del formulario. #}
