@@ -1,0 +1,103 @@
+{% extends 'base.html' %} {# Heredar el encabezado y el pie de página. #}
+{% load static %} {# Habilitar las imágenes estáticas. #}
+
+{% block titulo %}Patitas del Valle{% endblock %} {# Establecer el título de la página. #}
+
+{% block contenido %} {# Iniciar el contenido de la página principal. #}
+
+<section class="hero"> <!-- Mostrar la presentación principal. -->
+    <div class="hero-copy"> <!-- Agrupar los textos y botones de presentación. -->
+        <span class="eyebrow">Tienda y servicios para mascotas</span> <!-- Mostrar la categoría del negocio. -->
+        <h1>Todo para su mejor<br> amigo, en Cali</h1> <!-- Mostrar el título principal. -->
+        <p> <!-- Mostrar la descripción del negocio. -->
+            Alimento, accesorios y servicios de<br>
+            peluquería, veterinaria y paseos con cita.
+        </p>
+        <div class="hero-actions"> <!-- Agrupar los botones principales. -->
+            <a class="button primary" href="#productos">Ver productos</a> <!-- Dirigir al acceso del catálogo. -->
+            <a class="button secondary" href="#agenda">Agendar un servicio</a> <!-- Dirigir al acceso de agenda. -->
+        </div>
+    </div>
+    <div class="hero-picture"> <!-- Mostrar la imagen principal. -->
+        <img src="{% static 'img/LogoPatitasDelValle.jpeg' %}" alt="Logo de Patitas del Valle">
+        <!-- Cargar el logo en la imagen principal. -->
+    </div>
+</section>
+
+<section class="quick-links"> <!-- Mostrar los accesos rápidos. -->
+    <a class="quick-card" id="productos" href="#servicios"> <!-- Crear el acceso al catálogo. -->
+        <img src="{% static 'img/Catalogo.jpeg' %}" alt="Catálogo de productos">
+        <!-- Mostrar la imagen del catálogo. -->
+        <span> <!-- Agrupar el texto del acceso. -->
+            <strong>Catálogo</strong> <!-- Mostrar el nombre del acceso. -->
+            <small>Alimento, camas y<br> juguetes</small> <!-- Describir el catálogo. -->
+        </span>
+    </a>
+    <a class="quick-card" id="agenda" href="#servicios"> <!-- Crear el acceso a la agenda. -->
+        <img src="{% static 'img/Agenda.jpeg' %}" alt="Agenda de servicios"> <!-- Mostrar la imagen de agenda. -->
+        <span> <!-- Agrupar el texto del acceso. -->
+            <strong>Agenda</strong> <!-- Mostrar el nombre del acceso. -->
+            <small>Reserve en punto o<br> y media</small> <!-- Explicar los horarios de reserva. -->
+        </span>
+    </a>
+    <a class="quick-card" id="pedidos" href="#servicios"> <!-- Crear el acceso a los pedidos. -->
+        <img src="{% static 'img/Pedidos.jpeg' %}" alt="Mis pedidos"> <!-- Mostrar la imagen de pedidos. -->
+        <span> <!-- Agrupar el texto del acceso. -->
+            <strong>Mis pedidos</strong> <!-- Mostrar el nombre del acceso. -->
+            <small>Siga cada compra al<br> detalle</small> <!-- Describir el seguimiento de compras. -->
+        </span>
+    </a>
+</section>
+
+<section class="services" id="servicios"> <!-- Mostrar los servicios disponibles. -->
+    <h2>Nuestros servicios</h2> <!-- Mostrar el título de la sección. -->
+    <div class="service-grid"> <!-- Organizar las tarjetas de servicios. -->
+        {% for servicio in servicios %} {# Recorrer los servicios activos enviados por la vista. #}
+        <article class="service-card"> <!-- Crear una tarjeta para cada servicio. -->
+            {% if servicio.tipo == 'PELUQUERIA' %} {# Identificar el servicio de peluquería. #}
+            <img class="service-image" src="{% static 'img/GatitoConRopa.jpeg' %}"
+                alt="Gatito blanco y negro después del baño"> <!-- Mostrar la imagen de peluquería. -->
+            {% elif servicio.tipo == 'VETERINARIA' %} {# Identificar el servicio veterinario. #}
+            <img class="service-image" src="{% static 'img/GatitoEnfermo.jpeg' %}"
+                alt="Gatito naranja con vendas en las patas"> <!-- Mostrar la imagen veterinaria. -->
+            {% elif servicio.tipo == 'PASEO' %} {# Identificar el servicio de paseo. #}
+            <img class="service-image" src="{% static 'img/PaseoPerrito.jpeg' %}"
+                alt="Perrito blanco con sombrero sobre el pasto"> <!-- Mostrar la imagen de paseo. -->
+            {% else %} {# Mostrar una imagen general para otros servicios. #}
+            <img class="service-image" src="{% static 'img/BannerServiciosPatitasDelValle.jpeg' %}"
+                alt="Servicios de Patitas del Valle"> <!-- Mostrar la imagen general de servicios. -->
+            {% endif %} {# Finalizar la selección de imágenes. #}
+            <div class="service-content"> <!-- Agrupar la información del servicio. -->
+                <span class="tag">{{ servicio.get_tipo_display|upper }}</span> <!-- Mostrar el tipo de servicio. -->
+                {% if servicio.tipo == 'PELUQUERIA' %} {# Mostrar los textos de peluquería. #}
+                <h3>Baño higiénico para gatos</h3> <!-- Mostrar el nombre comercial del servicio. -->
+                <p>Baño suave y secado con manejo tranquilo.</p> <!-- Describir el servicio. -->
+                {% elif servicio.tipo == 'VETERINARIA' %} {# Mostrar los textos de veterinaria. #}
+                <h3>Consulta veterinaria general</h3> <!-- Mostrar el nombre comercial del servicio. -->
+                <p>Revisión completa y orientación al propietario.</p> <!-- Describir el servicio. -->
+                {% elif servicio.tipo == 'PASEO' %} {# Mostrar los textos de paseo. #}
+                <h3>Paseo de una hora</h3> <!-- Mostrar el nombre comercial del servicio. -->
+                <p>Paseo supervisado por zonas verdes cercanas.</p> <!-- Describir el servicio. -->
+                {% else %} {# Mostrar los datos registrados para otros servicios. #}
+                <h3>{{ servicio.nombre }}</h3> <!-- Mostrar el nombre guardado. -->
+                <p>{{ servicio.descripcion }}</p> <!-- Mostrar la descripción guardada. -->
+                {% endif %} {# Finalizar la selección de textos. #}
+                <div class="price"> <!-- Agrupar el precio y la duración. -->
+                    <strong>${{ servicio.precio|floatformat:"0g" }}</strong> <!-- Mostrar el precio del servicio. -->
+                    <span> · {{ servicio.duracion_minutos }} min</span> <!-- Mostrar la duración del servicio. -->
+                </div>
+                <a class="button small" href="#agenda">Agendar cita</a> <!-- Mostrar el acceso para agendar. -->
+            </div>
+        </article>
+        {% empty %} {# Mostrar un mensaje cuando no existan servicios activos. #}
+        <p>No hay servicios disponibles.</p> <!-- Informar que no hay servicios registrados. -->
+        {% endfor %} {# Finalizar el recorrido de servicios. #}
+    </div>
+</section>
+
+<section class="banner-inferior"> <!-- Mostrar el banner debajo de los servicios. -->
+    <img src="{% static 'img/BannerServiciosPatitasDelValle.jpeg' %}" alt="Banner de servicios de Patitas del Valle">
+    <!-- Cargar el banner inferior. -->
+</section>
+
+{% endblock %} {# Finalizar el contenido de la página principal. #}
