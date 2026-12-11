@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{{ producto.nombre }} | Patitas del Valle{% endblock %}
+
+{% block contenido %}
+<section class="product-detail">
+    <div class="product-detail-image">
+        {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+        {% else %}
+            <div class="product-placeholder">Sin imagen disponible</div>
+        {% endif %}
+    </div>
+
+    <div class="product-detail-content">
+        <span class="tag">{{ producto.categoria.nombre }}</span>
+        <h1>{{ producto.nombre }}</h1>
+        <p>{{ producto.descripcion }}</p>
+        <strong class="product-price">${{ producto.precio|floatformat:"0g" }}</strong>
+        <p>Unidades disponibles: {{ producto.stock }}</p>
+        <a class="button secondary" href="{% url 'catalogo' %}">Volver al catálogo</a>
+    </div>
+</section>
+{% endblock %}
