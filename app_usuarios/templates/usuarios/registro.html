@@ -1,0 +1,37 @@
+{% extends 'base.html' %} {# Heredar la estructura general del sitio. #}
+
+{% block titulo %}Crear cuenta | Patitas del Valle{% endblock %} {# Definir el título de la página. #}
+
+{% block contenido %} {# Iniciar el contenido del registro. #}
+
+<section class="auth-container"> <!-- Organizar el formulario de registro. -->
+    <div class="auth-card"> <!-- Crear la tarjeta del formulario. -->
+        <h1>Crear una cuenta</h1> <!-- Mostrar el título del formulario. -->
+        <p>Regístrate para acceder a nuestros productos y servicios.</p> <!-- Explicar el propósito del registro. -->
+
+        <form method="post"> <!-- Enviar los datos del registro. -->
+            {% csrf_token %} {# Proteger el formulario contra solicitudes externas. #}
+
+            {% for campo in formulario %} {# Recorrer los campos del formulario. #}
+                <div class="form-group"> <!-- Agrupar cada campo y su etiqueta. -->
+                    <label for="{{ campo.id_for_label }}">{{ campo.label }}</label> <!-- Mostrar el nombre del campo. -->
+                    {{ campo }} <!-- Mostrar el campo de entrada. -->
+
+                    {% for error in campo.errors %} {# Recorrer los errores del campo. #}
+                        <small class="form-error">{{ error }}</small> <!-- Mostrar el error correspondiente. -->
+                    {% endfor %} {# Finalizar el recorrido de errores. #}
+                </div>
+            {% endfor %} {# Finalizar el recorrido de campos. #}
+
+            {% for error in formulario.non_field_errors %} {# Recorrer los errores generales. #}
+                <p class="form-error">{{ error }}</p> <!-- Mostrar el error general. -->
+            {% endfor %} {# Finalizar el recorrido de errores generales. #}
+
+            <button class="button primary" type="submit">Crear cuenta</button> <!-- Enviar el formulario. -->
+        </form>
+
+        <p>¿Ya tienes una cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p> <!-- Enlazar con el inicio de sesión. -->
+    </div>
+</section>
+
+{% endblock %} {# Finalizar el contenido del registro. #}
