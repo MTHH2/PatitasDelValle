@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Error del servidor | Patitas del Valle{% endblock %}
+
+{% block contenido %}
+<section class="services">
+    <div class="section-heading">
+        <span class="section-eyebrow">Error 500</span>
+        <h1>Algo salió mal</h1>
+        <p>Estamos teniendo un problema interno. Intenta nuevamente más tarde.</p>
+        <a href="{% url 'inicio' %}" class="button primary">Volver al inicio</a>
+    </div>
+</section>
+{% endblock %}
