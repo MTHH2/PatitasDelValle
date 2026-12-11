@@ -117,3 +117,8 @@ MEDIA_ROOT = BASE_DIR / 'media'  # Guardar los archivos subidos dentro de la car
 
 # Configurar el tipo de identificador que tendrán los modelos.
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'  # Utilizar identificadores numéricos grandes automáticamente.
+# Definir la dirección de inicio de sesión.
+LOGIN_URL = 'login'
+
+# Definir la página a la que se redirige después de iniciar sesión.
+LOGIN_REDIRECT_URL = 'inicio'
