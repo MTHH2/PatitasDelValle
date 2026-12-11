@@ -1,0 +1,32 @@
+{% extends 'base.html' %} {# Heredar la estructura general del sitio. #}
+
+{% block titulo %}Iniciar sesión | Patitas del Valle{% endblock %} {# Definir el título de la página. #}
+
+{% block contenido %} {# Iniciar el contenido del inicio de sesión. #}
+
+<section class="auth-container"> <!-- Organizar el formulario de acceso. -->
+    <div class="auth-card"> <!-- Crear la tarjeta del formulario. -->
+        <h1>Bienvenido de nuevo</h1> <!-- Mostrar el título del formulario. -->
+        <p>Ingresa a tu cuenta de Patitas del Valle.</p> <!-- Explicar el propósito del formulario. -->
+
+        <form method="post"> <!-- Enviar los datos de acceso. -->
+            {% csrf_token %} {# Proteger el formulario contra solicitudes externas. #}
+
+            <div class="form-group"> <!-- Agrupar el campo del usuario. -->
+                <label for="username">Nombre de usuario</label> <!-- Mostrar la etiqueta del usuario. -->
+                <input type="text" name="username" id="username" required> <!-- Solicitar el nombre de usuario. -->
+            </div>
+
+            <div class="form-group"> <!-- Agrupar el campo de contraseña. -->
+                <label for="password">Contraseña</label> <!-- Mostrar la etiqueta de contraseña. -->
+                <input type="password" name="password" id="password" required> <!-- Solicitar la contraseña. -->
+            </div>
+
+            <button class="button primary" type="submit">Iniciar sesión</button> <!-- Enviar los datos de acceso. -->
+        </form>
+
+        <p>¿Todavía no tienes cuenta? <a href="{% url 'registro' %}">Regístrate</a></p> <!-- Enlazar con el registro. -->
+    </div>
+</section>
+
+{% endblock %} {# Finalizar el contenido del inicio de sesión. #}
