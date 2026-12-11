@@ -1,0 +1,51 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Mis citas | Patitas del Valle{% endblock %}
+
+{% block contenido %}
+<section class="services catalog-products">
+    <div class="section-heading">
+        <span class="section-eyebrow">Tus reservas</span>
+        <h1>Mis citas</h1>
+        <p>Consulta el estado y los detalles de tus reservas.</p>
+        <a class="button primary" href="{% url 'servicios_agenda' %}">Agendar otro servicio</a>
+    </div>
+
+    {% if citas %}
+        <div class="product-grid">
+            {% for cita in citas %}
+                <article class="product-card">
+                    <div class="product-content">
+                        <span class="section-eyebrow">{{ cita.get_estado_display }}</span>
+                        <h3>{{ cita.servicio.nombre }}</h3>
+
+                        <p>Tipo: {{ cita.servicio.get_tipo_display }}</p>
+                        <p>Mascota: {{ cita.mascota.nombre }}</p>
+                        <p>Fecha: {{ cita.fecha_hora|date:"d/m/Y" }}</p>
+                        <p>Hora: {{ cita.fecha_hora|date:"h:i A" }}</p>
+                        <p>Duración: {{ cita.servicio.duracion_minutos }} minutos</p>
+
+                        {% if cita.observaciones %}
+                            <p>Observaciones: {{ cita.observaciones }}</p>
+                        {% endif %}
+
+                        {% if cita.estado == "SOLICITADA" or cita.estado == "CONFIRMADA" %}
+                            <form method="post" action="{% url 'cancelar_cita' cita.id %}">
+                                {% csrf_token %}
+                                <button class="button secondary" type="submit">Cancelar cita</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="section-heading">
+            <h2>Aún no tienes citas</h2>
+            <p>Cuando reserves un servicio aparecerá aquí.</p>
+            <a class="button primary" href="{% url 'servicios_agenda' %}">Ver servicios</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
