@@ -1,0 +1,57 @@
+
+{% extends 'base.html' %} <!-- Heredar la estructura principal del sitio. -->
+{% block titulo %}Catálogo | Patitas del Valle{% endblock %} <!-- Definir el título de la página. -->
+{% block contenido %} <!-- Iniciar el contenido del catálogo. -->
+
+<section class="services catalog-products"> <!-- Crear la sección principal del catálogo. -->
+
+    <div class="section-heading"> <!-- Agrupar el encabezado del catálogo. -->
+        <span class="section-eyebrow">Nuestra tienda</span> <!-- Mostrar el texto decorativo. -->
+        <h1>Catálogo de productos</h1> <!-- Mostrar el título principal. -->
+        <p>Encuentra todo lo que tu mascota necesita.</p> <!-- Mostrar la descripción de la tienda. -->
+    </div> <!-- Cerrar el encabezado. -->
+
+    <form method="get" class="catalog-filter"> <!-- Crear el formulario para buscar y filtrar productos. -->
+        <input type="text" name="buscar" placeholder="Buscar productos..." value="{{ busqueda }}"> <!-- Permitir buscar productos por texto. -->
+
+        <select name="categoria"> <!-- Permitir seleccionar una categoría. -->
+            <option value="">Todas las categorías</option> <!-- Mostrar la opción para consultar todas las categorías. -->
+
+            {% for categoria in categorias %} <!-- Recorrer las categorías disponibles. -->
+                <option value="{{ categoria.id }}" {% if categoria_seleccionada == categoria.id|stringformat:"s" %}selected{% endif %}>{{ categoria.nombre }}</option> <!-- Mostrar y seleccionar la categoría correspondiente. -->
+            {% endfor %} <!-- Finalizar el recorrido de categorías. -->
+        </select> <!-- Cerrar el selector de categorías. -->
+
+        <button class="button primary" type="submit">Buscar</button> <!-- Enviar los filtros seleccionados. -->
+    </form> <!-- Cerrar el formulario de búsqueda. -->
+
+    <div class="product-grid"> <!-- Organizar los productos en una cuadrícula. -->
+
+        {% for producto in productos %} <!-- Recorrer los productos disponibles. -->
+            <article class="product-card"> <!-- Crear la tarjeta de cada producto. -->
+
+                {% if producto.imagen %} <!-- Comprobar si el producto tiene una imagen. -->
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}"> <!-- Mostrar la imagen del producto. -->
+                {% else %} <!-- Mostrar una alternativa cuando no existe imagen. -->
+                    <div class="product-placeholder">Sin imagen disponible</div> <!-- Mostrar un espacio para productos sin imagen. -->
+                {% endif %} <!-- Finalizar la comprobación de la imagen. -->
+
+                <div class="product-content"> <!-- Agrupar la información del producto. -->
+                    <span class="tag">{{ producto.categoria.nombre }}</span> <!-- Mostrar la categoría del producto. -->
+                    <h3>{{ producto.nombre }}</h3> <!-- Mostrar el nombre del producto. -->
+                    <p>{{ producto.descripcion|truncatewords:18 }}</p> <!-- Mostrar una descripción resumida. -->
+                    <strong class="product-price">${{ producto.precio|floatformat:"0g" }}</strong> <!-- Mostrar el precio del producto. -->
+                    <span>Existencias: {{ producto.stock }}</span> <!-- Mostrar las unidades disponibles. -->
+                    <a class="button small" href="{% url 'detalle_producto' producto.id %}">Ver producto</a> <!-- Enlazar con el detalle del producto. -->
+                </div> <!-- Cerrar la información del producto. -->
+
+            </article> <!-- Cerrar la tarjeta del producto. -->
+        {% empty %} <!-- Mostrar un mensaje cuando no hay productos. -->
+            <p>No encontramos productos disponibles.</p> <!-- Informar que no existen resultados. -->
+        {% endfor %} <!-- Finalizar el recorrido de productos. -->
+
+    </div> <!-- Cerrar la cuadrícula de productos. -->
+
+</section> <!-- Cerrar la sección del catálogo. -->
+
+{% endblock %} <!-- Finalizar el contenido de la página. -->
