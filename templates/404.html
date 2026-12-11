@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Página no encontrada | Patitas del Valle{% endblock %}
+
+{% block contenido %}
+<section class="services">
+    <div class="section-heading">
+        <span class="section-eyebrow">Error 404</span>
+        <h1>Página no encontrada</h1>
+        <p>La página que buscas no existe o fue trasladada.</p>
+        <a href="{% url 'inicio' %}" class="button primary">Volver al inicio</a>
+    </div>
+</section>
+{% endblock %}
