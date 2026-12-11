@@ -14,9 +14,18 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
-from django.urls import path
 
+# Importar el administrador de Django.
+from django.contrib import admin  # Permitir acceder al panel administrativo.
+
+# Importar las funciones necesarias para configurar las rutas.
+from django.urls import path, include  # Permitir definir rutas e incluir las de otras aplicaciones.
+
+# Registrar las rutas principales del proyecto.
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('admin/', admin.site.urls),  # Acceder al panel de administración de Django.
+    path('', include('app_usuarios.urls')),  # Conectar las rutas de usuarios con la página principal.
+    path('catalogo/', include('app_catalogo.urls')),  # Conectar las rutas del catálogo.
+    path('tienda/', include('app_pedidos.urls')),  # Conectar las rutas de pedidos y carrito.
+    path('agenda/', include('app_agenda.urls')),  # Conectar las rutas de citas.
 ]
