@@ -1,0 +1,52 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Agendar cita | Patitas del Valle{% endblock %}
+
+{% block contenido %}
+<section class="services catalog-products">
+    <div class="section-heading">
+        <span class="section-eyebrow">Reserva tu servicio</span>
+        <h1>Agendar una cita</h1>
+        <p>Completa los datos para reservar el servicio de tu mascota.</p>
+    </div>
+
+    <div class="product-detail">
+        <div class="product-detail-content">
+            <span class="section-eyebrow">{{ servicio.get_tipo_display }}</span>
+            <h2>{{ servicio.nombre }}</h2>
+            <p>{{ servicio.descripcion }}</p>
+            <p>Duración: {{ servicio.duracion_minutos }} minutos</p>
+            <h3>Precio: ${{ servicio.precio|floatformat:"0g" }}</h3>
+            <p>Horario de atención: lunes a sábado, de 8:00 a. m. a 5:00 p. m.</p>
+        </div>
+
+        <div class="product-detail-content">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="{{ form.mascota.id_for_label }}">Mascota</label>
+                    {{ form.mascota }}
+                    {{ form.mascota.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.fecha_hora.id_for_label }}">Fecha y hora</label>
+                    {{ form.fecha_hora }}
+                    {{ form.fecha_hora.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.observaciones.id_for_label }}">Observaciones</label>
+                    {{ form.observaciones }}
+                    {{ form.observaciones.errors }}
+                </div>
+
+                <button class="button primary" type="submit">Confirmar cita</button>
+                <a class="button secondary" href="{% url 'servicios_agenda' %}">Volver a servicios</a>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
