@@ -1,0 +1,37 @@
+﻿Verificacion,Estado,Detalle
+Versión de Python,OK,Python instalado: 3.14.6; configurado: 3.14.6
+Archivo requirements.txt,OK,Archivo de dependencias
+Dependencia Django,OK,Dependencia registrada en requirements.txt
+Dependencia gunicorn,OK,Dependencia registrada en requirements.txt
+Dependencia dj-database-url,OK,Dependencia registrada en requirements.txt
+Dependencia psycopg,OK,Dependencia registrada en requirements.txt
+Dependencia whitenoise,OK,Dependencia registrada en requirements.txt
+Dependencia pillow,OK,Dependencia registrada en requirements.txt
+Archivo build.sh,OK,Script de construcción
+Instrucción build.sh: pip,OK,Instrucción de despliegue
+Instrucción build.sh: python,OK,Instrucción de despliegue
+Instrucción build.sh: python,OK,Instrucción de despliegue
+Instrucción build.sh: python,OK,Instrucción de despliegue
+Archivo .python-version,OK,Versión de Python para Render
+Archivo .gitattributes,OK,Configuración de finales de línea
+Finales de línea LF,OK,Archivos shell configurados con LF
+Archivo .gitignore,OK,Exclusiones del repositorio
+Git ignora venv/,OK,Regla encontrada en .gitignore
+Git ignora .env,OK,Regla encontrada en .gitignore
+Git ignora *.sqlite3,OK,Regla encontrada en .gitignore
+Git ignora staticfiles/,OK,Regla encontrada en .gitignore
+Git ignora media/,OK,Regla encontrada en .gitignore
+DEBUG por variable de entorno,OK,Configuración encontrada en settings.py
+SECRET_KEY por variable de entorno,OK,Configuración encontrada en settings.py
+Base de datos PostgreSQL,OK,Configuración encontrada en settings.py
+Middleware WhiteNoise,OK,Configuración encontrada en settings.py
+Directorio STATIC_ROOT,OK,Configuración encontrada en settings.py
+Dominios permitidos,OK,Configuración encontrada en settings.py
+Orígenes CSRF,OK,Configuración encontrada en settings.py
+Proxy HTTPS,OK,Configuración encontrada en settings.py
+Cookies seguras,OK,Configuración encontrada en settings.py
+Protección HSTS,OK,Configuración encontrada en settings.py
+Archivos sensibles fuera de Git,OK,No se encontraron archivos sensibles versionados
+Django check,OK,System check identified no issues (0 silenced).
+Migraciones verificadas,OK,No changes detected
+Pruebas automatizadas,OK,Destroying test database for alias 'default'...
