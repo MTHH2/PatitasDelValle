@@ -683,3 +683,265 @@ footer strong {
         font-size: 28px; /* Reducir el tamaño. */
     }
 }
+
+/* CATÁLOGO DE PRODUCTOS */
+
+/* Organizar los campos del formulario de búsqueda. */
+.catalog-filter {
+    display: flex; /* Alinear los campos horizontalmente. */
+    flex-wrap: wrap; /* Permitir que los campos bajen de línea. */
+    gap: 12px; /* Separar los campos del formulario. */
+    margin: 25px 0; /* Agregar espacio alrededor del formulario. */
+}
+
+/* Dar estilo a los campos de búsqueda y selección. */
+.catalog-filter input,
+.catalog-filter select {
+    min-height: 44px; /* Definir una altura mínima para los campos. */
+    padding: 10px 14px; /* Agregar espacio interno. */
+    border: 1px solid var(--border); /* Aplicar el borde de la paleta. */
+    border-radius: 10px; /* Redondear las esquinas. */
+    background: var(--panel); /* Aplicar el fondo marrón de las tarjetas. */
+    color: var(--cream); /* Mostrar el texto en color crema. */
+}
+
+/* Organizar las tarjetas de productos. */
+.product-grid {
+    display: grid; /* Activar la cuadrícula de productos. */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Mostrar tres columnas del mismo tamaño. */
+    gap: 20px; /* Separar las tarjetas. */
+}
+
+/* Dar estilo a cada tarjeta de producto. */
+.product-card {
+    overflow: hidden; /* Evitar que el contenido sobresalga. */
+    border: 1px solid var(--border); /* Aplicar el borde marrón. */
+    border-radius: 20px; /* Redondear las esquinas de la tarjeta. */
+    background: var(--panel); /* Aplicar el fondo de las tarjetas. */
+}
+
+/* Ajustar las imágenes de los productos. */
+.product-card > img {
+    width: 100%; /* Ocupar todo el ancho de la tarjeta. */
+    height: 190px; /* Definir la altura de la imagen. */
+    object-fit: cover; /* Mantener la imagen sin deformarla. */
+}
+
+/* Organizar la información de cada producto. */
+.product-content {
+    display: flex; /* Activar la distribución flexible. */
+    flex-direction: column; /* Organizar los elementos verticalmente. */
+    align-items: flex-start; /* Alinear el contenido a la izquierda. */
+    gap: 10px; /* Separar los elementos internos. */
+    padding: 18px; /* Agregar espacio interno. */
+}
+
+/* Dar estilo al nombre del producto. */
+.product-content h3 {
+    margin: 0; /* Eliminar el margen predeterminado. */
+    color: var(--cream); /* Aplicar el color crema. */
+}
+
+/* Dar estilo a las descripciones. */
+.product-content p,
+.product-detail-content p {
+    color: var(--muted); /* Aplicar el color beige. */
+    line-height: 1.5; /* Mejorar la separación entre líneas. */
+}
+
+/* Destacar los precios de los productos. */
+.product-price {
+    color: var(--gold); /* Aplicar el color dorado. */
+    font-size: 20px; /* Aumentar el tamaño del precio. */
+}
+
+/* Crear un espacio para las imágenes que no existen. */
+.product-placeholder {
+    min-height: 190px; /* Reservar espacio para la imagen. */
+    display: flex; /* Activar la distribución flexible. */
+    align-items: center; /* Centrar el texto verticalmente. */
+    justify-content: center; /* Centrar el texto horizontalmente. */
+    background: var(--panel); /* Aplicar el fondo marrón. */
+    color: var(--muted); /* Mostrar el texto en beige. */
+}
+
+/* Organizar la sección de detalle del producto. */
+.product-detail {
+    display: grid; /* Activar la distribución en cuadrícula. */
+    grid-template-columns: 1fr 1fr; /* Dividir el espacio en dos columnas. */
+    align-items: center; /* Alinear los elementos verticalmente. */
+    gap: 30px; /* Separar las dos columnas. */
+    padding: 45px 20px; /* Agregar espacio alrededor del contenido. */
+}
+
+/* Ajustar la imagen del detalle del producto. */
+.product-detail-image img {
+    width: 100%; /* Ocupar todo el ancho disponible. */
+    max-height: 420px; /* Limitar la altura de la imagen. */
+    object-fit: cover; /* Evitar que la imagen se deforme. */
+    border-radius: 20px; /* Redondear las esquinas. */
+}
+
+/* Organizar los datos del detalle del producto. */
+.product-detail-content {
+    display: flex; /* Activar la distribución flexible. */
+    flex-direction: column; /* Organizar los datos verticalmente. */
+    align-items: flex-start; /* Alinear el contenido a la izquierda. */
+    gap: 14px; /* Separar los elementos internos. */
+}
+
+/* Adaptar el catálogo a pantallas pequeñas. */
+@media (max-width: 760px) {
+    .product-grid,
+    .product-detail {
+        grid-template-columns: 1fr; /* Mostrar una sola columna. */
+    }
+
+    /* Organizar los filtros verticalmente en móviles. */
+    .catalog-filter {
+        flex-direction: column; /* Colocar los campos uno debajo del otro. */
+    }
+}
+
+/* DISEÑO DEL CATÁLOGO DE SERVICIOS */
+
+/* Organizar el encabezado de los servicios. */
+.catalog-services {
+    max-width: 1200px; /* Limitar el ancho de la sección. */
+    margin: 0 auto; /* Centrar la sección. */
+    padding: 55px 25px; /* Agregar espacio alrededor del contenido. */
+}
+
+/* Dar estilo al encabezado de la sección. */
+.section-heading {
+    margin-bottom: 35px; /* Separar el encabezado de las tarjetas. */
+    text-align: center; /* Centrar los textos. */
+}
+
+/* Destacar el texto pequeño del encabezado. */
+.section-eyebrow {
+    color: var(--gold); /* Aplicar el color dorado. */
+    font-size: 12px; /* Definir un tamaño pequeño. */
+    font-weight: 700; /* Resaltar el texto. */
+    letter-spacing: 3px; /* Separar las letras. */
+    text-transform: uppercase; /* Mostrar el texto en mayúsculas. */
+}
+
+/* Estilizar el título principal. */
+.section-heading h1 {
+    margin: 12px 0; /* Separar el título de los demás elementos. */
+    color: var(--cream); /* Aplicar el color crema. */
+    font-size: clamp(30px, 5vw, 46px); /* Adaptar el tamaño del título a la pantalla. */
+}
+
+/* Estilizar la descripción del encabezado. */
+.section-heading p {
+    color: var(--muted); /* Aplicar el color beige. */
+    font-size: 16px; /* Definir el tamaño del texto. */
+}
+
+/* Organizar las tarjetas de servicios. */
+.catalog-services .service-grid {
+    display: grid; /* Activar la cuadrícula. */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Crear tres columnas. */
+    gap: 25px; /* Separar las tarjetas. */
+}
+
+/* Dar estilo a las tarjetas individuales. */
+.catalog-service-card {
+    overflow: hidden; /* Evitar que el contenido sobresalga. */
+    border: 1px solid var(--border); /* Aplicar el borde marrón. */
+    border-radius: 20px; /* Redondear las esquinas. */
+    background: var(--panel); /* Aplicar el fondo marrón oscuro. */
+    transition: transform 0.25s ease, border-color 0.25s ease; /* Suavizar los cambios al pasar el cursor. */
+}
+
+/* Crear un pequeño efecto al pasar el cursor. */
+.catalog-service-card:hover {
+    transform: translateY(-5px); /* Elevar ligeramente la tarjeta. */
+    border-color: var(--gold); /* Resaltar el borde en dorado. */
+}
+
+/* Definir el espacio de las fotografías. */
+.service-image-container {
+    width: 100%; /* Ocupar todo el ancho de la tarjeta. */
+    height: 220px; /* Definir la altura de la fotografía. */
+    overflow: hidden; /* Recortar el contenido que sobresalga. */
+    background: var(--panel); /* Mantener el fondo de la tarjeta. */
+}
+
+/* Ajustar las fotografías de los servicios. */
+.catalog-service-card .service-image {
+    width: 100%; /* Ocupar todo el ancho disponible. */
+    height: 100%; /* Ocupar toda la altura del contenedor. */
+    object-fit: cover; /* Evitar deformaciones en la fotografía. */
+    transition: transform 0.35s ease; /* Suavizar el efecto de movimiento. */
+}
+
+/* Ampliar ligeramente la fotografía al pasar el cursor. */
+.catalog-service-card:hover .service-image {
+    transform: scale(1.05); /* Aplicar un acercamiento sutil. */
+}
+
+/* Organizar la información de las tarjetas. */
+.catalog-service-card .service-content {
+    display: flex; /* Activar la distribución flexible. */
+    flex-direction: column; /* Organizar el contenido verticalmente. */
+    align-items: flex-start; /* Alinear el contenido a la izquierda. */
+    gap: 12px; /* Separar los elementos. */
+    padding: 22px; /* Agregar espacio interno. */
+}
+
+/* Estilizar los nombres de los servicios. */
+.catalog-service-card h3 {
+    margin: 0; /* Eliminar el margen predeterminado. */
+    color: var(--cream); /* Aplicar el color crema. */
+    font-size: 23px; /* Definir el tamaño del nombre. */
+}
+
+/* Estilizar las descripciones de los servicios. */
+.catalog-service-card .service-content p {
+    min-height: 45px; /* Mantener una altura similar entre tarjetas. */
+    margin: 0; /* Eliminar el margen predeterminado. */
+    color: var(--muted); /* Aplicar el color beige. */
+    line-height: 1.5; /* Mejorar la lectura. */
+}
+
+/* Organizar el precio y la duración. */
+.service-details {
+    display: flex; /* Alinear el precio y la duración. */
+    align-items: center; /* Centrar los elementos verticalmente. */
+    gap: 12px; /* Separar el precio de la duración. */
+    margin: 5px 0; /* Agregar espacio vertical. */
+}
+
+/* Destacar el precio del servicio. */
+.service-details strong {
+    color: var(--gold); /* Aplicar el color dorado. */
+    font-size: 23px; /* Aumentar el tamaño del precio. */
+}
+
+/* Estilizar la duración del servicio. */
+.service-details span {
+    color: var(--muted); /* Aplicar el color beige. */
+    font-size: 13px; /* Definir un tamaño secundario. */
+}
+
+/* Adaptar las tarjetas a pantallas medianas. */
+@media (max-width: 900px) {
+    .catalog-services .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Mostrar dos columnas. */
+    }
+}
+
+/* Adaptar las tarjetas a teléfonos. */
+@media (max-width: 600px) {
+    .catalog-services .service-grid {
+        grid-template-columns: 1fr; /* Mostrar una sola columna. */
+    }
+
+    /* Reducir el espacio de la sección en móviles. */
+    .catalog-services {
+        padding: 35px 16px; /* Ajustar los márgenes internos. */
+    }
+}
