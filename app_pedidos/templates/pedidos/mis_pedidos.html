@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Mis pedidos | Patitas del Valle{% endblock %}
+
+{% block contenido %}
+<section class="services catalog-products">
+    <div class="section-heading">
+        <span class="section-eyebrow">Tu historial</span>
+        <h1>Mis pedidos</h1>
+        <p>Consulta tus compras y revisa el estado de cada pedido.</p>
+    </div>
+
+    {% if pedidos %}
+        <div class="product-grid">
+            {% for pedido in pedidos %}
+                <article class="product-card">
+                    <div class="product-content">
+                        <span class="tag">Pedido #{{ pedido.id }}</span>
+                        <h3>{{ pedido.get_estado_display }}</h3>
+                        <p>Fecha: {{ pedido.creado_en|date:"d/m/Y H:i" }}</p>
+                        <p>Total: ${{ pedido.total|floatformat:"0g" }}</p>
+                        <p>Método de pago: {{ pedido.get_metodo_pago_display }}</p>
+
+                        <a class="button primary" href="{% url 'detalle_pedido' pedido.id %}">
+                            Ver detalles
+                        </a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="section-heading">
+            <h2>Aún no tienes pedidos</h2>
+            <p>Cuando realices una compra, aparecerá aquí.</p>
+            <a class="button primary" href="{% url 'catalogo' %}">Ver productos</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
