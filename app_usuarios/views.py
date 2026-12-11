@@ -3,11 +3,17 @@
 from django.shortcuts import render, redirect
 # Importar las funciones de autenticación.
 from django.contrib.auth import login, logout, authenticate
+# Importar el decorador para proteger las vistas.
+from django.contrib.auth.decorators import login_required
+# Importar los grupos de usuarios de Django.
+from django.contrib.auth.models import Group
 # Importar los mensajes de Django.
 from django.contrib import messages
-# Importar el formulario de registro.
-from .forms import RegistroForm
-# Importar el modelo de servicios del catálogo.
+# Importar el formulario de registro y el de mascotas.
+from .forms import RegistroForm, MascotaForm
+# Importar los modelos de perfil y mascota.
+from .models import Perfil, Mascota
+# Importar el modelo de servicios.
 from app_catalogo.models import Servicio
 
 
@@ -36,6 +42,10 @@ def registro(request):
         if formulario.is_valid():
             # Guardar el usuario y su perfil.
             usuario = formulario.save()
+            # Buscar el grupo Cliente o crearlo si no existe.
+            grupo_cliente, creado = Group.objects.get_or_create(name='Cliente')
+            # Asignar el usuario al grupo Cliente.
+            usuario.groups.add(grupo_cliente)
             # Iniciar la sesión del usuario recién registrado.
             login(request, usuario)
             # Preparar el mensaje con el nombre y los apellidos.
@@ -95,3 +105,54 @@ def cerrar_sesion(request):
 
     # Redirigir a la página principal.
     return redirect('inicio')
+
+
+# Proteger la vista del perfil para usuarios autenticados.
+@login_required
+def perfil(request):
+    # Consultar el perfil del usuario actual.
+    datos_perfil = Perfil.objects.get(usuario=request.user)
+    # Consultar únicamente las mascotas del usuario actual.
+    mascotas = Mascota.objects.filter(propietario=request.user)
+
+    # Preparar los datos para la plantilla.
+    contexto = {
+        'perfil': datos_perfil,
+        'mascotas': mascotas,
+    }
+
+    # Mostrar la información del perfil.
+    return render(request, 'usuarios/perfil.html', contexto)
+
+
+# Proteger la vista para registrar mascotas.
+@login_required
+def nueva_mascota(request):
+    # Comprobar si se enviaron datos desde el formulario.
+    if request.method == 'POST':
+        # Recibir los datos del formulario.
+        formulario = MascotaForm(request.POST)
+
+        # Comprobar si los datos son válidos.
+        if formulario.is_valid():
+            # Preparar la mascota sin guardarla todavía.
+            mascota = formulario.save(commit=False)
+            # Asignar como propietario al usuario actual.
+            mascota.propietario = request.user
+            # Guardar la mascota.
+            mascota.save()
+            # Mostrar un mensaje de confirmación.
+            messages.success(request, 'La mascota fue registrada correctamente.')
+            # Redirigir al perfil.
+            return redirect('perfil')
+    else:
+        # Crear un formulario vacío.
+        formulario = MascotaForm()
+
+    # Preparar los datos para la plantilla.
+    contexto = {
+        'formulario': formulario,
+    }
+
+    # Mostrar el formulario de mascotas.
+    return render(request, 'usuarios/nueva_mascota.html', contexto)
