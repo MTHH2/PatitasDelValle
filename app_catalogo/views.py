@@ -56,3 +56,25 @@ def lista_servicios(request):
 
     # Mostrar los servicios disponibles.
     return render(request, "catalogo/lista_servicios.html", {"servicios": servicios})
+from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
+from django.shortcuts import redirect, render
+
+from .servicios.datos_ejemplo import cargar_datos_ejemplo
+
+
+@staff_member_required
+def cargar_ejemplos(request):
+    if request.method == "POST":
+        resultado = cargar_datos_ejemplo()
+
+        messages.success(
+            request,
+            f"Datos cargados. Categorías: {resultado['categorias']}, "
+            f"productos nuevos: {resultado['productos']}, "
+            f"servicios nuevos: {resultado['servicios']}."
+        )
+
+        return redirect("admin:index")
+
+    return render(request, "admin/cargar_ejemplos.html")
