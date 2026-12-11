@@ -15,4 +15,8 @@ urlpatterns = [
     path('usuarios/login/', views.iniciar_sesion, name='login'),
     # Procesar el cierre de sesión.
     path('usuarios/logout/', views.cerrar_sesion, name='logout'),
+    # Mostrar el perfil del usuario autenticado.
+    path('usuarios/perfil/', views.perfil, name='perfil'),
+    # Mostrar el formulario para registrar mascotas.
+    path('usuarios/mascotas/nueva/', views.nueva_mascota, name='nueva_mascota'),
 ]
