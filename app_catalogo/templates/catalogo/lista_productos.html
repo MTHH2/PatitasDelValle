@@ -1,11 +1,11 @@
 
 {% extends 'base.html' %}
 {% load static %}
-
 {% block titulo %}Catálogo | Patitas del Valle{% endblock %}
-
 {% block contenido %}
+
 <section class="services catalog-products">
+
     <div class="section-heading">
         <span class="section-eyebrow">Nuestra tienda</span>
         <h1>Catálogo de productos</h1>
@@ -17,10 +17,9 @@
 
         <select name="categoria">
             <option value="">Todas las categorías</option>
+
             {% for categoria in categorias %}
-                <option value="{{ categoria.id }}" {% if categoria_seleccionada == categoria.id|stringformat:"s" %}selected{% endif %}>
-                    {{ categoria.nombre }}
-                </option>
+                <option value="{{ categoria.id }}" {% if categoria_seleccionada == categoria.id|stringformat:"s" %}selected{% endif %}>{{ categoria.nombre }}</option>
             {% endfor %}
         </select>
 
@@ -28,11 +27,11 @@
     </form>
 
     <div class="product-grid">
+
         {% for producto in productos %}
             <article class="product-card">
-                {% if producto.imagen %}
-                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
-                {% elif "Concentrado" in producto.nombre %}
+
+                {% if "Concentrado" in producto.nombre %}
                     <img src="{% static 'img/ConcentradoPerro.jpeg' %}" alt="{{ producto.nombre }}">
                 {% elif "Collar" in producto.nombre %}
                     <img src="{% static 'img/CollarAjustable.jpeg' %}" alt="{{ producto.nombre }}">
@@ -50,10 +49,14 @@
                     <span>Existencias: {{ producto.stock }}</span>
                     <a class="button small" href="{% url 'detalle_producto' producto.id %}">Ver producto</a>
                 </div>
+
             </article>
         {% empty %}
             <p>No encontramos productos disponibles.</p>
         {% endfor %}
+
     </div>
+
 </section>
+
 {% endblock %}
