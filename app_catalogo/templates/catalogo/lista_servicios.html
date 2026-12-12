@@ -1,50 +1,48 @@
 
-{% extends 'base.html' %} <!-- Heredar la estructura principal del sitio. -->
-{% load static %} <!-- Habilitar el uso de imágenes estáticas. -->
-{% block titulo %}Servicios | Patitas del Valle{% endblock %} <!-- Definir el título de la página. -->
-{% block contenido %} <!-- Iniciar el contenido principal. -->
+{% extends 'base.html' %}
+{% load static %}
+{% block titulo %}Servicios | Patitas del Valle{% endblock %}
+{% block contenido %}
 
-<section class="services catalog-services"> <!-- Crear la sección de servicios. -->
-    <div class="section-heading"> <!-- Agrupar el encabezado. -->
-        <span class="section-eyebrow">Cuidado y bienestar</span> <!-- Mostrar el texto decorativo. -->
-        <h1>Nuestros servicios</h1> <!-- Mostrar el título principal. -->
-        <p>Cuidado y atención para tu mascota en Cali.</p> <!-- Mostrar la descripción. -->
-    </div> <!-- Cerrar el encabezado. -->
+<section class="services catalog-services">
+    <div class="section-heading">
+        <span class="section-eyebrow">Cuidado y bienestar</span>
+        <h1>Nuestros servicios</h1>
+        <p>Cuidado y atención para tu mascota en Cali.</p>
+    </div>
 
-    <div class="service-grid"> <!-- Organizar las tarjetas en una cuadrícula. -->
-        {% for servicio in servicios %} <!-- Recorrer los servicios activos. -->
-        <article class="service-card catalog-service-card"> <!-- Crear la tarjeta del servicio. -->
+    <div class="service-grid">
+        {% for servicio in servicios %}
+        <article class="service-card catalog-service-card">
 
-            <div class="service-image-container"> <!-- Crear el espacio de la fotografía. -->
-                {% if servicio.imagen %} <!-- Comprobar si existe una imagen registrada. -->
-                    <img class="service-image" src="{{ servicio.imagen.url }}" alt="{{ servicio.nombre }}"> <!-- Mostrar la imagen registrada. -->
-                {% elif servicio.tipo == "PASEO" %} <!-- Comprobar si es un servicio de paseo. -->
-                    <img class="service-image" src="{% static 'img/PaseoPerrito.jpeg' %}" alt="Paseo de un perro"> <!-- Mostrar la imagen de paseo. -->
-                {% elif servicio.tipo == "VETERINARIA" %} <!-- Comprobar si es un servicio veterinario. -->
-                    <img class="service-image" src="{% static 'img/GatitoEnfermo.jpeg' %}" alt="Atención veterinaria para mascotas"> <!-- Mostrar la imagen veterinaria. -->
-                {% else %} <!-- Utilizar una imagen alternativa para peluquería. -->
-                    <img class="service-image" src="{% static 'img/PerritoTierno.jpeg' %}" alt="Cuidado de una mascota"> <!-- Mostrar la imagen de cuidado de mascotas. -->
-                {% endif %} <!-- Finalizar la selección de imágenes. -->
-            </div> <!-- Cerrar el espacio de la fotografía. -->
+            <div class="service-image-container">
+                {% if servicio.tipo == "PASEO" %}
+                    <img class="service-image" src="{% static 'img/PaseoPerrito.jpeg' %}" alt="Paseo de un perro">
+                {% elif servicio.tipo == "VETERINARIA" %}
+                    <img class="service-image" src="{% static 'img/GatitoEnfermo.jpeg' %}" alt="Atención veterinaria para mascotas">
+                {% else %}
+                    <img class="service-image" src="{% static 'img/PerritoTierno.jpeg' %}" alt="Cuidado de una mascota">
+                {% endif %}
+            </div>
 
-            <div class="service-content"> <!-- Agrupar la información del servicio. -->
-                <span class="tag">{{ servicio.get_tipo_display|upper }}</span> <!-- Mostrar el tipo de servicio. -->
-                <h3>{{ servicio.nombre }}</h3> <!-- Mostrar el nombre del servicio. -->
-                <p>{{ servicio.descripcion }}</p> <!-- Mostrar la descripción del servicio. -->
+            <div class="service-content">
+                <span class="tag">{{ servicio.get_tipo_display|upper }}</span>
+                <h3>{{ servicio.nombre }}</h3>
+                <p>{{ servicio.descripcion }}</p>
 
-                <div class="service-details"> <!-- Agrupar el precio y la duración. -->
-                    <strong>${{ servicio.precio|floatformat:"0g" }}</strong> <!-- Mostrar el precio. -->
-                    <span>{{ servicio.duracion_minutos }} minutos</span> <!-- Mostrar la duración. -->
-                </div> <!-- Cerrar los detalles del servicio. -->
+                <div class="service-details">
+                    <strong>${{ servicio.precio|floatformat:"0g" }}</strong>
+                    <span>{{ servicio.duracion_minutos }} minutos</span>
+                </div>
 
-                <a class="button small" href="{% url 'inicio' %}#agenda">Consultar agenda</a> <!-- Enlazar con la agenda principal. -->
-            </div> <!-- Cerrar la información del servicio. -->
+                <a class="button small" href="{% url 'inicio' %}#agenda">Consultar agenda</a>
+            </div>
 
-        </article> <!-- Cerrar la tarjeta del servicio. -->
-        {% empty %} <!-- Comprobar si no existen servicios. -->
-            <p>No hay servicios disponibles actualmente.</p> <!-- Mostrar un mensaje cuando no hay servicios. -->
-        {% endfor %} <!-- Finalizar el recorrido de servicios. -->
-    </div> <!-- Cerrar la cuadrícula. -->
-</section> <!-- Cerrar la sección de servicios. -->
+        </article>
+        {% empty %}
+            <p>No hay servicios disponibles actualmente.</p>
+        {% endfor %}
+    </div>
+</section>
 
-{% endblock %} <!-- Finalizar el contenido de la página. -->
+{% endblock %}
