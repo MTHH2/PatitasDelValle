@@ -1,10 +1,9 @@
 
 {% extends 'base.html' %}
 {% load static %}
-
 {% block titulo %}Servicios | Patitas del Valle{% endblock %}
-
 {% block contenido %}
+
 <section class="services catalog-services">
     <div class="section-heading">
         <span class="section-eyebrow">Cuidado y bienestar</span>
@@ -14,35 +13,36 @@
 
     <div class="service-grid">
         {% for servicio in servicios %}
-            <article class="service-card catalog-service-card">
-                <div class="service-image-container">
-                    {% if servicio.imagen %}
-                        <img class="service-image" src="{{ servicio.imagen.url }}" alt="{{ servicio.nombre }}">
-                    {% elif servicio.tipo == "PASEO" %}
-                        <img class="service-image" src="{% static 'img/PaseoPerrito.jpeg' %}" alt="Paseo de un perro">
-                    {% elif servicio.tipo == "VETERINARIA" %}
-                        <img class="service-image" src="{% static 'img/GatitoEnfermo.jpeg' %}" alt="Atención veterinaria">
-                    {% else %}
-                        <img class="service-image" src="{% static 'img/PerritoTierno.jpeg' %}" alt="Cuidado de una mascota">
-                    {% endif %}
+        <article class="service-card catalog-service-card">
+
+            <div class="service-image-container">
+                {% if servicio.tipo == "PASEO" %}
+                    <img class="service-image" src="{% static 'img/PaseoPerrito.jpeg' %}" alt="Paseo de un perro">
+                {% elif servicio.tipo == "VETERINARIA" %}
+                    <img class="service-image" src="{% static 'img/GatitoEnfermo.jpeg' %}" alt="Atención veterinaria para mascotas">
+                {% else %}
+                    <img class="service-image" src="{% static 'img/PerritoTierno.jpeg' %}" alt="Cuidado de una mascota">
+                {% endif %}
+            </div>
+
+            <div class="service-content">
+                <span class="tag">{{ servicio.get_tipo_display|upper }}</span>
+                <h3>{{ servicio.nombre }}</h3>
+                <p>{{ servicio.descripcion }}</p>
+
+                <div class="service-details">
+                    <strong>${{ servicio.precio|floatformat:"0g" }}</strong>
+                    <span>{{ servicio.duracion_minutos }} minutos</span>
                 </div>
 
-                <div class="service-content">
-                    <span class="tag">{{ servicio.get_tipo_display|upper }}</span>
-                    <h3>{{ servicio.nombre }}</h3>
-                    <p>{{ servicio.descripcion }}</p>
+                <a class="button small" href="{% url 'inicio' %}#agenda">Consultar agenda</a>
+            </div>
 
-                    <div class="service-details">
-                        <strong>${{ servicio.precio|floatformat:"0g" }}</strong>
-                        <span>{{ servicio.duracion_minutos }} minutos</span>
-                    </div>
-
-                    <a class="button small" href="{% url 'inicio' %}#agenda">Consultar agenda</a>
-                </div>
-            </article>
+        </article>
         {% empty %}
             <p>No hay servicios disponibles actualmente.</p>
         {% endfor %}
     </div>
 </section>
+
 {% endblock %}
