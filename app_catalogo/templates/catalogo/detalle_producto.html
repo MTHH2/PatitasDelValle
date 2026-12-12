@@ -1,15 +1,23 @@
+
 {% extends 'base.html' %}
+{% load static %}
 
 {% block titulo %}{{ producto.nombre }} | Patitas del Valle{% endblock %}
 
 {% block contenido %}
 <section class="product-detail">
     <div class="product-detail-image">
-        {% if producto.imagen %}
-            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+
+        {% if "Concentrado" in producto.nombre %}
+            <img src="{% static 'img/ConcentradoPerro.jpeg' %}" alt="{{ producto.nombre }}">
+        {% elif "Collar" in producto.nombre %}
+            <img src="{% static 'img/CollarAjustable.jpeg' %}" alt="{{ producto.nombre }}">
+        {% elif "Shampoo" in producto.nombre %}
+            <img src="{% static 'img/Shampoo.jpeg' %}" alt="{{ producto.nombre }}">
         {% else %}
-            <div class="product-placeholder">Sin imagen disponible</div>
+            <img src="{% static 'img/Catalogo.jpeg' %}" alt="{{ producto.nombre }}">
         {% endif %}
+
     </div>
 
     <div class="product-detail-content">
