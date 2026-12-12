@@ -7,8 +7,9 @@
 {% block contenido %}
 <section class="product-detail">
     <div class="product-detail-image">
-
-        {% if "Concentrado" in producto.nombre %}
+        {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+        {% elif "Concentrado" in producto.nombre %}
             <img src="{% static 'img/ConcentradoPerro.jpeg' %}" alt="{{ producto.nombre }}">
         {% elif "Collar" in producto.nombre %}
             <img src="{% static 'img/CollarAjustable.jpeg' %}" alt="{{ producto.nombre }}">
@@ -17,7 +18,6 @@
         {% else %}
             <img src="{% static 'img/Catalogo.jpeg' %}" alt="{{ producto.nombre }}">
         {% endif %}
-
     </div>
 
     <div class="product-detail-content">
