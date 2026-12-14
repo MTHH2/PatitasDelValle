@@ -1,0 +1,57 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Verifica tu correo | Patitas del Valle{% endblock %}
+
+{% block contenido %}
+
+<section class="auth-container">
+    <div class="auth-card">
+
+        <h1>Verifica tu correo</h1>
+
+        <p>
+            Tu cuenta fue creada, pero todavía está inactiva.
+            Revisa tu bandeja de entrada y abre el enlace que te enviamos
+            para completar el registro.
+        </p>
+
+        <p>
+            Si no encuentras el mensaje, revisa también la carpeta de spam.
+        </p>
+
+        <hr>
+
+        <h2>¿No recibiste el correo?</h2>
+
+        <p>
+            Puedes solicitar que te enviemos otro enlace de verificación.
+        </p>
+
+        <form method="post" action="{% url 'reenviar_verificacion' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    value="{{ email|default:'' }}"
+                    required
+                >
+            </div>
+
+            <button class="button primary" type="submit">
+                Reenviar verificación
+            </button>
+        </form>
+
+        <p>
+            <a href="{% url 'login' %}">Volver al inicio de sesión</a>
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}
