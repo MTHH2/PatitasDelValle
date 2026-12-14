@@ -6,15 +6,18 @@
     box-sizing: border-box; /* Incluir bordes y relleno en las dimensiones. */
 }
 
-/* Definir los colores principales del proyecto. */
+/* Definir la paleta clara de Patitas del Valle. */
 :root {
-    --page: #21150f; /* Fondo marrón oscuro. */
-    --panel: #2d1e15; /* Fondo de tarjetas y paneles. */
-    --border: #503824; /* Bordes café. */
-    --cream: #fff0d2; /* Texto principal crema. */
-    --muted: #f2c58d; /* Texto secundario beige. */
-    --gold: #f8c76f; /* Color dorado. */
-    --orange: #ee9638; /* Color naranja. */
+    --page: #F8F1E5;       /* Fondo crema principal. */
+    --panel: #FFFDF8;      /* Fondo claro de tarjetas y paneles. */
+    --border: #E6D8C8;     /* Bordes beige suaves. */
+    --cream: #493A31;      /* Texto principal marrón oscuro. */
+    --muted: #76665B;      /* Texto secundario. */
+    --gold: #D5A45B;       /* Color miel para detalles y precios. */
+    --orange: #F5E6A8;     /* Amarillo suave para destacar acciones. */
+    --pink: #E9C1BE;       /* Rosa suave para pequeños acentos. */
+    --green: #B8CBB0;      /* Verde suave para acciones secundarias. */
+    --text-dark: #493A31;  /* Texto oscuro para mantener el contraste. */
 }
 
 /* Activar el desplazamiento suave. */
@@ -25,8 +28,8 @@ html {
 /* Configurar el cuerpo de la página. */
 body {
     margin: 0; /* Eliminar el margen predeterminado. */
-    color: var(--cream); /* Aplicar texto crema. */
-    background: var(--page); /* Aplicar fondo marrón. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
+    background: var(--page); /* Aplicar fondo crema principal. */
     font-family: Arial, Helvetica, sans-serif; /* Definir la tipografía. */
     font-size: 15px; /* Definir el tamaño base. */
 }
@@ -39,9 +42,9 @@ body {
     display: flex; /* Activar la distribución flexible. */
     align-items: center; /* Centrar verticalmente. */
     justify-content: center; /* Centrar horizontalmente. */
-    background: #100b08; /* Aplicar marrón oscuro. */
-    border-bottom: 1px solid #392719; /* Añadir borde inferior. */
-    color: var(--cream); /* Aplicar texto crema. */
+    background: #F1E9DC; /* Aplicar un fondo crema ligeramente más intenso. */
+    border-bottom: 1px solid var(--border); /* Añadir borde inferior. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
     font-size: 12px; /* Definir el tamaño. */
     font-weight: bold; /* Resaltar el aviso. */
 }
@@ -56,7 +59,7 @@ body {
     display: flex; /* Activar la distribución flexible. */
     justify-content: center; /* Centrar el contenido horizontalmente. */
     align-items: center; /* Centrar verticalmente. */
-    background: var(--panel); /* Aplicar el fondo marrón. */
+    background: var(--panel); /* Aplicar el fondo claro de los paneles. */
     border-bottom: 1px solid var(--border); /* Añadir el borde inferior. */
 }
 
@@ -103,12 +106,12 @@ body {
     font-family: Georgia, "Times New Roman", serif; /* Aplicar tipografía serif. */
     font-size: 21px; /* Definir el tamaño. */
     line-height: 1; /* Ajustar la altura de línea. */
-    color: var(--cream); /* Aplicar texto crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
 }
 
 /* Estilizar el subtítulo de la marca. */
 .brand-copy small {
-    color: #f5d2a4; /* Aplicar beige claro. */
+    color: var(--muted); /* Aplicar texto secundario. */
     font-size: 11px; /* Definir el tamaño. */
     font-weight: bold; /* Resaltar el subtítulo. */
 }
@@ -126,10 +129,10 @@ nav {
 /* Estilizar los enlaces de navegación. */
 nav a {
     padding: 9px 13px; /* Añadir espacio interior. */
-    border: 1px solid var(--border); /* Dibujar el borde. */
+    border: 1px solid var(--border); /* Dibujar el borde suave. */
     border-radius: 24px; /* Redondear los botones. */
-    background: var(--page); /* Aplicar fondo marrón oscuro. */
-    color: var(--cream); /* Aplicar texto crema. */
+    background: var(--page); /* Aplicar fondo crema principal. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
     text-decoration: none; /* Eliminar el subrayado. */
     font-size: 13px; /* Definir el tamaño. */
     font-weight: bold; /* Resaltar los enlaces. */
@@ -139,21 +142,21 @@ nav a {
 
 /* Resaltar los enlaces al pasar el cursor. */
 nav a:hover {
-    background: var(--gold); /* Aplicar fondo dorado. */
+    background: var(--gold); /* Aplicar fondo miel. */
     border-color: var(--gold); /* Cambiar el borde. */
-    color: #2c1b0f; /* Aplicar texto marrón. */
+    color: var(--text-dark); /* Aplicar texto marrón oscuro. */
 }
 
 /* Destacar el enlace activo. */
 nav a.active {
-    background: var(--gold); /* Aplicar fondo dorado. */
-    border-color: var(--gold); /* Aplicar borde dorado. */
-    color: #2c1b0f; /* Aplicar texto marrón. */
+    background: var(--gold); /* Aplicar fondo miel. */
+    border-color: var(--gold); /* Aplicar borde miel. */
+    color: var(--text-dark); /* Aplicar texto marrón oscuro. */
 }
 
 /* Mostrar el nombre del usuario conectado. */
 .nav-user {
-    color: var(--cream); /* Aplicar texto crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
     font-size: 13px; /* Definir el tamaño. */
     font-weight: bold; /* Resaltar el nombre. */
 }
@@ -167,10 +170,10 @@ nav a.active {
 /* Estilizar el botón de cierre de sesión. */
 .nav-logout {
     padding: 9px 13px; /* Añadir espacio interior. */
-    border: 1px solid var(--border); /* Dibujar el borde. */
+    border: 1px solid var(--border); /* Dibujar el borde suave. */
     border-radius: 24px; /* Redondear el botón. */
-    background: var(--page); /* Aplicar fondo marrón. */
-    color: var(--cream); /* Aplicar texto crema. */
+    background: var(--page); /* Aplicar fondo crema principal. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
     font: inherit; /* Heredar la tipografía. */
     font-size: 13px; /* Definir el tamaño. */
     font-weight: bold; /* Resaltar el texto. */
@@ -179,9 +182,9 @@ nav a.active {
 
 /* Cambiar el botón al pasar el cursor. */
 .nav-logout:hover {
-    background: var(--gold); /* Aplicar fondo dorado. */
+    background: var(--gold); /* Aplicar fondo miel. */
     border-color: var(--gold); /* Cambiar el borde. */
-    color: #2c1b0f; /* Aplicar texto marrón. */
+    color: var(--text-dark); /* Aplicar texto marrón oscuro. */
 }
 
 /* SECCIÓN PRINCIPAL */
@@ -205,9 +208,9 @@ nav a.active {
     display: inline-block; /* Mantener la etiqueta en línea. */
     padding: 8px 14px; /* Añadir espacio interior. */
     margin-bottom: 14px; /* Separar del título. */
-    border: 1px solid var(--border); /* Dibujar el borde. */
+    border: 1px solid var(--border); /* Dibujar el borde suave. */
     border-radius: 22px; /* Redondear la etiqueta. */
-    color: #f7d5a7; /* Aplicar texto beige. */
+    color: #8B6B45; /* Aplicar texto secundario legible. */
     font-size: 12px; /* Definir el tamaño. */
     font-weight: bold; /* Resaltar el texto. */
 }
@@ -215,7 +218,7 @@ nav a.active {
 /* Estilizar los títulos principales. */
 h1, h2 {
     font-family: Georgia, "Times New Roman", serif; /* Aplicar tipografía serif. */
-    color: var(--cream); /* Aplicar texto crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
 }
 
 /* Estilizar el título principal. */
@@ -229,7 +232,7 @@ h1 {
 /* Estilizar la descripción de la portada. */
 .hero-copy p {
     margin: 0; /* Eliminar los márgenes. */
-    color: #f3c48d; /* Aplicar texto beige. */
+    color: var(--muted); /* Aplicar texto secundario legible. */
     font-size: 17px; /* Definir el tamaño. */
     line-height: 1.55; /* Mejorar la lectura. */
 }
@@ -252,8 +255,8 @@ h1 {
     min-height: 48px; /* Definir la altura. */
     padding: 0 25px; /* Añadir espacio horizontal. */
     border-radius: 28px; /* Redondear los botones. */
-    border: 1px solid #5a3e27; /* Dibujar el borde. */
-    color: #fff1d7; /* Aplicar texto crema. */
+    border: 1px solid var(--border); /* Dibujar el borde suave. */
+    color: var(--text-dark); /* Aplicar texto principal oscuro. */
     text-decoration: none; /* Eliminar el subrayado. */
     font-size: 14px; /* Definir el tamaño. */
     font-weight: bold; /* Resaltar el texto. */
@@ -263,24 +266,24 @@ h1 {
 /* Estilizar el botón principal. */
 .button.primary {
     min-width: 158px; /* Definir el ancho mínimo. */
-    background: var(--orange); /* Aplicar fondo naranja. */
-    border-color: #e58c30; /* Ajustar el borde. */
-    color: #24160e; /* Aplicar texto marrón oscuro. */
+    background: var(--orange); /* Aplicar amarillo suave. */
+    border-color: var(--gold); /* Ajustar el borde miel. */
+    color: var(--text-dark); /* Aplicar texto marrón oscuro. */
     box-shadow: inset 0 -3px 0 rgba(140, 72, 17, 0.25); /* Añadir profundidad. */
 }
 
 /* Estilizar el botón secundario. */
 .button.secondary {
     min-width: 201px; /* Definir el ancho mínimo. */
-    background: #2b1c14; /* Aplicar fondo marrón. */
+    background: var(--green); /* Aplicar fondo verde suave. */
 }
 
 /* Estilizar el contenedor de la imagen principal. */
 .hero-picture {
     padding: 11px; /* Separar la imagen del borde. */
-    border: 2px solid var(--border); /* Dibujar el borde. */
+    border: 2px solid var(--border); /* Dibujar el borde suave. */
     border-radius: 28px; /* Redondear las esquinas. */
-    background: #2a1b13; /* Aplicar fondo marrón. */
+    background: var(--panel); /* Aplicar fondo crema principal. */
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2); /* Añadir sombra. */
 }
 
@@ -310,9 +313,9 @@ h1 {
     align-items: center; /* Centrar verticalmente. */
     gap: 16px; /* Separar imagen y texto. */
     padding: 15px; /* Añadir espacio interior. */
-    border: 1px solid var(--border); /* Dibujar el borde. */
+    border: 1px solid var(--border); /* Dibujar el borde suave. */
     border-radius: 21px; /* Redondear las esquinas. */
-    background: var(--panel); /* Aplicar fondo marrón. */
+    background: var(--panel); /* Aplicar fondo crema principal. */
     color: inherit; /* Mantener el color heredado. */
     text-decoration: none; /* Eliminar el subrayado. */
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14); /* Añadir sombra. */
@@ -336,13 +339,13 @@ h1 {
 
 /* Estilizar los nombres de los accesos. */
 .quick-card strong {
-    color: var(--cream); /* Aplicar texto crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
     font-size: 16px; /* Definir el tamaño. */
 }
 
 /* Estilizar las descripciones de acceso. */
 .quick-card small {
-    color: #f1c28b; /* Aplicar texto beige. */
+    color: var(--muted); /* Aplicar texto secundario legible. */
     font-size: 14px; /* Definir el tamaño. */
     line-height: 1.35; /* Mejorar la lectura. */
 }
@@ -372,9 +375,9 @@ h1 {
 .service-card {
     overflow: hidden; /* Evitar que el contenido sobresalga. */
     min-height: 441px; /* Definir la altura mínima. */
-    border: 1px solid var(--border); /* Dibujar el borde. */
+    border: 1px solid var(--border); /* Dibujar el borde suave. */
     border-radius: 23px; /* Redondear las esquinas. */
-    background: var(--panel); /* Aplicar fondo marrón. */
+    background: var(--panel); /* Aplicar fondo crema principal. */
     box-shadow: 0 8px 17px rgba(0, 0, 0, 0.18); /* Añadir sombra. */
 }
 
@@ -398,9 +401,10 @@ h1 {
 /* Estilizar las etiquetas de categoría. */
 .tag {
     padding: 5px 11px; /* Añadir espacio interior. */
-    border: 1px solid #5b3e27; /* Dibujar el borde. */
+    border: 1px solid var(--pink); /* Dibujar el borde rosa suave. */
     border-radius: 18px; /* Redondear la etiqueta. */
-    color: #f4bf7c; /* Aplicar texto dorado. */
+    background: #F8E9E5; /* Aplicar un fondo rosa muy claro. */
+    color: #704D46; /* Mantener el texto legible. */
     font-size: 11px; /* Definir el tamaño. */
     line-height: 1; /* Ajustar la altura de línea. */
     font-weight: bold; /* Resaltar la categoría. */
@@ -410,7 +414,7 @@ h1 {
 /* Estilizar los nombres de servicios. */
 .service-content h3 {
     margin: 10px 0 8px; /* Ajustar los márgenes. */
-    color: var(--cream); /* Aplicar texto crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
     font-size: 17px; /* Definir el tamaño. */
     line-height: 1.5; /* Mejorar la lectura. */
 }
@@ -418,7 +422,7 @@ h1 {
 /* Estilizar las descripciones de servicios. */
 .service-content p {
     margin: 0; /* Eliminar los márgenes. */
-    color: #f0c18a; /* Aplicar texto beige. */
+    color: var(--muted); /* Aplicar texto secundario legible. */
     font-size: 14px; /* Definir el tamaño. */
     line-height: 1.55; /* Mejorar la lectura. */
 }
@@ -430,18 +434,18 @@ h1 {
     margin-top: auto; /* Desplazar el precio hacia abajo. */
     padding-top: 20px; /* Separar del texto anterior. */
     margin-bottom: 13px; /* Separar del botón. */
-    color: var(--cream); /* Aplicar texto crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
 }
 
 /* Resaltar el valor del precio. */
 .price strong {
-    color: var(--cream); /* Aplicar texto crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
     font-size: 18px; /* Definir el tamaño. */
 }
 
 /* Estilizar la duración del servicio. */
 .price span {
-    color: var(--muted); /* Aplicar texto beige. */
+    color: var(--muted); /* Aplicar texto secundario legible. */
     font-size: 13px; /* Definir el tamaño. */
 }
 
@@ -449,9 +453,9 @@ h1 {
 .button.small {
     min-height: 37px; /* Definir la altura. */
     padding: 0 16px; /* Añadir espacio horizontal. */
-    border-color: #e8b45d; /* Aplicar borde dorado. */
-    background: var(--gold); /* Aplicar fondo dorado. */
-    color: #2b1a0f; /* Aplicar texto marrón. */
+    border-color: var(--gold); /* Aplicar borde miel. */
+    background: var(--gold); /* Aplicar fondo miel. */
+    color: var(--text-dark); /* Aplicar texto marrón oscuro. */
     font-size: 13px; /* Definir el tamaño. */
 }
 
@@ -466,14 +470,14 @@ footer {
     justify-content: space-between; /* Separar los elementos. */
     gap: 15px; /* Separar los textos. */
     border-top: 1px solid var(--border); /* Dibujar el borde superior. */
-    background: var(--panel); /* Aplicar fondo marrón. */
-    color: #f3c58e; /* Aplicar texto beige. */
+    background: var(--panel); /* Aplicar fondo crema principal. */
+    color: var(--muted); /* Aplicar texto secundario legible. */
     font-size: 14px; /* Definir el tamaño. */
 }
 
 /* Resaltar el nombre del negocio en el pie. */
 footer strong {
-    color: var(--cream); /* Aplicar texto crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
 }
 
 /* MENSAJES DE DJANGO */
@@ -482,10 +486,10 @@ footer strong {
 .mensaje-django {
     margin: 12px 16px; /* Separar el mensaje de los bordes. */
     padding: 12px 16px; /* Añadir espacio interior. */
-    border: 1px solid var(--border); /* Dibujar el borde. */
+    border: 1px solid var(--border); /* Dibujar el borde suave. */
     border-radius: 12px; /* Redondear las esquinas. */
-    background: var(--panel); /* Aplicar fondo marrón. */
-    color: var(--cream); /* Aplicar texto crema. */
+    background: var(--panel); /* Aplicar fondo crema principal. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
 }
 
 /* FORMULARIOS DE AUTENTICACIÓN */
@@ -502,22 +506,22 @@ footer strong {
     width: 100%; /* Ocupar el ancho disponible. */
     max-width: 480px; /* Limitar el ancho máximo. */
     padding: 32px; /* Añadir espacio interior. */
-    border: 1px solid var(--border); /* Dibujar el borde. */
+    border: 1px solid var(--border); /* Dibujar el borde suave. */
     border-radius: 18px; /* Redondear las esquinas. */
-    background: var(--panel); /* Aplicar fondo marrón. */
+    background: var(--panel); /* Aplicar fondo crema principal. */
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); /* Añadir sombra. */
 }
 
 /* Estilizar el título del formulario. */
 .auth-card h1 {
     margin-bottom: 10px; /* Separar del contenido. */
-    color: var(--cream); /* Aplicar texto crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
 }
 
 /* Estilizar la descripción del formulario. */
 .auth-card p {
     margin-bottom: 22px; /* Separar de los campos. */
-    color: var(--muted); /* Aplicar texto beige. */
+    color: var(--muted); /* Aplicar texto secundario legible. */
 }
 
 /* Organizar cada campo del formulario. */
@@ -529,7 +533,7 @@ footer strong {
 .form-group label {
     display: block; /* Mostrar la etiqueta en una línea. */
     margin-bottom: 7px; /* Separar del campo. */
-    color: var(--cream); /* Aplicar texto crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
     font-weight: 600; /* Resaltar la etiqueta. */
 }
 
@@ -537,16 +541,16 @@ footer strong {
 .form-group input {
     width: 100%; /* Ocupar todo el ancho disponible. */
     padding: 11px 13px; /* Añadir espacio interior. */
-    border: 1px solid var(--border); /* Dibujar el borde. */
+    border: 1px solid var(--border); /* Dibujar el borde suave. */
     border-radius: 9px; /* Redondear las esquinas. */
-    background: var(--page); /* Aplicar fondo marrón oscuro. */
-    color: var(--cream); /* Aplicar texto crema. */
+    background: var(--page); /* Aplicar fondo crema principal. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
     font: inherit; /* Heredar la tipografía. */
 }
 
 /* Resaltar el campo seleccionado. */
 .form-group input:focus {
-    border-color: var(--gold); /* Cambiar el borde a dorado. */
+    border-color: var(--gold); /* Cambiar el borde a miel. */
     outline: none; /* Eliminar el contorno predeterminado. */
 }
 
@@ -554,7 +558,7 @@ footer strong {
 .form-error {
     display: block; /* Mostrar el error debajo del campo. */
     margin-top: 5px; /* Separar del campo. */
-    color: #ffb0a0; /* Aplicar texto rojo claro. */
+    color: #A64F4F; /* Aplicar texto rojo claro. */
     font-size: 0.88rem; /* Ajustar el tamaño. */
 }
 
@@ -701,8 +705,8 @@ footer strong {
     padding: 10px 14px; /* Agregar espacio interno. */
     border: 1px solid var(--border); /* Aplicar el borde de la paleta. */
     border-radius: 10px; /* Redondear las esquinas. */
-    background: var(--panel); /* Aplicar el fondo marrón de las tarjetas. */
-    color: var(--cream); /* Mostrar el texto en color crema. */
+    background: var(--panel); /* Aplicar el fondo claro de las tarjetas. */
+    color: var(--cream); /* Mostrar texto principal oscuro. */
 }
 
 /* Organizar las tarjetas de productos. */
@@ -715,7 +719,7 @@ footer strong {
 /* Dar estilo a cada tarjeta de producto. */
 .product-card {
     overflow: hidden; /* Evitar que el contenido sobresalga. */
-    border: 1px solid var(--border); /* Aplicar el borde marrón. */
+    border: 1px solid var(--border); /* Aplicar el borde beige suave. */
     border-radius: 20px; /* Redondear las esquinas de la tarjeta. */
     background: var(--panel); /* Aplicar el fondo de las tarjetas. */
 }
@@ -739,19 +743,19 @@ footer strong {
 /* Dar estilo al nombre del producto. */
 .product-content h3 {
     margin: 0; /* Eliminar el margen predeterminado. */
-    color: var(--cream); /* Aplicar el color crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
 }
 
 /* Dar estilo a las descripciones. */
 .product-content p,
 .product-detail-content p {
-    color: var(--muted); /* Aplicar el color beige. */
+    color: var(--muted); /* Aplicar texto secundario. */
     line-height: 1.5; /* Mejorar la separación entre líneas. */
 }
 
 /* Destacar los precios de los productos. */
 .product-price {
-    color: var(--gold); /* Aplicar el color dorado. */
+    color: var(--gold); /* Aplicar el color miel. */
     font-size: 20px; /* Aumentar el tamaño del precio. */
 }
 
@@ -761,8 +765,8 @@ footer strong {
     display: flex; /* Activar la distribución flexible. */
     align-items: center; /* Centrar el texto verticalmente. */
     justify-content: center; /* Centrar el texto horizontalmente. */
-    background: var(--panel); /* Aplicar el fondo marrón. */
-    color: var(--muted); /* Mostrar el texto en beige. */
+    background: var(--panel); /* Aplicar el fondo claro de los paneles. */
+    color: var(--muted); /* Mostrar texto secundario. */
 }
 
 /* Organizar la sección de detalle del producto. */
@@ -820,7 +824,7 @@ footer strong {
 
 /* Destacar el texto pequeño del encabezado. */
 .section-eyebrow {
-    color: var(--gold); /* Aplicar el color dorado. */
+    color: var(--gold); /* Aplicar el color miel. */
     font-size: 12px; /* Definir un tamaño pequeño. */
     font-weight: 700; /* Resaltar el texto. */
     letter-spacing: 3px; /* Separar las letras. */
@@ -830,13 +834,13 @@ footer strong {
 /* Estilizar el título principal. */
 .section-heading h1 {
     margin: 12px 0; /* Separar el título de los demás elementos. */
-    color: var(--cream); /* Aplicar el color crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
     font-size: clamp(30px, 5vw, 46px); /* Adaptar el tamaño del título a la pantalla. */
 }
 
 /* Estilizar la descripción del encabezado. */
 .section-heading p {
-    color: var(--muted); /* Aplicar el color beige. */
+    color: var(--muted); /* Aplicar texto secundario. */
     font-size: 16px; /* Definir el tamaño del texto. */
 }
 
@@ -850,16 +854,16 @@ footer strong {
 /* Dar estilo a las tarjetas individuales. */
 .catalog-service-card {
     overflow: hidden; /* Evitar que el contenido sobresalga. */
-    border: 1px solid var(--border); /* Aplicar el borde marrón. */
+    border: 1px solid var(--border); /* Aplicar el borde beige suave. */
     border-radius: 20px; /* Redondear las esquinas. */
-    background: var(--panel); /* Aplicar el fondo marrón oscuro. */
+    background: var(--panel); /* Aplicar el fondo claro de los paneles. */
     transition: transform 0.25s ease, border-color 0.25s ease; /* Suavizar los cambios al pasar el cursor. */
 }
 
 /* Crear un pequeño efecto al pasar el cursor. */
 .catalog-service-card:hover {
     transform: translateY(-5px); /* Elevar ligeramente la tarjeta. */
-    border-color: var(--gold); /* Resaltar el borde en dorado. */
+    border-color: var(--gold); /* Resaltar el borde en miel. */
 }
 
 /* Definir el espacio de las fotografías. */
@@ -895,7 +899,7 @@ footer strong {
 /* Estilizar los nombres de los servicios. */
 .catalog-service-card h3 {
     margin: 0; /* Eliminar el margen predeterminado. */
-    color: var(--cream); /* Aplicar el color crema. */
+    color: var(--cream); /* Aplicar texto principal oscuro. */
     font-size: 23px; /* Definir el tamaño del nombre. */
 }
 
@@ -903,7 +907,7 @@ footer strong {
 .catalog-service-card .service-content p {
     min-height: 45px; /* Mantener una altura similar entre tarjetas. */
     margin: 0; /* Eliminar el margen predeterminado. */
-    color: var(--muted); /* Aplicar el color beige. */
+    color: var(--muted); /* Aplicar texto secundario. */
     line-height: 1.5; /* Mejorar la lectura. */
 }
 
@@ -917,13 +921,13 @@ footer strong {
 
 /* Destacar el precio del servicio. */
 .service-details strong {
-    color: var(--gold); /* Aplicar el color dorado. */
+    color: var(--gold); /* Aplicar el color miel. */
     font-size: 23px; /* Aumentar el tamaño del precio. */
 }
 
 /* Estilizar la duración del servicio. */
 .service-details span {
-    color: var(--muted); /* Aplicar el color beige. */
+    color: var(--muted); /* Aplicar texto secundario. */
     font-size: 13px; /* Definir un tamaño secundario. */
 }
 
@@ -943,5 +947,496 @@ footer strong {
     /* Reducir el espacio de la sección en móviles. */
     .catalog-services {
         padding: 35px 16px; /* Ajustar los márgenes internos. */
+    }
+}
+
+/* DISEÑO DEL CARRITO */
+
+/* Limitar el ancho y centrar el contenido del carrito. */
+.cart-page {
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* Distribuir los artículos y el resumen. */
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    align-items: start;
+    gap: 28px;
+    max-width: 1200px;
+    margin: 30px auto 0;
+}
+
+/* Organizar los productos y servicios. */
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    min-width: 0;
+}
+
+/* Separar cada sección del carrito. */
+.cart-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Alinear el título y el contador. */
+.cart-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Estilizar los títulos de las secciones. */
+.cart-section-heading h2 {
+    margin: 0;
+    color: var(--cream);
+    font-size: 23px;
+}
+
+/* Estilizar los contadores. */
+.cart-section-heading span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Crear las tarjetas de productos y servicios. */
+.cart-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 21px 23px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: var(--panel);
+    box-shadow: 0 5px 15px rgba(73, 58, 49, 0.06);
+}
+
+/* Organizar la información de cada artículo. */
+.cart-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Estilizar los nombres. */
+.cart-card-info h3 {
+    margin: 0 0 10px;
+    color: var(--cream);
+    font-size: 19px;
+}
+
+/* Ajustar los datos secundarios. */
+.cart-card-info p {
+    margin: 5px 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Destacar los precios individuales. */
+.cart-item-price {
+    display: block;
+    margin-top: 12px;
+    color: #A77B36;
+    font-size: 19px;
+}
+
+/* Organizar los controles de cada tarjeta. */
+.cart-card-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* Organizar el formulario de cantidad. */
+.cart-update-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Estilizar la etiqueta de cantidad. */
+.cart-update-form label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Estilizar el campo de cantidad. */
+.cart-update-form input {
+    width: 68px;
+    min-height: 38px;
+    padding: 7px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FFFDF8;
+    color: var(--cream);
+}
+
+/* Reducir el tamaño de los botones de actualización. */
+.cart-update-form .button {
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+/* Estilizar el botón para eliminar artículos. */
+.cart-remove-button {
+    padding: 7px 0;
+    border: 0;
+    background: transparent;
+    color: #A65C53;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Mostrar una indicación cuando no existen artículos. */
+.cart-empty-message {
+    padding: 22px;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    background: rgba(255, 253, 248, 0.65);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Estilizar el resumen de compra. */
+.cart-summary {
+    position: sticky;
+    top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: var(--panel);
+    box-shadow: 0 8px 22px rgba(73, 58, 49, 0.08);
+}
+
+/* Estilizar el título del resumen. */
+.cart-summary h2 {
+    margin: -8px 0 5px;
+    color: var(--cream);
+    font-size: 24px;
+}
+
+/* Organizar los subtotales. */
+.cart-summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Destacar los valores de los subtotales. */
+.cart-summary-line strong {
+    color: var(--cream);
+    white-space: nowrap;
+}
+
+/* Separar y destacar el total. */
+.cart-summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--cream);
+    font-size: 16px;
+}
+
+/* Resaltar el importe final. */
+.cart-summary-total strong {
+    color: #A77B36;
+    font-size: 25px;
+    white-space: nowrap;
+}
+
+/* Hacer que el botón de compra ocupe todo el panel. */
+.cart-checkout-button {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Estilizar la nota del resumen. */
+.cart-summary-note {
+    margin: -5px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Adaptar el carrito a tabletas. */
+@media (max-width: 900px) {
+    .cart-layout {
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 18px;
+    }
+
+    .cart-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cart-card-actions {
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .cart-update-form {
+        justify-content: flex-start;
+    }
+}
+
+/* Adaptar el carrito a celulares. */
+@media (max-width: 680px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 20px;
+    }
+
+    .cart-summary {
+        position: static;
+        order: -1;
+    }
+
+    .cart-card {
+        padding: 18px;
+    }
+
+    .cart-section-heading h2 {
+        font-size: 20px;
+    }
+
+    .cart-card-info h3 {
+        font-size: 17px;
+    }
+
+    .cart-update-form {
+        width: 100%;
+    }
+}
+
+/* DETALLE DEL PEDIDO */
+
+.order-page {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding-bottom: 45px;
+}
+
+/* Organizar el encabezado del pedido. */
+.order-header {
+    margin: 35px auto 30px;
+    text-align: center;
+}
+
+/* Distribuir la información y los artículos. */
+.order-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+    padding: 10px 20px;
+}
+
+/* Mostrar la información general en todo el ancho. */
+.order-info {
+    grid-column: 1 / -1;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+    box-shadow: 0 5px 16px rgba(73, 58, 49, 0.06);
+}
+
+.order-info h2,
+.order-section h2 {
+    margin: 0;
+    color: var(--cream);
+    font-size: 22px;
+}
+
+/* Distribuir los datos generales. */
+.order-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 25px;
+    margin-top: 18px;
+}
+
+.order-info-grid p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Organizar las secciones de productos y servicios. */
+.order-section {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.order-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.order-section-heading span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Organizar las tarjetas de artículos. */
+.order-items {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+/* Evitar que las tarjetas se estiren verticalmente. */
+.order-item {
+    min-width: 0;
+    min-height: 0;
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--panel);
+    box-shadow: 0 5px 14px rgba(73, 58, 49, 0.06);
+}
+
+.order-item h3 {
+    margin: 0 0 14px;
+    color: var(--cream);
+    font-size: 18px;
+}
+
+.order-item p {
+    margin: 7px 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Destacar el subtotal de cada artículo. */
+.order-item-total {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.order-item-total strong {
+    color: #A77B36;
+    font-size: 17px;
+}
+
+/* Mostrar los mensajes de secciones vacías. */
+.order-empty {
+    margin: 0;
+    padding: 20px;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    background: rgba(255, 253, 248, 0.65);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Organizar el total y los botones. */
+.order-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 25px 20px 0;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+.order-total {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.order-total strong {
+    color: #A77B36;
+    font-size: 28px;
+}
+
+.order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.order-actions .button {
+    min-width: 0;
+}
+
+/* Adaptar el detalle a celulares. */
+@media (max-width: 760px) {
+    .order-layout {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 22px;
+    }
+
+    .order-info {
+        grid-column: auto;
+        padding: 20px;
+    }
+
+    .order-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-footer {
+        margin: 20px 10px 0;
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .order-actions {
+        flex-direction: column;
+    }
+
+    .order-actions .button {
+        width: 100%;
+        text-align: center;
     }
 }
