@@ -1,6 +1,8 @@
-
 # Importar Decimal para realizar cálculos monetarios precisos.
 from decimal import Decimal
+
+# Importar las herramientas para registrar errores.
+import logging
 
 # Importar los mensajes que se muestran al usuario.
 from django.contrib import messages
@@ -17,6 +19,10 @@ from django.shortcuts import render, redirect, get_object_or_404
 # Importar las herramientas para trabajar con fechas y horas.
 from django.utils import timezone
 
+# Importar las herramientas para preparar el contenido de los correos.
+from django.template.loader import render_to_string
+from django.utils.html import strip_tags
+
 # Importar el decorador para aceptar únicamente solicitudes POST.
 from django.views.decorators.http import require_POST
 
@@ -31,6 +37,13 @@ from .forms import ConfirmarPedidoForm
 
 # Importar los modelos de pedidos y sus detalles.
 from .models import Pedido, DetallePedido, DetalleServicioPedido
+
+# Importar la función para enviar correos mediante Brevo.
+from pr_patitas.brevo_api import enviar_correo
+
+
+# Configurar el registro de errores de esta aplicación.
+logger = logging.getLogger(__name__)
 
 
 # Validar y convertir las cantidades recibidas.
@@ -80,6 +93,63 @@ def obtener_citas_disponibles(usuario):
 
     # Retornar las citas que pueden agregarse al pedido.
     return citas
+
+
+# Enviar el correo con la confirmación del pedido.
+def enviar_confirmacion_pedido(pedido):
+
+    # Consultar el correo del cliente.
+    destinatario = pedido.cliente.email
+
+    # No enviar el correo si el cliente no tiene email registrado.
+    if not destinatario:
+        return
+
+    try:
+        # Consultar la fecha de creación en la zona horaria local.
+        fecha = timezone.localtime(pedido.creado_en)
+
+        # Obtener los detalles de productos y servicios.
+        productos = pedido.detalles.all()
+        servicios = pedido.detalles_servicios.all()
+
+        # Preparar los datos que se mostrarán en el correo.
+        contexto = {
+            "cliente": (
+                pedido.cliente.first_name or pedido.cliente.username
+            ),
+            "pedido": pedido,
+            "productos": productos,
+            "servicios": servicios,
+            "fecha": fecha.strftime("%d/%m/%Y %I:%M %p"),
+            "estado": pedido.get_estado_display(),
+            "metodo_pago": pedido.get_metodo_pago_display(),
+        }
+
+        # Generar el contenido HTML de la plantilla.
+        contenido_html = render_to_string(
+            "pedidos/correos/confirmacion_pedido.html",
+            contexto
+        )
+
+        # Generar una versión de texto sin etiquetas HTML.
+        contenido_texto = strip_tags(contenido_html)
+
+        # Enviar el correo de confirmación mediante Brevo.
+        enviar_correo(
+            destinatario=destinatario,
+            asunto=f"Confirmación de tu pedido #{pedido.id} - Patitas del Valle",
+            contenido_html=contenido_html,
+            nombre_destinatario=pedido.cliente.first_name or pedido.cliente.username,
+            contenido_texto=contenido_texto
+        )
+
+    except Exception:
+        # Registrar el error sin afectar el pedido confirmado.
+        logger.exception(
+            "No fue posible enviar la confirmación del pedido #%s.",
+            pedido.id
+        )
 
 
 # Mostrar los productos y servicios reservados en el carrito.
@@ -570,6 +640,11 @@ def confirmar_pedido(request):
                     nombre_servicio=cita.servicio.nombre,
                     precio_unitario=cita.servicio.precio
                 )
+
+            # Programar el correo para después de confirmar la transacción.
+            transaction.on_commit(
+                lambda: enviar_confirmacion_pedido(pedido)
+            )
 
         # Vaciar el carrito de productos después de completar la compra.
         request.session["carrito"] = {}
