@@ -90,6 +90,62 @@ class RegistroForm(UserCreationForm):
         # Retornar el teléfono cuando cumple las validaciones.
         return telefono
 
+    # Validar que la dirección tenga información válida.
+    def clean_direccion(self):
+        # Obtener la dirección y eliminar espacios innecesarios.
+        direccion = self.cleaned_data["direccion"].strip()
+
+        # Comprobar que tenga una longitud mínima.
+        if len(direccion) < 5:
+            raise forms.ValidationError(
+                "La dirección debe tener al menos 5 caracteres."
+            )
+
+        # Comprobar que contenga letras.
+        if not any(caracter.isalpha() for caracter in direccion):
+            raise forms.ValidationError(
+                "Ingresa una dirección válida."
+            )
+
+        # Comprobar que incluya al menos un número.
+        if not any(caracter.isdigit() for caracter in direccion):
+            raise forms.ValidationError(
+                "La dirección debe incluir un número."
+            )
+
+        # Retornar la dirección cuando cumple las validaciones.
+        return direccion
+
+    # Validar que el barrio tenga un nombre válido.
+    def clean_barrio(self):
+        # Obtener el barrio y eliminar espacios innecesarios.
+        barrio = self.cleaned_data["barrio"].strip()
+
+        # Comprobar que tenga una longitud mínima.
+        if len(barrio) < 3:
+            raise forms.ValidationError(
+                "El barrio debe tener al menos 3 caracteres."
+            )
+
+        # Comprobar que solo contenga caracteres permitidos.
+        if not all(
+            caracter.isalpha() or caracter.isspace()
+            or caracter.isdigit() or caracter in "-'"
+            for caracter in barrio
+        ):
+            raise forms.ValidationError(
+                "El barrio contiene caracteres no válidos."
+            )
+
+        # Comprobar que contenga al menos una letra.
+        if not any(caracter.isalpha() for caracter in barrio):
+            raise forms.ValidationError(
+                "Ingresa un nombre de barrio válido."
+            )
+
+        # Retornar el barrio cuando cumple las validaciones.
+        return barrio
+
     # Guardar el usuario y su perfil dentro de una transacción.
     @transaction.atomic
     def save(self):
