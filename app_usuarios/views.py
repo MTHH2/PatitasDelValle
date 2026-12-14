@@ -1,9 +1,12 @@
 
 # Importar las herramientas para mostrar páginas y redireccionar.
 from django.shortcuts import render, redirect
-
+from django.urls import reverse
 # Importar las funciones de autenticación de Django.
-from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth import login, logout, authenticate, get_user_model
+
+# Importar el generador de tokens para verificar correos.
+from django.contrib.auth.tokens import default_token_generator
 
 # Importar el decorador para proteger las vistas.
 from django.contrib.auth.decorators import login_required
@@ -15,11 +18,18 @@ from django.contrib.auth.models import Group
 from django.contrib import messages
 
 # Importar la validación de direcciones para evitar redirecciones externas.
-from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.http import (
+    url_has_allowed_host_and_scheme,
+    urlsafe_base64_encode,
+    urlsafe_base64_decode
+)
 
 # Importar las herramientas para preparar el contenido del correo.
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
+
+# Importar las herramientas para codificar identificadores.
+from django.utils.encoding import force_bytes
 
 # Importar las herramientas para registrar errores.
 import logging
@@ -37,8 +47,53 @@ from .models import Perfil, Mascota
 from app_catalogo.models import Servicio, Producto
 
 
+# Obtener el modelo de usuario del proyecto.
+Usuario = get_user_model()
+
 # Preparar el registro de errores de esta aplicación.
 logger = logging.getLogger(__name__)
+
+
+# Enviar el enlace para verificar el correo electrónico.
+def enviar_correo_verificacion(usuario, request):
+
+    # Codificar el identificador del usuario.
+    uid = urlsafe_base64_encode(force_bytes(usuario.pk))
+
+    # Generar un token único para la verificación.
+    token = default_token_generator.make_token(usuario)
+
+    # Construir la dirección completa de verificación.
+    enlace = request.build_absolute_uri(
+        reverse("verificar_correo", kwargs={
+            "uidb64": uid,
+            "token": token
+        })
+    )
+
+    # Preparar los datos para la plantilla.
+    contexto = {
+        "usuario": usuario.first_name or usuario.username,
+        "enlace_verificacion": enlace,
+    }
+
+    # Generar el contenido HTML del correo.
+    contenido_html = render_to_string(
+        "usuarios/correos/verificacion_correo.html",
+        contexto
+    )
+
+    # Generar una versión de texto del correo.
+    contenido_texto = strip_tags(contenido_html)
+
+    # Enviar el correo mediante Brevo.
+    enviar_correo(
+        destinatario=usuario.email,
+        asunto="Verifica tu correo | Patitas del Valle",
+        contenido_html=contenido_html,
+        nombre_destinatario=usuario.first_name or usuario.username,
+        contenido_texto=contenido_texto
+    )
 
 
 # Mostrar la página principal del proyecto.
@@ -75,7 +130,7 @@ def registro(request):
         # Comprobar si todos los datos son válidos.
         if formulario.is_valid():
 
-            # Guardar el usuario y su perfil.
+            # Guardar el usuario y su perfil como cuenta inactiva.
             usuario = formulario.save()
 
             # Buscar el grupo Cliente o crearlo si no existe.
@@ -86,53 +141,35 @@ def registro(request):
             # Asignar el usuario al grupo Cliente.
             usuario.groups.add(grupo_cliente)
 
-            # Iniciar la sesión del usuario recién registrado.
-            login(request, usuario)
+            try:
+                # Enviar el enlace para verificar el correo.
+                enviar_correo_verificacion(usuario, request)
 
-            # Comprobar si el usuario tiene un correo registrado.
-            if usuario.email:
+                # Informar que debe revisar su correo.
+                messages.success(
+                    request,
+                    "Tu cuenta fue creada. Revisa tu correo para verificarla."
+                )
 
-                try:
-                    # Preparar los datos para la plantilla del correo.
-                    contexto_correo = {
-                        "usuario": usuario.first_name or usuario.username,
-                    }
+            except Exception:
+                # Registrar el error sin activar la cuenta.
+                logger.exception(
+                    "No fue posible enviar el correo de verificación."
+                )
 
-                    # Generar el contenido HTML del correo.
-                    contenido_html = render_to_string(
-                        "usuarios/correos/bienvenida.html",
-                        contexto_correo
-                    )
+                # Informar que debe solicitar nuevamente el enlace.
+                messages.error(
+                    request,
+                    "La cuenta fue creada, pero no se pudo enviar el correo. "
+                    "Puedes solicitar otro enlace desde la opción de reenvío."
+                )
 
-                    # Generar una versión de texto del correo.
-                    contenido_texto = strip_tags(contenido_html)
-
-                    # Enviar el correo de bienvenida.
-                    enviar_correo(
-                        destinatario=usuario.email,
-                        asunto="Bienvenido a Patitas del Valle",
-                        contenido_html=contenido_html,
-                        nombre_destinatario=usuario.first_name or usuario.username,
-                        contenido_texto=contenido_texto
-                    )
-
-                except Exception:
-                    # Registrar el error sin interrumpir el registro.
-                    logger.exception(
-                        "No fue posible enviar el correo de bienvenida."
-                    )
-
-            # Preparar el mensaje de bienvenida.
-            mensaje = (
-                f"¡Bienvenido(a), {usuario.first_name} "
-                f"{usuario.last_name}! Su cuenta fue creada correctamente."
+            # Mostrar la página para verificar o reenviar el correo.
+            return render(
+                request,
+                "usuarios/verificacion_pendiente.html",
+                {"email": usuario.email}
             )
-
-            # Mostrar el mensaje de bienvenida.
-            messages.success(request, mensaje)
-
-            # Redirigir a la página principal.
-            return redirect("inicio")
 
     else:
         # Crear un formulario vacío para mostrarlo.
@@ -147,11 +184,135 @@ def registro(request):
     return render(request, "usuarios/registro.html", contexto)
 
 
+# Verificar el correo y activar la cuenta.
+def verificar_correo(request, uidb64, token):
+
+    try:
+        # Decodificar el identificador del usuario.
+        uid = urlsafe_base64_decode(uidb64).decode()
+
+        # Buscar el usuario correspondiente.
+        usuario = Usuario.objects.get(pk=uid)
+
+    except (
+        TypeError,
+        ValueError,
+        OverflowError,
+        UnicodeDecodeError,
+        Usuario.DoesNotExist
+    ):
+        # Mostrar un resultado cuando el enlace no sea válido.
+        return render(
+            request,
+            "usuarios/verificacion_resultado.html",
+            {"verificado": False}
+        )
+
+    # Comprobar si la cuenta ya fue activada.
+    if usuario.is_active:
+        return render(
+            request,
+            "usuarios/verificacion_resultado.html",
+            {"verificado": True, "ya_verificado": True}
+        )
+
+    # Comprobar que el token sea válido y no haya caducado.
+    if not default_token_generator.check_token(usuario, token):
+        return render(
+            request,
+            "usuarios/verificacion_resultado.html",
+            {"verificado": False}
+        )
+
+    # Activar la cuenta después de verificar el enlace.
+    usuario.is_active = True
+    usuario.save(update_fields=["is_active"])
+
+    try:
+        # Preparar los datos para el correo de bienvenida.
+        contexto_correo = {
+            "usuario": usuario.first_name or usuario.username,
+        }
+
+        # Generar el contenido HTML del correo.
+        contenido_html = render_to_string(
+            "usuarios/correos/bienvenida.html",
+            contexto_correo
+        )
+
+        # Generar una versión de texto del correo.
+        contenido_texto = strip_tags(contenido_html)
+
+        # Enviar el correo de bienvenida.
+        enviar_correo(
+            destinatario=usuario.email,
+            asunto="Bienvenido a Patitas del Valle",
+            contenido_html=contenido_html,
+            nombre_destinatario=usuario.first_name or usuario.username,
+            contenido_texto=contenido_texto
+        )
+
+    except Exception:
+        # Registrar el error sin desactivar la cuenta.
+        logger.exception(
+            "No fue posible enviar el correo de bienvenida."
+        )
+
+    # Mostrar el resultado de la verificación.
+    return render(
+        request,
+        "usuarios/verificacion_resultado.html",
+        {"verificado": True, "ya_verificado": False}
+    )
+
+
+# Permitir solicitar nuevamente el correo de verificación.
+def reenviar_verificacion(request):
+
+    # Comprobar si se enviaron datos desde el formulario.
+    if request.method == "POST":
+
+        # Obtener el correo ingresado.
+        email = request.POST.get("email", "").strip()
+
+        # Buscar una cuenta inactiva con ese correo.
+        usuario = Usuario.objects.filter(
+            email__iexact=email,
+            is_active=False
+        ).first()
+
+        if usuario:
+            try:
+                # Enviar un nuevo enlace de verificación.
+                enviar_correo_verificacion(usuario, request)
+
+            except Exception:
+                # Registrar el error sin revelar información de la cuenta.
+                logger.exception(
+                    "No fue posible reenviar el correo de verificación."
+                )
+
+        # Mostrar siempre el mismo mensaje para proteger la información.
+        messages.info(
+            request,
+            "Si existe una cuenta pendiente con ese correo, "
+            "recibirás un nuevo enlace de verificación."
+        )
+
+        # Regresar al inicio de sesión.
+        return redirect("login")
+
+    # Mostrar el formulario para solicitar otro enlace.
+    return render(
+        request,
+        "usuarios/verificacion_pendiente.html"
+    )
+
+
 # Mostrar el formulario para iniciar sesión.
 def iniciar_sesion(request):
 
     # Obtener la dirección a la que el usuario intentaba ingresar.
-    # Puede llegar desde la URL o desde el formulario enviado.
     siguiente = (
         request.POST.get("next")
         or request.GET.get("next", "")
@@ -200,7 +361,8 @@ def iniciar_sesion(request):
         # Mostrar el mensaje cuando los datos sean incorrectos.
         messages.error(
             request,
-            "Usuario o contraseña incorrectos."
+            "Usuario o contraseña incorrectos. "
+            "Si acabas de registrarte, verifica tu correo antes de ingresar."
         )
 
     # Mostrar el formulario y conservar la dirección de regreso.
