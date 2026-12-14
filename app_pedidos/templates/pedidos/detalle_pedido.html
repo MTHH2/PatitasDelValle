@@ -4,43 +4,158 @@
 {% block titulo %}Pedido #{{ pedido.id }} | Patitas del Valle{% endblock %}
 
 {% block contenido %}
-<section class="services catalog-products">
-    <div class="section-heading">
+<section class="services catalog-products order-page">
+
+    <!-- Mostrar el encabezado del pedido. -->
+    <div class="section-heading order-header">
         <span class="section-eyebrow">Detalle de compra</span>
         <h1>Pedido #{{ pedido.id }}</h1>
         <p>Fecha: {{ pedido.creado_en|date:"d/m/Y H:i" }}</p>
     </div>
 
-    <div class="product-detail">
-        <div class="product-detail-content">
+    <div class="order-layout">
+
+        <!-- Mostrar la información general del pedido. -->
+        <section class="order-info">
             <h2>Información del pedido</h2>
-            <p>Estado: {{ pedido.get_estado_display }}</p>
-            <p>Método de pago: {{ pedido.get_metodo_pago_display }}</p>
-            <p>Dirección de entrega: {{ pedido.direccion_entrega }}</p>
 
-            {% if pedido.notas %}
-                <p>Indicaciones: {{ pedido.notas }}</p>
-            {% endif %}
-        </div>
+            <div class="order-info-grid">
+                <p>
+                    <strong>Estado:</strong>
+                    {{ pedido.get_estado_display }}
+                </p>
 
-        <div class="product-detail-content">
-            <h2>Productos comprados</h2>
+                <p>
+                    <strong>Método de pago:</strong>
+                    {{ pedido.get_metodo_pago_display }}
+                </p>
 
-            {% for detalle in pedido.detalles.all %}
-                <p>{{ detalle.cantidad }} x {{ detalle.nombre_producto }}</p>
-                <p>Precio unitario: ${{ detalle.precio_unitario|floatformat:"0g" }}</p>
-                <p>Subtotal: ${{ detalle.subtotal|floatformat:"0g" }}</p>
-            {% empty %}
-                <p>No hay productos registrados en este pedido.</p>
-            {% endfor %}
+                {% if pedido.direccion_entrega %}
+                    <p>
+                        <strong>Dirección de entrega:</strong>
+                        {{ pedido.direccion_entrega }}
+                    </p>
+                {% endif %}
 
-            <h3>Total: ${{ pedido.total|floatformat:"0g" }}</h3>
-        </div>
+                {% if pedido.notas %}
+                    <p>
+                        <strong>Indicaciones:</strong>
+                        {{ pedido.notas }}
+                    </p>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Mostrar los productos comprados. -->
+        <section class="order-section">
+            <div class="order-section-heading">
+                <h2>Productos comprados</h2>
+                <span>{{ pedido.detalles.count }} artículo(s)</span>
+            </div>
+
+            <div class="order-items">
+                {% for detalle in pedido.detalles.all %}
+                    <article class="order-item">
+                        <h3>{{ detalle.nombre_producto }}</h3>
+
+                        <p>
+                            <strong>Cantidad:</strong>
+                            {{ detalle.cantidad }}
+                        </p>
+
+                        <p>
+                            <strong>Precio unitario:</strong>
+                            ${{ detalle.precio_unitario|floatformat:"0g" }}
+                        </p>
+
+                        <div class="order-item-total">
+                            Subtotal:
+                            <strong>${{ detalle.subtotal|floatformat:"0g" }}</strong>
+                        </div>
+                    </article>
+                {% empty %}
+                    <p class="order-empty">
+                        Este pedido no contiene productos.
+                    </p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Mostrar los servicios reservados. -->
+        <section class="order-section">
+            <div class="order-section-heading">
+                <h2>Servicios reservados</h2>
+                <span>{{ pedido.detalles_servicios.count }} servicio(s)</span>
+            </div>
+
+            <div class="order-items">
+                {% for detalle in pedido.detalles_servicios.all %}
+                    <article class="order-item">
+                        <h3>{{ detalle.nombre_servicio }}</h3>
+
+                        <p>
+                            <strong>Mascota:</strong>
+                            {{ detalle.cita.mascota.nombre }}
+                        </p>
+
+                        <p>
+                            <strong>Fecha:</strong>
+                            {{ detalle.cita.fecha_hora|date:"d/m/Y" }}
+                        </p>
+
+                        <p>
+                            <strong>Hora:</strong>
+                            {{ detalle.cita.fecha_hora|date:"h:i A" }}
+                        </p>
+
+                        <p>
+                            <strong>Estado de la reserva:</strong>
+                            {{ detalle.cita.get_estado_display }}
+                        </p>
+
+                        {% if detalle.cita.observaciones %}
+                            <p>
+                                <strong>Observaciones:</strong>
+                                {{ detalle.cita.observaciones }}
+                            </p>
+                        {% endif %}
+
+                        <div class="order-item-total">
+                            Precio del servicio:
+                            <strong>${{ detalle.precio_unitario|floatformat:"0g" }}</strong>
+                        </div>
+                    </article>
+                {% empty %}
+                    <p class="order-empty">
+                        Este pedido no contiene servicios.
+                    </p>
+                {% endfor %}
+            </div>
+        </section>
+
     </div>
 
-    <div class="section-heading">
-        <a class="button secondary" href="{% url 'mis_pedidos' %}">Volver a mis pedidos</a>
-        <a class="button primary" href="{% url 'catalogo' %}">Seguir comprando</a>
-    </div>
+    <!-- Mostrar el total y las opciones para continuar. -->
+    <section class="order-footer">
+        <div class="order-total">
+            <span>Total del pedido</span>
+            <strong>${{ pedido.total|floatformat:"0g" }}</strong>
+        </div>
+
+        <div class="order-actions">
+            <a class="button secondary" href="{% url 'mis_pedidos' %}">
+                Volver a mis pedidos
+            </a>
+
+            <a class="button primary" href="{% url 'catalogo' %}">
+                Seguir comprando
+            </a>
+
+            <a class="button secondary" href="{% url 'servicios_agenda' %}">
+                Ver servicios
+            </a>
+        </div>
+    </section>
+
 </section>
 {% endblock %}
