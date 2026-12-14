@@ -11,6 +11,17 @@ from django.shortcuts import render, redirect, get_object_or_404
 # Importar el decorador para permitir únicamente solicitudes POST.
 from django.views.decorators.http import require_POST
 
+# Importar las herramientas para preparar el contenido del correo.
+from django.template.loader import render_to_string
+from django.utils.html import strip_tags
+from django.utils import timezone
+
+# Importar las herramientas para registrar errores.
+import logging
+
+# Importar la función para enviar correos mediante Brevo.
+from pr_patitas.brevo_api import enviar_correo
+
 # Importar el modelo de servicios del catálogo.
 from app_catalogo.models import Servicio
 
@@ -22,6 +33,10 @@ from .forms import CitaForm
 
 # Importar el modelo de citas.
 from .models import Cita
+
+
+# Preparar el registro de errores de esta aplicación.
+logger = logging.getLogger(__name__)
 
 
 # Mostrar los servicios disponibles para las mascotas.
@@ -69,6 +84,52 @@ def agendar_cita(request, servicio_id):
 
         # Guardar la cita con su mascota, fecha y hora.
         cita.save()
+
+        # Comprobar si el usuario tiene un correo registrado.
+        if request.user.email:
+
+            try:
+                # Preparar la fecha y hora según la zona horaria del proyecto.
+                fecha_hora = timezone.localtime(cita.fecha_hora)
+
+                # Preparar los datos para la plantilla del correo.
+                contexto_correo = {
+                    "cliente": (
+                        request.user.first_name or request.user.username
+                    ),
+                    "mascota": cita.mascota.nombre,
+                    "servicio": cita.servicio.nombre,
+                    "fecha_hora": fecha_hora.strftime(
+                        "%d/%m/%Y %I:%M %p"
+                    ),
+                    "estado": cita.get_estado_display(),
+                }
+
+                # Generar el contenido HTML del correo.
+                contenido_html = render_to_string(
+                    "app_agenda/correos/confirmacion_cita.html",
+                    contexto_correo
+                )
+
+                # Generar una versión de texto del correo.
+                contenido_texto = strip_tags(contenido_html)
+
+                # Enviar el correo de confirmación de la reserva.
+                enviar_correo(
+                    destinatario=request.user.email,
+                    asunto="Registro de tu cita - Patitas del Valle",
+                    contenido_html=contenido_html,
+                    nombre_destinatario=(
+                        request.user.first_name or request.user.username
+                    ),
+                    contenido_texto=contenido_texto
+                )
+
+            except Exception:
+                # Registrar el error sin afectar la reserva.
+                logger.exception(
+                    "No fue posible enviar el correo de confirmación de cita."
+                )
 
         # Informar que la reserva fue registrada correctamente.
         messages.success(
