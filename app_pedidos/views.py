@@ -1,11 +1,11 @@
 
-# Importar Decimal para realizar cálculos monetarios sin perder precisión.
+# Importar Decimal para realizar cálculos monetarios precisos.
 from decimal import Decimal
 
 # Importar los mensajes que se muestran al usuario.
 from django.contrib import messages
 
-# Importar el decorador para exigir que el usuario tenga una sesión iniciada.
+# Importar el decorador para exigir una sesión iniciada.
 from django.contrib.auth.decorators import login_required
 
 # Importar las transacciones para proteger el registro de pedidos.
@@ -14,24 +14,32 @@ from django.db import transaction
 # Importar las herramientas para mostrar páginas y redireccionar.
 from django.shortcuts import render, redirect, get_object_or_404
 
+# Importar las herramientas para trabajar con fechas y horas.
+from django.utils import timezone
+
 # Importar el decorador para aceptar únicamente solicitudes POST.
 from django.views.decorators.http import require_POST
 
 # Importar el modelo de productos.
 from app_catalogo.models import Producto
 
+# Importar el modelo de citas.
+from app_agenda.models import Cita
+
 # Importar el formulario para confirmar los pedidos.
 from .forms import ConfirmarPedidoForm
 
 # Importar los modelos de pedidos y sus detalles.
-from .models import Pedido, DetallePedido
+from .models import Pedido, DetallePedido, DetalleServicioPedido
 
 
 # Validar y convertir las cantidades recibidas.
 def convertir_cantidad(valor, permitir_cero=False):
+
     # Intentar convertir el valor recibido a un número entero.
     try:
         cantidad = int(valor)
+
     except (ValueError, TypeError):
         # Retornar None cuando el dato no sea un número entero válido.
         return None
@@ -47,8 +55,36 @@ def convertir_cantidad(valor, permitir_cero=False):
     return cantidad
 
 
-# Mostrar los productos agregados al carrito.
+# Consultar las reservas disponibles para incluir en un pedido.
+def obtener_citas_disponibles(usuario):
+
+    # Obtener los identificadores de las citas que ya pertenecen a un pedido.
+    citas_registradas = DetalleServicioPedido.objects.values_list(
+        "cita_id",
+        flat=True
+    )
+
+    # Buscar las próximas citas que todavía no están incluidas en un pedido.
+    citas = Cita.objects.filter(
+        cliente=usuario,
+        estado__in=["SOLICITADA", "CONFIRMADA"],
+        fecha_hora__gte=timezone.now()
+    ).exclude(
+        id__in=citas_registradas
+    ).select_related(
+        "mascota",
+        "servicio"
+    ).order_by(
+        "fecha_hora"
+    )
+
+    # Retornar las citas que pueden agregarse al pedido.
+    return citas
+
+
+# Mostrar los productos y servicios reservados en el carrito.
 def carrito(request):
+
     # Obtener los productos almacenados en la sesión.
     carrito_sesion = request.session.get("carrito", {})
 
@@ -56,15 +92,24 @@ def carrito(request):
     if not isinstance(carrito_sesion, dict):
         carrito_sesion = {}
 
-    # Preparar las variables para mostrar los productos y el total.
+    # Preparar las variables para mostrar los productos y su total.
     productos_carrito = []
-    total = Decimal("0.00")
+    total_productos = Decimal("0.00")
 
     # Recorrer los productos guardados en la sesión.
     for producto_id, cantidad_guardada in list(carrito_sesion.items()):
+
+        # Validar que el identificador del producto sea un número.
+        try:
+            producto_id_validado = int(producto_id)
+
+        except (ValueError, TypeError):
+            carrito_sesion.pop(producto_id, None)
+            continue
+
         # Buscar el producto solamente si está disponible y tiene inventario.
         producto = Producto.objects.filter(
-            id=producto_id,
+            id=producto_id_validado,
             disponible=True,
             stock__gt=0
         ).first()
@@ -80,6 +125,7 @@ def carrito(request):
         # Eliminar cantidades inválidas para evitar cálculos incorrectos.
         if cantidad is None:
             carrito_sesion.pop(producto_id, None)
+
             messages.warning(
                 request,
                 "Se eliminó un producto del carrito porque tenía una cantidad inválida."
@@ -89,7 +135,6 @@ def carrito(request):
         # Ajustar la cantidad si supera el inventario disponible.
         if cantidad > producto.stock:
             cantidad = producto.stock
-            carrito_sesion[producto_id] = cantidad
             messages.warning(
                 request,
                 f"La cantidad de {producto.nombre} se ajustó al inventario disponible."
@@ -97,28 +142,61 @@ def carrito(request):
 
         # Calcular el subtotal del producto.
         subtotal = producto.precio * cantidad
-        total += subtotal
+        total_productos += subtotal
 
-        # Guardar la información del producto para mostrarla en la página.
+        # Guardar la información para mostrar el producto.
         productos_carrito.append({
             "producto": producto,
             "cantidad": cantidad,
             "subtotal": subtotal,
         })
 
-    # Actualizar el carrito de la sesión con las cantidades válidas.
+        # Actualizar la cantidad validada en la sesión.
+        carrito_sesion[str(producto.id)] = cantidad
+
+        # Eliminar la clave anterior cuando tenía otro formato.
+        if producto_id != str(producto.id):
+            carrito_sesion.pop(producto_id, None)
+
+    # Actualizar el carrito de productos de la sesión.
     request.session["carrito"] = carrito_sesion
 
-    # Mostrar el contenido del carrito y el total calculado.
+    # Preparar la lista de citas y el total de los servicios.
+    citas_carrito = []
+    total_servicios = Decimal("0.00")
+
+    # Consultar las citas únicamente cuando el usuario haya iniciado sesión.
+    if request.user.is_authenticated:
+
+        # Obtener las reservas disponibles del usuario.
+        citas_carrito = list(
+            obtener_citas_disponibles(request.user)
+        )
+
+        # Calcular el valor de todos los servicios reservados.
+        total_servicios = sum(
+            (cita.servicio.precio for cita in citas_carrito),
+            Decimal("0.00")
+        )
+
+    # Calcular un único total para productos y servicios.
+    total_general = total_productos + total_servicios
+
+    # Mostrar los productos y las reservas en el mismo carrito.
     return render(request, "pedidos/carrito.html", {
         "productos_carrito": productos_carrito,
-        "total": total,
+        "total": total_productos,
+        "total_productos": total_productos,
+        "citas_carrito": citas_carrito,
+        "total_servicios": total_servicios,
+        "total_general": total_general,
     })
 
 
 # Agregar un producto al carrito.
 @require_POST
 def agregar_carrito(request, producto_id):
+
     # Buscar el producto y comprobar que esté disponible.
     producto = get_object_or_404(
         Producto,
@@ -139,7 +217,15 @@ def agregar_carrito(request, producto_id):
         )
         return redirect("catalogo")
 
-    # Obtener los productos guardados en la sesión.
+    # Comprobar que el producto tenga inventario suficiente.
+    if producto.stock < 1:
+        messages.error(
+            request,
+            "Este producto no tiene unidades disponibles."
+        )
+        return redirect("catalogo")
+
+    # Obtener los productos guardados en el carrito.
     carrito_sesion = request.session.get("carrito", {})
 
     # Comprobar que el carrito tenga el formato esperado.
@@ -177,6 +263,7 @@ def agregar_carrito(request, producto_id):
 # Actualizar la cantidad de un producto del carrito.
 @require_POST
 def actualizar_carrito(request, producto_id):
+
     # Buscar el producto que se quiere actualizar.
     producto = get_object_or_404(Producto, id=producto_id)
 
@@ -201,7 +288,7 @@ def actualizar_carrito(request, producto_id):
         return redirect("carrito")
 
     # Impedir que se soliciten más unidades que las disponibles.
-    if cantidad > producto.stock:
+    if cantidad > producto.stock or not producto.disponible:
         messages.error(
             request,
             "No hay suficientes unidades disponibles."
@@ -221,6 +308,7 @@ def actualizar_carrito(request, producto_id):
 # Eliminar un producto del carrito.
 @require_POST
 def eliminar_carrito(request, producto_id):
+
     # Obtener los productos guardados en la sesión.
     carrito_sesion = request.session.get("carrito", {})
 
@@ -240,9 +328,10 @@ def eliminar_carrito(request, producto_id):
     return redirect("carrito")
 
 
-# Confirmar la compra y registrar el pedido.
+# Confirmar la compra de productos y servicios en un solo pedido.
 @login_required
 def confirmar_pedido(request):
+
     # Obtener los productos almacenados en la sesión.
     carrito_sesion = request.session.get("carrito", {})
 
@@ -250,16 +339,24 @@ def confirmar_pedido(request):
     if not isinstance(carrito_sesion, dict):
         carrito_sesion = {}
 
-    # Comprobar que existan productos en el carrito.
-    if not carrito_sesion:
-        messages.error(request, "Tu carrito está vacío.")
-        return redirect("carrito")
-
     # Preparar un diccionario para almacenar las cantidades validadas.
     cantidades = {}
 
     # Validar individualmente todas las cantidades de la sesión.
     for producto_id, cantidad_guardada in carrito_sesion.items():
+
+        # Validar que el identificador sea un número entero.
+        try:
+            producto_id_validado = int(producto_id)
+
+        except (ValueError, TypeError):
+            messages.error(
+                request,
+                "El carrito contiene un producto con identificador inválido."
+            )
+            return redirect("carrito")
+
+        # Validar que la cantidad sea un entero mayor que cero.
         cantidad = convertir_cantidad(cantidad_guardada)
 
         # Detener la compra si alguna cantidad es inválida.
@@ -271,13 +368,13 @@ def confirmar_pedido(request):
             return redirect("carrito")
 
         # Guardar únicamente las cantidades válidas.
-        cantidades[str(producto_id)] = cantidad
+        cantidades[str(producto_id_validado)] = cantidad
 
     # Consultar los productos que siguen disponibles.
     productos = Producto.objects.filter(
-        id__in=cantidades,
+        id__in=cantidades.keys(),
         disponible=True
-    ).select_related("categoria")
+    )
 
     # Organizar los productos para consultarlos por su identificador.
     productos_por_id = {
@@ -293,24 +390,53 @@ def confirmar_pedido(request):
         )
         return redirect("carrito")
 
-    # Preparar el resumen de la compra y calcular el total.
+    # Preparar el resumen de los productos.
     productos_carrito = []
-    total = Decimal("0.00")
+    total_productos = Decimal("0.00")
 
     # Recorrer los productos y calcular sus subtotales.
     for producto_id, cantidad in cantidades.items():
+
+        # Obtener el producto correspondiente.
         producto = productos_por_id[producto_id]
+
+        # Comprobar que exista inventario suficiente.
+        if producto.stock < cantidad:
+            messages.error(
+                request,
+                f"No hay suficientes unidades de {producto.nombre}."
+            )
+            return redirect("carrito")
 
         # Calcular el subtotal usando el precio del modelo.
         subtotal = producto.precio * cantidad
-        total += subtotal
+        total_productos += subtotal
 
-        # Guardar la información para mostrar el resumen de compra.
+        # Guardar la información para mostrar el resumen.
         productos_carrito.append({
             "producto": producto,
             "cantidad": cantidad,
             "subtotal": subtotal,
         })
+
+    # Consultar las reservas disponibles para el pedido.
+    citas_carrito = list(
+        obtener_citas_disponibles(request.user)
+    )
+
+    # Calcular el total correspondiente a los servicios.
+    total_servicios = sum(
+        (cita.servicio.precio for cita in citas_carrito),
+        Decimal("0.00")
+    )
+
+    # Comprobar que exista al menos un producto o una reserva.
+    if not productos_carrito and not citas_carrito:
+        messages.error(
+            request,
+            "No tienes productos ni servicios pendientes de compra."
+        )
+        return redirect("carrito")
 
     # Consultar la dirección guardada en el perfil del usuario.
     perfil = getattr(request.user, "perfil", None)
@@ -326,10 +452,14 @@ def confirmar_pedido(request):
                 if direccion else perfil.barrio
             )
 
+    # Exigir dirección solamente cuando se compren productos.
+    requiere_direccion = bool(productos_carrito)
+
     # Preparar el formulario de confirmación del pedido.
     form = ConfirmarPedidoForm(
         request.POST or None,
-        initial={"direccion_entrega": direccion}
+        initial={"direccion_entrega": direccion},
+        requiere_direccion=requiere_direccion
     )
 
     # Procesar la compra cuando se envíe un formulario válido.
@@ -340,7 +470,7 @@ def confirmar_pedido(request):
 
             # Bloquear los productos mientras se valida la compra.
             productos_bloqueados = Producto.objects.select_for_update().filter(
-                id__in=cantidades,
+                id__in=cantidades.keys(),
                 disponible=True
             )
 
@@ -360,6 +490,8 @@ def confirmar_pedido(request):
 
             # Validar el inventario antes de registrar el pedido.
             for producto_id, cantidad in cantidades.items():
+
+                # Obtener el producto bloqueado.
                 producto = productos_por_id[producto_id]
 
                 # Impedir que se compre más de lo que existe en inventario.
@@ -370,14 +502,49 @@ def confirmar_pedido(request):
                     )
                     return redirect("carrito")
 
+            # Bloquear las reservas para evitar registrarlas dos veces.
+            citas_bloqueadas = list(
+                obtener_citas_disponibles(request.user).select_for_update()
+            )
+
+            # Comprobar que las reservas sigan disponibles.
+            identificadores_anteriores = {
+                cita.id for cita in citas_carrito
+            }
+
+            identificadores_actuales = {
+                cita.id for cita in citas_bloqueadas
+            }
+
+            if identificadores_anteriores != identificadores_actuales:
+                messages.error(
+                    request,
+                    "Una de tus reservas cambió. Revisa nuevamente el carrito."
+                )
+                return redirect("carrito")
+
+            # Calcular nuevamente el total con los datos actuales.
+            total_pedido = Decimal("0.00")
+
+            # Sumar el valor de los productos.
+            for producto_id, cantidad in cantidades.items():
+                producto = productos_por_id[producto_id]
+                total_pedido += producto.precio * cantidad
+
+            # Sumar el valor de los servicios reservados.
+            for cita in citas_bloqueadas:
+                total_pedido += cita.servicio.precio
+
             # Guardar el pedido con los datos del formulario.
             pedido = form.save(commit=False)
             pedido.cliente = request.user
-            pedido.total = total
+            pedido.total = total_pedido
             pedido.save()
 
-            # Registrar los detalles y descontar el inventario.
+            # Registrar los detalles de los productos y descontar inventario.
             for producto_id, cantidad in cantidades.items():
+
+                # Obtener el producto bloqueado.
                 producto = productos_por_id[producto_id]
 
                 # Crear el detalle con el precio y la cantidad validados.
@@ -393,7 +560,18 @@ def confirmar_pedido(request):
                 producto.stock -= cantidad
                 producto.save(update_fields=["stock"])
 
-        # Vaciar el carrito después de completar la compra.
+            # Registrar cada servicio como parte del mismo pedido.
+            for cita in citas_bloqueadas:
+
+                # Guardar el nombre y precio del servicio al momento de la compra.
+                DetalleServicioPedido.objects.create(
+                    pedido=pedido,
+                    cita=cita,
+                    nombre_servicio=cita.servicio.nombre,
+                    precio_unitario=cita.servicio.precio
+                )
+
+        # Vaciar el carrito de productos después de completar la compra.
         request.session["carrito"] = {}
 
         # Informar que el pedido fue registrado.
@@ -405,20 +583,31 @@ def confirmar_pedido(request):
         # Mostrar el comprobante del pedido registrado.
         return redirect("detalle_pedido", pedido_id=pedido.id)
 
+    # Calcular un total conjunto para mostrarlo en el formulario.
+    total_general = total_productos + total_servicios
+
     # Mostrar el formulario y el resumen de la compra.
     return render(request, "pedidos/confirmar_pedido.html", {
         "form": form,
         "productos_carrito": productos_carrito,
-        "total": total,
+        "citas_carrito": citas_carrito,
+        "total": total_productos,
+        "total_productos": total_productos,
+        "total_servicios": total_servicios,
+        "total_general": total_general,
+        "requiere_direccion": requiere_direccion,
     })
 
 
 # Mostrar los pedidos del cliente autenticado.
 @login_required
 def mis_pedidos(request):
+
     # Consultar únicamente los pedidos del usuario actual.
     pedidos = Pedido.objects.filter(
         cliente=request.user
+    ).order_by(
+        "-id"
     )
 
     # Mostrar el historial de compras.
@@ -430,10 +619,15 @@ def mis_pedidos(request):
 # Consultar los detalles de un pedido.
 @login_required
 def detalle_pedido(request, pedido_id):
-    # Buscar el pedido y sus detalles.
+
+    # Buscar el pedido y sus detalles de productos y servicios.
     # Comprobar también que pertenezca al usuario autenticado.
     pedido = get_object_or_404(
-        Pedido.objects.prefetch_related("detalles"),
+        Pedido.objects.prefetch_related(
+            "detalles",
+            "detalles_servicios__cita__mascota",
+            "detalles_servicios__cita__servicio"
+        ),
         id=pedido_id,
         cliente=request.user
     )
