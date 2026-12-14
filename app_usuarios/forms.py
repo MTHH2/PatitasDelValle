@@ -1,5 +1,5 @@
 
-# Importar las herramientas de Django para crear formularios.
+# Importar las herramientas para crear formularios.
 from django import forms
 
 # Importar el formulario de creación de usuarios.
@@ -100,6 +100,9 @@ class RegistroForm(UserCreationForm):
         usuario.first_name = self.cleaned_data["first_name"]
         usuario.last_name = self.cleaned_data["last_name"]
         usuario.email = self.cleaned_data["email"]
+
+        # Mantener la cuenta inactiva hasta verificar el correo.
+        usuario.is_active = False
 
         # Guardar el usuario en la base de datos.
         usuario.save()
