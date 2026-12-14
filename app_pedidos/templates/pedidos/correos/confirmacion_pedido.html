@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación de pedido</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f7f5; font-family: Arial, sans-serif; color: #333333;">
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="padding: 30px 15px;">
+        <tr>
+            <td align="center">
+
+                <table width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #ffffff; border-radius: 12px; overflow: hidden;">
+
+                    <tr>
+                        <td align="center" style="background-color: #246b52; padding: 30px 20px;">
+                            <h1 style="margin: 0; color: #ffffff; font-size: 28px;">
+                                Patitas del Valle
+                            </h1>
+                            <p style="margin: 8px 0 0; color: #e3f3eb; font-size: 14px;">
+                                Cuidado y bienestar para tus mascotas
+                            </p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 35px 30px;">
+                            <h2 style="color: #246b52; font-size: 22px;">
+                                ¡Gracias por tu pedido, {{ cliente }}!
+                            </h2>
+
+                            <p style="font-size: 15px; line-height: 1.7;">
+                                Tu pedido fue registrado correctamente.
+                                A continuación encontrarás el resumen de tu compra.
+                            </p>
+
+                            <table width="100%" cellpadding="10" cellspacing="0" style="background-color: #f4f7f5; border-radius: 8px; margin: 20px 0;">
+                                <tr>
+                                    <td style="font-size: 14px; color: #66776e;">Número de pedido</td>
+                                    <td align="right" style="font-size: 14px; font-weight: bold;">#{{ pedido.id }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-size: 14px; color: #66776e;">Fecha</td>
+                                    <td align="right" style="font-size: 14px; font-weight: bold;">{{ fecha }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-size: 14px; color: #66776e;">Estado</td>
+                                    <td align="right" style="font-size: 14px; font-weight: bold;">{{ estado }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-size: 14px; color: #66776e;">Método de pago</td>
+                                    <td align="right" style="font-size: 14px; font-weight: bold;">{{ metodo_pago }}</td>
+                                </tr>
+                            </table>
+
+                            <h3 style="color: #246b52; font-size: 17px;">
+                                Productos
+                            </h3>
+
+                            {% if productos %}
+                            <table width="100%" cellpadding="8" cellspacing="0" style="border-collapse: collapse;">
+                                {% for detalle in productos %}
+                                <tr>
+                                    <td style="font-size: 14px; border-bottom: 1px solid #eeeeee;">
+                                        {{ detalle.cantidad }} x {{ detalle.nombre_producto }}
+                                    </td>
+                                    <td align="right" style="font-size: 14px; border-bottom: 1px solid #eeeeee;">
+                                        ${{ detalle.subtotal|floatformat:2 }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </table>
+                            {% else %}
+                            <p style="font-size: 14px; color: #66776e;">
+                                No se incluyeron productos en este pedido.
+                            </p>
+                            {% endif %}
+
+                            <h3 style="color: #246b52; font-size: 17px; margin-top: 25px;">
+                                Servicios reservados
+                            </h3>
+
+                            {% if servicios %}
+                            <table width="100%" cellpadding="8" cellspacing="0" style="border-collapse: collapse;">
+                                {% for detalle in servicios %}
+                                <tr>
+                                    <td style="font-size: 14px; border-bottom: 1px solid #eeeeee;">
+                                        {{ detalle.nombre_servicio }}
+                                    </td>
+                                    <td align="right" style="font-size: 14px; border-bottom: 1px solid #eeeeee;">
+                                        ${{ detalle.precio_unitario|floatformat:2 }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </table>
+                            {% else %}
+                            <p style="font-size: 14px; color: #66776e;">
+                                No se incluyeron servicios en este pedido.
+                            </p>
+                            {% endif %}
+
+                            <table width="100%" cellpadding="12" cellspacing="0" style="background-color: #edf4f0; border-radius: 8px; margin-top: 25px;">
+                                <tr>
+                                    <td style="font-size: 16px; font-weight: bold; color: #246b52;">
+                                        Total del pedido
+                                    </td>
+                                    <td align="right" style="font-size: 18px; font-weight: bold; color: #246b52;">
+                                        ${{ pedido.total|floatformat:2 }}
+                                    </td>
+                                </tr>
+                            </table>
+
+                            {% if pedido.direccion_entrega %}
+                            <p style="font-size: 14px; line-height: 1.7; margin-top: 25px;">
+                                <strong>Dirección de entrega:</strong><br>
+                                {{ pedido.direccion_entrega }}
+                            </p>
+                            {% endif %}
+
+                            {% if pedido.notas %}
+                            <p style="font-size: 14px; line-height: 1.7;">
+                                <strong>Indicaciones:</strong><br>
+                                {{ pedido.notas }}
+                            </p>
+                            {% endif %}
+
+                            <p style="font-size: 15px; line-height: 1.7; margin-top: 25px;">
+                                Puedes consultar el estado y los detalles de tu compra
+                                desde tu cuenta.
+                            </p>
+
+                            <p style="margin-top: 30px; font-size: 15px;">
+                                El equipo de <strong>Patitas del Valle</strong>
+                            </p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="center" style="background-color: #edf4f0; padding: 18px;">
+                            <p style="margin: 0; color: #66776e; font-size: 12px;">
+                                Este correo fue enviado automáticamente. Por favor,
+                                no respondas a este mensaje.
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
