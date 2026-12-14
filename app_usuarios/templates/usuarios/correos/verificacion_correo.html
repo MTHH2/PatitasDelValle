@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifica tu correo</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f7f5; font-family: Arial, sans-serif; color: #333333;">
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="padding: 30px 15px;">
+        <tr>
+            <td align="center">
+
+                <table width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #ffffff; border-radius: 12px; overflow: hidden;">
+
+                    <tr>
+                        <td align="center" style="background-color: #246b52; padding: 30px 20px;">
+                            <h1 style="margin: 0; color: #ffffff; font-size: 28px;">
+                                Patitas del Valle
+                            </h1>
+                            <p style="margin: 8px 0 0; color: #e3f3eb; font-size: 14px;">
+                                Cuidado y bienestar para tus mascotas
+                            </p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 35px 30px;">
+                            <h2 style="color: #246b52; font-size: 22px;">
+                                Hola, {{ usuario }}.
+                            </h2>
+
+                            <p style="font-size: 15px; line-height: 1.7;">
+                                Gracias por registrarte en Patitas del Valle.
+                                Para completar la creación de tu cuenta,
+                                necesitamos que verifiques tu dirección de correo electrónico.
+                            </p>
+
+                            <p style="text-align: center; margin: 30px 0;">
+                                <a href="{{ enlace_verificacion }}"
+                                   style="display: inline-block; padding: 14px 25px; background-color: #246b52; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold;">
+                                    Verificar mi correo
+                                </a>
+                            </p>
+
+                            <p style="font-size: 14px; line-height: 1.7;">
+                                Si el botón no funciona, copia y pega este enlace en tu navegador:
+                            </p>
+
+                            <p style="font-size: 13px; line-height: 1.7; word-break: break-all;">
+                                {{ enlace_verificacion }}
+                            </p>
+
+                            <p style="font-size: 14px; line-height: 1.7;">
+                                Este enlace tiene una vigencia limitada. Si no solicitaste
+                                esta cuenta, puedes ignorar este mensaje.
+                            </p>
+
+                            <p style="margin-top: 30px; font-size: 15px;">
+                                El equipo de <strong>Patitas del Valle</strong>
+                            </p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="center" style="background-color: #edf4f0; padding: 18px;">
+                            <p style="margin: 0; color: #66776e; font-size: 12px;">
+                                Este correo fue enviado automáticamente. Por favor,
+                                no respondas a este mensaje.
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
