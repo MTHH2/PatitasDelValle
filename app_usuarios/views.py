@@ -1,20 +1,23 @@
 
-# Importar las funciones para mostrar y redirigir páginas.
+# Importar las herramientas para mostrar páginas y redireccionar.
 from django.shortcuts import render, redirect
 
-# Importar las funciones de autenticación.
+# Importar las funciones de autenticación de Django.
 from django.contrib.auth import login, logout, authenticate
 
 # Importar el decorador para proteger las vistas.
 from django.contrib.auth.decorators import login_required
 
-# Importar los grupos de usuarios de Django.
+# Importar los grupos de usuarios.
 from django.contrib.auth.models import Group
 
-# Importar los mensajes de Django.
+# Importar los mensajes que se muestran al usuario.
 from django.contrib import messages
 
-# Importar el formulario de registro y el de mascotas.
+# Importar la validación de direcciones para evitar redirecciones externas.
+from django.utils.http import url_has_allowed_host_and_scheme
+
+# Importar los formularios de registro y mascotas.
 from .forms import RegistroForm, MascotaForm
 
 # Importar los modelos de perfil y mascota.
@@ -24,146 +27,221 @@ from .models import Perfil, Mascota
 from app_catalogo.models import Servicio, Producto
 
 
-# Definir la vista que muestra la página principal.
+# Mostrar la página principal del proyecto.
 def inicio(request):
+
     # Consultar los servicios que están activos.
     servicios = Servicio.objects.filter(activo=True)
 
     # Consultar los productos disponibles y con existencias.
-    productos = Producto.objects.filter(disponible=True, stock__gt=0).select_related('categoria')[:6]
+    productos = Producto.objects.filter(
+        disponible=True,
+        stock__gt=0
+    ).select_related("categoria")[:6]
 
-    # Preparar los datos que se envían a la plantilla.
+    # Preparar los datos que se enviarán a la plantilla.
     contexto = {
-        'servicios': servicios,
-        'productos': productos,
+        "servicios": servicios,
+        "productos": productos,
     }
 
     # Mostrar la página principal.
-    return render(request, 'usuarios/inicio.html', contexto)
+    return render(request, "usuarios/inicio.html", contexto)
 
 
-# Definir la vista para registrar usuarios.
+# Mostrar el formulario para registrar usuarios.
 def registro(request):
+
     # Comprobar si se enviaron datos desde el formulario.
-    if request.method == 'POST':
+    if request.method == "POST":
+
         # Recibir y validar los datos enviados.
         formulario = RegistroForm(request.POST)
 
         # Comprobar si todos los datos son válidos.
         if formulario.is_valid():
+
             # Guardar el usuario y su perfil.
             usuario = formulario.save()
+
             # Buscar el grupo Cliente o crearlo si no existe.
-            grupo_cliente, creado = Group.objects.get_or_create(name='Cliente')
+            grupo_cliente, creado = Group.objects.get_or_create(
+                name="Cliente"
+            )
+
             # Asignar el usuario al grupo Cliente.
             usuario.groups.add(grupo_cliente)
+
             # Iniciar la sesión del usuario recién registrado.
             login(request, usuario)
+
             # Preparar el mensaje de bienvenida.
-            mensaje = f'¡Bienvenido(a), {usuario.first_name} {usuario.last_name}! Su cuenta fue creada correctamente.'
+            mensaje = (
+                f"¡Bienvenido(a), {usuario.first_name} "
+                f"{usuario.last_name}! Su cuenta fue creada correctamente."
+            )
+
             # Mostrar el mensaje de bienvenida.
             messages.success(request, mensaje)
+
             # Redirigir a la página principal.
-            return redirect('inicio')
+            return redirect("inicio")
+
     else:
         # Crear un formulario vacío para mostrarlo.
         formulario = RegistroForm()
 
     # Preparar los datos para la plantilla.
     contexto = {
-        'formulario': formulario,
+        "formulario": formulario,
     }
 
     # Mostrar el formulario de registro.
-    return render(request, 'usuarios/registro.html', contexto)
+    return render(request, "usuarios/registro.html", contexto)
 
 
-# Definir la vista para iniciar sesión.
+# Mostrar el formulario para iniciar sesión.
 def iniciar_sesion(request):
+
+    # Obtener la dirección a la que el usuario intentaba ingresar.
+    # Puede llegar desde la URL o desde el formulario enviado.
+    siguiente = (
+        request.POST.get("next")
+        or request.GET.get("next", "")
+    )
+
     # Comprobar si se enviaron los datos del formulario.
-    if request.method == 'POST':
+    if request.method == "POST":
+
         # Obtener el nombre de usuario.
-        nombre_usuario = request.POST.get('username')
+        nombre_usuario = request.POST.get("username")
+
         # Obtener la contraseña.
-        contrasena = request.POST.get('password')
+        contrasena = request.POST.get("password")
+
         # Comprobar las credenciales del usuario.
-        usuario = authenticate(request, username=nombre_usuario, password=contrasena)
+        usuario = authenticate(
+            request,
+            username=nombre_usuario,
+            password=contrasena
+        )
 
         # Comprobar si las credenciales son correctas.
         if usuario is not None:
+
             # Iniciar la sesión del usuario.
             login(request, usuario)
+
             # Mostrar un mensaje de bienvenida.
-            messages.success(request, 'Has iniciado sesión correctamente.')
-            # Redirigir a la página principal.
-            return redirect('inicio')
+            messages.success(
+                request,
+                "Has iniciado sesión correctamente."
+            )
 
-        # Mostrar el mensaje cuando los datos son incorrectos.
-        messages.error(request, 'Usuario o contraseña incorrectos.')
+            # Validar que la dirección de regreso pertenezca al mismo sitio.
+            if siguiente and url_has_allowed_host_and_scheme(
+                siguiente,
+                allowed_hosts={request.get_host()},
+                require_https=request.is_secure()
+            ):
+                # Continuar hacia la página que el usuario solicitó.
+                return redirect(siguiente)
 
-    # Mostrar el formulario de inicio de sesión.
-    return render(request, 'usuarios/login.html')
+            # Utilizar Inicio cuando no exista una dirección válida.
+            return redirect("inicio")
+
+        # Mostrar el mensaje cuando los datos sean incorrectos.
+        messages.error(
+            request,
+            "Usuario o contraseña incorrectos."
+        )
+
+    # Mostrar el formulario y conservar la dirección de regreso.
+    return render(request, "usuarios/login.html", {
+        "next": siguiente
+    })
 
 
 # Definir la vista para cerrar sesión.
 def cerrar_sesion(request):
+
     # Comprobar que la solicitud sea de tipo POST.
-    if request.method == 'POST':
+    if request.method == "POST":
+
         # Cerrar la sesión del usuario actual.
         logout(request)
+
         # Mostrar un mensaje de confirmación.
-        messages.success(request, 'Has cerrado sesión correctamente.')
+        messages.success(
+            request,
+            "Has cerrado sesión correctamente."
+        )
 
     # Redirigir a la página principal.
-    return redirect('inicio')
+    return redirect("inicio")
 
 
 # Proteger la vista del perfil para usuarios autenticados.
 @login_required
 def perfil(request):
+
     # Consultar el perfil del usuario actual.
     datos_perfil = Perfil.objects.get(usuario=request.user)
+
     # Consultar únicamente las mascotas del usuario actual.
-    mascotas = Mascota.objects.filter(propietario=request.user)
+    mascotas = Mascota.objects.filter(
+        propietario=request.user
+    )
 
     # Preparar los datos para la plantilla.
     contexto = {
-        'perfil': datos_perfil,
-        'mascotas': mascotas,
+        "perfil": datos_perfil,
+        "mascotas": mascotas,
     }
 
     # Mostrar la información del perfil.
-    return render(request, 'usuarios/perfil.html', contexto)
+    return render(request, "usuarios/perfil.html", contexto)
 
 
 # Proteger la vista para registrar mascotas.
 @login_required
 def nueva_mascota(request):
+
     # Comprobar si se enviaron datos desde el formulario.
-    if request.method == 'POST':
+    if request.method == "POST":
+
         # Recibir los datos del formulario.
         formulario = MascotaForm(request.POST)
 
         # Comprobar si los datos son válidos.
         if formulario.is_valid():
+
             # Preparar la mascota sin guardarla todavía.
             mascota = formulario.save(commit=False)
+
             # Asignar como propietario al usuario actual.
             mascota.propietario = request.user
+
             # Guardar la mascota.
             mascota.save()
+
             # Mostrar un mensaje de confirmación.
-            messages.success(request, 'La mascota fue registrada correctamente.')
+            messages.success(
+                request,
+                "La mascota fue registrada correctamente."
+            )
+
             # Redirigir al perfil.
-            return redirect('perfil')
+            return redirect("perfil")
+
     else:
         # Crear un formulario vacío.
         formulario = MascotaForm()
 
     # Preparar los datos para la plantilla.
     contexto = {
-        'formulario': formulario,
+        "formulario": formulario,
     }
 
     # Mostrar el formulario de mascotas.
-    return render(request, 'usuarios/nueva_mascota.html', contexto)
+    return render(request, "usuarios/nueva_mascota.html", contexto)
