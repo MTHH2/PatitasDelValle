@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Verificación de correo | Patitas del Valle{% endblock %}
+
+{% block contenido %}
+
+<section class="auth-container">
+    <div class="auth-card">
+
+        {% if verificado %}
+
+            <h1>Correo verificado</h1>
+
+            {% if ya_verificado %}
+                <p>
+                    Esta cuenta ya había sido verificada anteriormente.
+                </p>
+            {% else %}
+                <p>
+                    Tu dirección de correo fue verificada correctamente.
+                    Tu cuenta ya está activa y puedes iniciar sesión.
+                </p>
+            {% endif %}
+
+            <a class="button primary" href="{% url 'login' %}">
+                Iniciar sesión
+            </a>
+
+        {% else %}
+
+            <h1>Enlace no válido</h1>
+
+            <p>
+                El enlace de verificación no es válido o ha caducado.
+                Puedes solicitar uno nuevo para activar tu cuenta.
+            </p>
+
+            <a class="button primary" href="{% url 'reenviar_verificacion' %}">
+                Solicitar otro enlace
+            </a>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
