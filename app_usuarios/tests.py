@@ -2,6 +2,10 @@
 from django.test import TestCase
 from django.urls import reverse
 from django.contrib.auth import get_user_model
+from django.contrib.auth.tokens import default_token_generator
+from django.utils.http import urlsafe_base64_encode
+from django.utils.encoding import force_bytes
+from unittest.mock import patch
 
 from .models import Perfil, Mascota
 from .forms import RegistroForm, MascotaForm
@@ -32,8 +36,13 @@ class RegistroTests(TestCase):
 
         # Guardar el usuario y consultar su perfil.
         usuario = formulario.save()
-        self.assertTrue(Usuario.objects.filter(username="clienteprueba").exists())
+        self.assertTrue(
+            Usuario.objects.filter(username="clienteprueba").exists()
+        )
         self.assertTrue(Perfil.objects.filter(usuario=usuario).exists())
+
+        # Comprobar que la cuenta queda inactiva.
+        self.assertFalse(usuario.is_active)
 
     def test_registro_rechaza_correo_invalido(self):
         # Preparar un correo con formato incorrecto.
@@ -67,6 +76,140 @@ class RegistroTests(TestCase):
         formulario = RegistroForm(data=self.datos_registro())
         self.assertFalse(formulario.is_valid())
         self.assertIn("email", formulario.errors)
+
+    @patch("app_usuarios.views.enviar_correo")
+    def test_registro_envia_verificacion_y_no_inicia_sesion(
+        self, enviar_correo_mock
+    ):
+        # Enviar los datos del registro.
+        respuesta = self.client.post(
+            reverse("registro"),
+            data=self.datos_registro()
+        )
+
+        # Comprobar que se muestra la página de verificación.
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertTemplateUsed(
+            respuesta,
+            "usuarios/verificacion_pendiente.html"
+        )
+
+        # Consultar la cuenta creada.
+        usuario = Usuario.objects.get(username="clienteprueba")
+
+        # Comprobar que la cuenta permanece inactiva.
+        self.assertFalse(usuario.is_active)
+
+        # Comprobar que no se inició una sesión.
+        self.assertFalse(respuesta.wsgi_request.user.is_authenticated)
+
+        # Comprobar que se intentó enviar el correo.
+        enviar_correo_mock.assert_called_once()
+
+    @patch("app_usuarios.views.enviar_correo")
+    def test_verificar_correo_activa_la_cuenta(self, enviar_correo_mock):
+        # Crear una cuenta inactiva.
+        usuario = Usuario.objects.create_user(
+            username="pendiente",
+            email="pendiente@correo.com",
+            password="Prueba123!segura",
+            is_active=False
+        )
+
+        # Preparar el identificador y el token.
+        uid = urlsafe_base64_encode(force_bytes(usuario.pk))
+        token = default_token_generator.make_token(usuario)
+
+        # Abrir el enlace de verificación.
+        respuesta = self.client.get(
+            reverse(
+                "verificar_correo",
+                kwargs={"uidb64": uid, "token": token}
+            )
+        )
+
+        # Comprobar que la cuenta fue activada.
+        usuario.refresh_from_db()
+        self.assertTrue(usuario.is_active)
+
+        # Comprobar que se muestra el resultado correcto.
+        self.assertTemplateUsed(
+            respuesta,
+            "usuarios/verificacion_resultado.html"
+        )
+        self.assertTrue(respuesta.context["verificado"])
+
+        # Comprobar que se envió el correo de bienvenida.
+        enviar_correo_mock.assert_called_once()
+
+    def test_verificacion_rechaza_token_invalido(self):
+        # Crear una cuenta inactiva.
+        usuario = Usuario.objects.create_user(
+            username="pendiente",
+            email="pendiente@correo.com",
+            password="Prueba123!segura",
+            is_active=False
+        )
+
+        # Preparar un identificador con un token incorrecto.
+        uid = urlsafe_base64_encode(force_bytes(usuario.pk))
+
+        # Intentar verificar la cuenta con un token falso.
+        respuesta = self.client.get(
+            reverse(
+                "verificar_correo",
+                kwargs={"uidb64": uid, "token": "token-invalido"}
+            )
+        )
+
+        # Comprobar que la cuenta sigue inactiva.
+        usuario.refresh_from_db()
+        self.assertFalse(usuario.is_active)
+        self.assertFalse(respuesta.context["verificado"])
+
+    def test_usuario_inactivo_no_puede_iniciar_sesion(self):
+        # Crear una cuenta sin verificar.
+        Usuario.objects.create_user(
+            username="sinverificar",
+            email="sinverificar@correo.com",
+            password="Prueba123!segura",
+            is_active=False
+        )
+
+        # Intentar iniciar sesión.
+        respuesta = self.client.post(
+            reverse("login"),
+            {
+                "username": "sinverificar",
+                "password": "Prueba123!segura"
+            }
+        )
+
+        # Comprobar que el acceso fue rechazado.
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertFalse(respuesta.wsgi_request.user.is_authenticated)
+
+    @patch("app_usuarios.views.enviar_correo")
+    def test_reenviar_verificacion_envia_otro_correo(
+        self, enviar_correo_mock
+    ):
+        # Crear una cuenta pendiente de verificación.
+        Usuario.objects.create_user(
+            username="pendiente",
+            email="pendiente@correo.com",
+            password="Prueba123!segura",
+            is_active=False
+        )
+
+        # Solicitar un nuevo enlace.
+        respuesta = self.client.post(
+            reverse("reenviar_verificacion"),
+            {"email": "pendiente@correo.com"}
+        )
+
+        # Comprobar que se intentó enviar el correo.
+        enviar_correo_mock.assert_called_once()
+        self.assertRedirects(respuesta, reverse("login"))
 
 
 class MascotaTests(TestCase):
