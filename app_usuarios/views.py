@@ -17,6 +17,16 @@ from django.contrib import messages
 # Importar la validación de direcciones para evitar redirecciones externas.
 from django.utils.http import url_has_allowed_host_and_scheme
 
+# Importar las herramientas para preparar el contenido del correo.
+from django.template.loader import render_to_string
+from django.utils.html import strip_tags
+
+# Importar las herramientas para registrar errores.
+import logging
+
+# Importar la función para enviar correos mediante Brevo.
+from pr_patitas.brevo_api import enviar_correo
+
 # Importar los formularios de registro y mascotas.
 from .forms import RegistroForm, MascotaForm
 
@@ -25,6 +35,10 @@ from .models import Perfil, Mascota
 
 # Importar los modelos de servicios y productos.
 from app_catalogo.models import Servicio, Producto
+
+
+# Preparar el registro de errores de esta aplicación.
+logger = logging.getLogger(__name__)
 
 
 # Mostrar la página principal del proyecto.
@@ -74,6 +88,39 @@ def registro(request):
 
             # Iniciar la sesión del usuario recién registrado.
             login(request, usuario)
+
+            # Comprobar si el usuario tiene un correo registrado.
+            if usuario.email:
+
+                try:
+                    # Preparar los datos para la plantilla del correo.
+                    contexto_correo = {
+                        "usuario": usuario.first_name or usuario.username,
+                    }
+
+                    # Generar el contenido HTML del correo.
+                    contenido_html = render_to_string(
+                        "usuarios/correos/bienvenida.html",
+                        contexto_correo
+                    )
+
+                    # Generar una versión de texto del correo.
+                    contenido_texto = strip_tags(contenido_html)
+
+                    # Enviar el correo de bienvenida.
+                    enviar_correo(
+                        destinatario=usuario.email,
+                        asunto="Bienvenido a Patitas del Valle",
+                        contenido_html=contenido_html,
+                        nombre_destinatario=usuario.first_name or usuario.username,
+                        contenido_texto=contenido_texto
+                    )
+
+                except Exception:
+                    # Registrar el error sin interrumpir el registro.
+                    logger.exception(
+                        "No fue posible enviar el correo de bienvenida."
+                    )
 
             # Preparar el mensaje de bienvenida.
             mensaje = (
