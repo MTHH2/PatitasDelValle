@@ -1,12 +1,16 @@
 
-# Importar los formularios de Django.
+# Importar las herramientas de Django para crear formularios.
 from django import forms
+
 # Importar el formulario de creación de usuarios.
 from django.contrib.auth.forms import UserCreationForm
-# Importar el modelo de usuario configurado en Django.
+
+# Importar el modelo de usuario configurado en el proyecto.
 from django.contrib.auth import get_user_model
+
 # Importar las transacciones para guardar los datos de forma segura.
 from django.db import transaction
+
 # Importar los modelos de perfil y mascota.
 from .models import Perfil, Mascota
 
@@ -14,8 +18,10 @@ from .models import Perfil, Mascota
 Usuario = get_user_model()
 
 
-# Definir el formulario de registro.
+# Definir el formulario para registrar nuevos usuarios.
 class RegistroForm(UserCreationForm):
+
+    # Solicitar el nombre y validar que tenga al menos dos caracteres.
     first_name = forms.CharField(
         max_length=150,
         min_length=2,
@@ -24,54 +30,81 @@ class RegistroForm(UserCreationForm):
             "min_length": "El nombre debe tener al menos 2 letras."
         }
     )
+
+    # Solicitar los apellidos del usuario.
     last_name = forms.CharField(max_length=150, label="Apellidos")
+
+    # Solicitar un correo electrónico válido.
     email = forms.EmailField(label="Correo electrónico")
+
+    # Solicitar los datos de contacto y ubicación.
     telefono = forms.CharField(max_length=15, label="Teléfono")
     direccion = forms.CharField(max_length=200, label="Dirección")
     barrio = forms.CharField(max_length=80, label="Barrio")
 
+    # Configurar el modelo y los campos principales del registro.
     class Meta:
         model = Usuario
         fields = ("username", "first_name", "last_name", "email")
 
-    # Validar que el correo no esté registrado.
+    # Validar que el correo no esté registrado por otro usuario.
     def clean_email(self):
+        # Obtener el correo y eliminar espacios innecesarios.
         email = self.cleaned_data["email"].strip()
 
+        # Buscar si ya existe una cuenta con ese correo.
         if Usuario.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError(
                 "Este correo electrónico ya está registrado."
             )
 
+        # Retornar el correo cuando no está registrado.
         return email
 
-    # Validar que el teléfono tenga solamente caracteres permitidos.
+    # Validar que el teléfono contenga únicamente caracteres permitidos.
     def clean_telefono(self):
+        # Obtener el teléfono ingresado.
         telefono = self.cleaned_data["telefono"].strip()
-        digitos = "".join(caracter for caracter in telefono if caracter.isdigit())
 
-        if not all(caracter.isdigit() or caracter in "+- ()" for caracter in telefono):
+        # Extraer únicamente los dígitos para contar el número.
+        digitos = "".join(
+            caracter for caracter in telefono
+            if caracter.isdigit()
+        )
+
+        # Comprobar que no existan letras ni símbolos no permitidos.
+        if not all(
+            caracter.isdigit() or caracter in "+- ()"
+            for caracter in telefono
+        ):
             raise forms.ValidationError(
                 "El teléfono contiene caracteres no válidos."
             )
 
+        # Comprobar que el número tenga una longitud adecuada.
         if len(digitos) < 7 or len(digitos) > 15:
             raise forms.ValidationError(
                 "El teléfono debe tener entre 7 y 15 dígitos."
             )
 
+        # Retornar el teléfono cuando cumple las validaciones.
         return telefono
 
-    # Guardar el usuario y su perfil.
+    # Guardar el usuario y su perfil dentro de una transacción.
     @transaction.atomic
     def save(self):
+        # Preparar el usuario con los datos del formulario.
         usuario = super().save(commit=False)
+
+        # Asignar los datos personales.
         usuario.first_name = self.cleaned_data["first_name"]
         usuario.last_name = self.cleaned_data["last_name"]
         usuario.email = self.cleaned_data["email"]
+
+        # Guardar el usuario en la base de datos.
         usuario.save()
 
-        # Crear el perfil con los datos adicionales.
+        # Crear el perfil con los datos adicionales del registro.
         Perfil.objects.create(
             usuario=usuario,
             telefono=self.cleaned_data["telefono"],
@@ -79,17 +112,44 @@ class RegistroForm(UserCreationForm):
             barrio=self.cleaned_data["barrio"],
         )
 
+        # Retornar el usuario creado.
         return usuario
 
 
-# Definir el formulario para registrar mascotas.
+# Definir el formulario para registrar y modificar mascotas.
 class MascotaForm(forms.ModelForm):
+
+    # Configurar los campos que se mostrarán en el formulario.
     class Meta:
         model = Mascota
         fields = ("nombre", "especie", "raza", "edad_anios")
+
+        # Mostrar nombres más claros para el usuario.
         labels = {
             "nombre": "Nombre de la mascota",
             "especie": "Especie",
             "raza": "Raza",
             "edad_anios": "Edad en años",
         }
+
+        # Configurar el campo de edad como un número no negativo.
+        widgets = {
+            "edad_anios": forms.NumberInput(attrs={
+                "min": "0",
+                "step": "1"
+            }),
+        }
+
+    # Validar la edad antes de guardar la mascota.
+    def clean_edad_anios(self):
+        # Obtener la edad ingresada en el formulario.
+        edad = self.cleaned_data["edad_anios"]
+
+        # Impedir que se registren edades negativas.
+        if edad < 0:
+            raise forms.ValidationError(
+                "La edad de la mascota no puede ser negativa."
+            )
+
+        # Retornar la edad cuando cumple la validación.
+        return edad
