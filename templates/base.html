@@ -2,70 +2,115 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#21150f">
+
+    {# Mantener el color de la barra del navegador. #}
+    <meta name="theme-color" content="#F8F1E5">
+
     <title>{% block titulo %}Patitas del Valle{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/patitas.css' %}">
+
+    {# Cargar el CSS principal y cambiar su versión cuando actualicemos los estilos. #}
+    <link rel="stylesheet" href="{% static 'css/patitas.css' %}?v=20261214-4">
 </head>
+
 <body>
 
+    {# Mostrar el aviso superior del negocio. #}
     <div class="announcement">
         Cali, Valle del Cauca · Domicilios el mismo día en zonas seleccionadas
     </div>
 
+    {# Construir la navegación principal. #}
     <header class="navbar">
         <div class="header-content">
 
+            {# Permitir regresar a Inicio desde el logotipo. #}
             <a class="brand" href="{% url 'inicio' %}">
-                <img src="{% static 'img/LogoPatitasDelValle.jpeg' %}" alt="Logo de Patitas del Valle">
+                <img
+                    src="{% static 'img/LogoPatitasDelValle.jpeg' %}"
+                    alt="Logo de Patitas del Valle"
+                >
+
                 <span class="brand-copy">
                     <strong>Patitas del Valle</strong>
                     <small>Tienda · Cuidado · Agenda</small>
                 </span>
             </a>
 
-            <nav>
-                <a class="active" href="{% url 'inicio' %}">Inicio</a>
+            <nav aria-label="Navegación principal">
+
+                {# Accesos generales del sitio. #}
+                <a href="{% url 'inicio' %}">Inicio</a>
                 <a href="{% url 'catalogo' %}">Productos</a>
                 <a href="{% url 'carrito' %}">Carrito</a>
-                <a href="{% url 'servicios' %}">Servicios</a>
-                <a href="{% url 'servicios_agenda' %}">Agenda</a>
+
+                {# Mantener un solo enlace para consultar y reservar servicios. #}
+                <a href="{% url 'servicios_agenda' %}">
+                    Servicios y agenda
+                </a>
 
                 {% if user.is_authenticated %}
+
+                    {# Mostrar las opciones personales del usuario autenticado. #}
                     <a href="{% url 'perfil' %}">Mi perfil</a>
                     <a href="{% url 'mis_pedidos' %}">Mis pedidos</a>
                     <a href="{% url 'mis_citas' %}">Mis citas</a>
 
-                    <span class="nav-user">Hola, {{ user.username }}</span>
+                    <span class="nav-user">
+                        Hola, {{ user.username }}
+                    </span>
 
-                    <form class="logout-form" method="post" action="{% url 'logout' %}">
+                    {# Cerrar sesión mediante una solicitud POST. #}
+                    <form
+                        class="logout-form"
+                        method="post"
+                        action="{% url 'logout' %}"
+                    >
                         {% csrf_token %}
-                        <button class="nav-logout" type="submit">Cerrar sesión</button>
+
+                        <button class="nav-logout" type="submit">
+                            Cerrar sesión
+                        </button>
                     </form>
+
                 {% else %}
+
+                    {# Mostrar las opciones de acceso para visitantes. #}
                     <a href="{% url 'login' %}">Ingresar</a>
                     <a href="{% url 'registro' %}">Crear cuenta</a>
+
                 {% endif %}
+
             </nav>
 
         </div>
     </header>
 
     <main>
+
+        {# Mostrar los mensajes de confirmación y error de Django. #}
         {% if messages %}
             {% for message in messages %}
-                <div class="mensaje-django">{{ message }}</div>
+                <div class="mensaje-django">
+                    {{ message }}
+                </div>
             {% endfor %}
         {% endif %}
 
+        {# Insertar el contenido particular de cada página. #}
         {% block contenido %}{% endblock %}
+
     </main>
 
+    {# Mostrar la información de atención del negocio. #}
     <footer>
         <strong>Patitas del Valle</strong>
-        <span>Atendemos de lunes a sábado, de 8:00 a. m. a 5:00 p. m.</span>
+        <span>
+            Atendemos de lunes a sábado, de 8:00 a. m. a 5:00 p. m.
+        </span>
     </footer>
 
 </body>
