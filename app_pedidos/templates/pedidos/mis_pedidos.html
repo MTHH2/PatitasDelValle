@@ -5,6 +5,7 @@
 
 {% block contenido %}
 <section class="services catalog-products">
+
     <div class="section-heading">
         <span class="section-eyebrow">Tu historial</span>
         <h1>Mis pedidos</h1>
@@ -12,29 +13,99 @@
     </div>
 
     {% if pedidos %}
-        <div class="product-grid">
-            {% for pedido in pedidos %}
-                <article class="product-card">
-                    <div class="product-content">
-                        <span class="tag">Pedido #{{ pedido.id }}</span>
-                        <h3>{{ pedido.get_estado_display }}</h3>
-                        <p>Fecha: {{ pedido.creado_en|date:"d/m/Y H:i" }}</p>
-                        <p>Total: ${{ pedido.total|floatformat:"0g" }}</p>
-                        <p>Método de pago: {{ pedido.get_metodo_pago_display }}</p>
 
-                        <a class="button primary" href="{% url 'detalle_pedido' pedido.id %}">
+        <div class="product-grid">
+
+            {% for pedido in pedidos %}
+
+                <article class="product-card">
+
+                    <div class="product-content">
+
+                        <span class="tag">
+                            Pedido #{{ pedido.id }}
+                        </span>
+
+                        <h3>{{ pedido.get_estado_display }}</h3>
+
+                        <p>
+                            <strong>Fecha:</strong>
+                            {{ pedido.creado_en|date:"d/m/Y H:i" }}
+                        </p>
+
+                        <!-- Identificar el contenido del pedido. -->
+                        {% with cantidad_productos=pedido.detalles.count cantidad_servicios=pedido.detalles_servicios.count %}
+
+                            {% if cantidad_productos and cantidad_servicios %}
+
+                                <p>Productos y servicios</p>
+
+                            {% elif cantidad_productos %}
+
+                                <p>Compra de productos</p>
+
+                            {% elif cantidad_servicios %}
+
+                                <p>Reserva de servicios</p>
+
+                            {% endif %}
+
+                            <p>
+                                <strong>Productos:</strong>
+                                {{ cantidad_productos }}
+                            </p>
+
+                            <p>
+                                <strong>Servicios:</strong>
+                                {{ cantidad_servicios }}
+                            </p>
+
+                        {% endwith %}
+
+                        <p>
+                            <strong>Total:</strong>
+                            ${{ pedido.total|floatformat:"0g" }}
+                        </p>
+
+                        <p>
+                            <strong>Método de pago:</strong>
+                            {{ pedido.get_metodo_pago_display }}
+                        </p>
+
+                        <a class="button primary"
+                           href="{% url 'detalle_pedido' pedido.id %}">
                             Ver detalles
                         </a>
+
                     </div>
+
                 </article>
+
             {% endfor %}
+
         </div>
+
     {% else %}
+
         <div class="section-heading">
+
             <h2>Aún no tienes pedidos</h2>
-            <p>Cuando realices una compra, aparecerá aquí.</p>
-            <a class="button primary" href="{% url 'catalogo' %}">Ver productos</a>
+
+            <p>
+                Cuando realices una compra, aparecerá aquí.
+            </p>
+
+            <a class="button primary" href="{% url 'catalogo' %}">
+                Ver productos
+            </a>
+
+            <a class="button secondary" href="{% url 'servicios_agenda' %}">
+                Ver servicios
+            </a>
+
         </div>
+
     {% endif %}
+
 </section>
 {% endblock %}
