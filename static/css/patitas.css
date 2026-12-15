@@ -296,6 +296,22 @@ h1 {
     border-radius: 18px; /* Redondear las esquinas. */
 }
 
+
+/* Ajustar el banner pixel art de la portada. */
+.hero-banner {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+    margin-top: 20px;
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    image-rendering: pixelated;
+}
+
 /* ACCESOS RÁPIDOS */
 
 /* Organizar las tarjetas de acceso. */
