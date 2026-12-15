@@ -3,7 +3,7 @@ from django.utils.html import format_html
 from .models import Categoria, Producto, Servicio
 from .forms import ProductoForm, ServicioForm
 
-
+#El admin p registrar modelos y personalizar su visualización en el panel de administración.
 @admin.register(Categoria)
 class CategoriaAdmin(admin.ModelAdmin):
     list_display = ("id", "nombre", "descripcion")
@@ -25,7 +25,7 @@ class ProductoAdmin(admin.ModelAdmin):
     list_filter = ("categoria", "disponible")
     search_fields = ("nombre", "descripcion", "categoria__nombre")
     list_editable = ("precio", "stock", "disponible")
-
+#Registrar un método personalizado para mostrar el estado del inventario en la lista de productos. 
     @admin.display(description="Inventario")
     def alerta_stock(self, obj):
         if obj.stock <= 5:
